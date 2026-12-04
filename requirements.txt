@@ -1,0 +1,8 @@
+fastapi==0.115.6
+uvicorn[standard]==0.34.0
+asyncpg==0.30.0
+pydantic==2.10.4
+orjson==3.10.12
+httpx==0.28.1
+pytest==8.3.4
+hypothesis==6.122.3
