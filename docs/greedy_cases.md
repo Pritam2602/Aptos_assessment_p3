@@ -65,6 +65,6 @@ All amounts are in integer minor units (e.g., `2000` = `$20.00`). Each case has 
 * **Cart:** 2× Shirt-A (`3000` each), 2× Shirt-B (`1000` each). Raw = `8000`.
 * **Rules:**
   * `R-SHIRT-B2G1`: Buy 2 shirts (`shirts`), get 1 shirt (`shirts`) free (with `price(get) <= min_price(buy)`).
-  * `R-A50`: 50% off Shirt-A (`1500` each).
-* **Greedy (`bxgy` picks highest-priced buy units first):** Consumes `A, A` as `buy` and `B` as `get` (`1000` saving), leaving only `1×B` (not eligible for `R-A50`) → total **`7000`**.
-* **Optimal:** Apply `R-SHIRT-B2G1` to `(A, B, B)` (`B` free = `1000` saving), leaving `1×A` for `R-A50` (`1500` saving) → total saving `2500` → total **`5500`**.
+  * `R-A25`: 25% off Shirt-A (`750` each).
+* **Greedy (`bxgy` picks highest-priced buy units first):** Picks `R-SHIRT-B2G1` (`1000` > `750`), consuming `A, A` as `buy` and `B` as `get` (`1000` saving), leaving only `1×B` (not eligible for `R-A25`) → total **`7000`**.
+* **Optimal:** Apply `R-SHIRT-B2G1` to `(A, B, B)` (`B` free = `1000` saving), leaving `1×A` for `R-A25` (`750` saving) → total saving `1750` → total **`6250`**.
