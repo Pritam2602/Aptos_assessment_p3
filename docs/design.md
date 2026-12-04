@@ -1,46 +1,44 @@
 # Design Document — Promotion & Pricing Engine (P3)
 
-**Author:** Swastik Dasgupta | **Target:** Sub-50 ms p95 pricing at 200 rps with exact money, deterministic replay, and cross-replica 30-day claim safety.
+**Author:** Swastik Dasgupta | **Target:** Sub-50 ms p95 at 200 rps with exact minor-unit money, deterministic replay, and cross-replica 30-day claim safety.
 
 ## 1. Component Architecture
 
 ```mermaid
 flowchart TB
-    C["Till / App / Harness"] --> N["nginx :8000 (round-robin)"]
-    N --> A1["api1 (2 uvicorn workers)"]
-    N --> A2["api2 (2 uvicorn workers)"]
-    subgraph Worker["Each stateless worker"]
-        R["Routes (schemas, ORJSON)"]
-        E["Pure Engine (no I/O, no clock)"]
+    C["Till / App / Harness (k6)"] --> N["nginx :8000 (round-robin)"]
+    N --> A1["api1 (FastAPI × 4 workers)"]
+    N --> A2["api2 (FastAPI × 4 workers)"]
+    subgraph Worker["Stateless Worker"]
+        R["Routes (Pydantic v2 boundary, ORJSON)"]
+        E["Pure Engine (no I/O, no clock, no randomness)"]
         V["VersionCache: immutable (version, compiled)"]
     end
     A1 -.-> Worker
     A2 -.-> Worker
-    A1 -- "quote INSERT · claim tx" --> PG["Postgres 16 (single datastore)"]
+    A1 -- "quote INSERT · claim tx" --> PG["Postgres 16 (sole datastore)"]
     A2 -- "quote INSERT · claim tx" --> PG
     PG -. "NOTIFY ruleset + 500 ms poll" .-> A1
     PG -. "NOTIFY ruleset + 500 ms poll" .-> A2
 ```
 
-Pricing runs purely in worker memory (`price_cart(cart, context, compiled_ruleset, excluded_rules)`). Postgres is hit once after pricing to persist the quote, and transactionally at order redemption to claim limited offers.
+* **Why Postgres is the sole datastore (no Redis):** Pricing runs entirely in worker memory (`price_cart`). The only shared mutable state is `active_version` (1 row) and `promo_claims` (`PK(customer_id, rule_id)`). Avoiding a second store eliminates dual-write drift while Postgres row locks and `LISTEN/NOTIFY` handle concurrency and invalidation atomically.
+* **Why 4 `uvicorn` workers per replica:** Pricing is synchronous Python CPU (~4–8 ms). With 12 host cores, 4 workers per container (8 total) prevent event-loop starvation at 200 rps while capping total DB connections (`8 × 8 = 64 < 100`).
 
-## 2. The Hard Core & Key Design Decisions
+## 2. The Hard Core — Design Choices & Rationale
 
 ### 2.1 Best-Price Combinatorial Search (`app/engine/search.py`)
-Greedy fails whenever a locally large promotion consumes units needed by a higher-total combination or pushes subtotal below an order threshold (e.g., 2 shirts at 2,000 + 1 cap at 1,000: `buy 2 shirts get cap free` saves 1,000 → total 4,000; `40% off shirts` saves 1,600 → total **3,400**).
+* **Why not greedy:** Locally maximal promotions lock units needed by better combinations or drop subtotal below an order spend threshold (e.g., 2 shirts @ 2,000 + cap @ 1,000: `bxgy` saves 1,000 → 4,000; `40% off shirts` saves 1,600 → **3,400**).
+* **Why Branch-and-Bound + Connected Components (over DP / ILP):** Arbitrary overlap across `bxgy`, `bundle`, and exclusivity groups explodes bitmask DP states and external ILP solvers add FFI/container overhead. Partitioning `(SKUs, groups)` into independent connected components shrinks 30-line carts into small subproblems (`3.7–7.9 ms` across 500 rules), and merging identical units into `(sku, price_minor, count)` removes symmetric unit permutations.
+* **Why dynamic `bxgy` generation & order-rule dominance filtering:** `bxgy` "cheapest free" depends on *remaining* cart units after earlier applications, so `bxgy` options regenerate dynamically per state (`price(get) ≤ min_price(buy)`). Ungrouped non-stackable fixed order rules always reachable at `min_possible_subtotal` prune dominated grouped order rules upfront, keeping connected components decoupled.
+* **Why the Leaf Threshold-Trap Solver:** Greedily maximizing item discounts at a leaf can drop subtotal just under an `order_threshold.min_spend`. Whenever `sub_after_max < T.min_spend ≤ sub_before_item`, a bounded cap solver (`item_saving ≤ sub_before_item - T.min_spend`) evaluates skipping/downgrading item discounts to unlock `T`.
+* **Why a Deterministic 1,000-Node Cap (No Wall-Clock Check):** Early testing with a 25 ms wall-clock cap caused replay mismatches (`162/200`) when CPU jitter changed where truncation occurred. Using a pure **1,000-node cap** makes even `trace.search = "truncated"` quotes 100% deterministic across replicas and months-later replays while bounding worst-case latency (~26 ms).
 
-1. **Candidate filtering & connected components:** Lookup matching rules via pre-built `by_sku` and `by_category` indexes, filter by `at`, `branch_id`, and `visit_in_month`. Merge identical units into `(sku, price_minor, count)` so symmetric unit permutations are never explored. Partition `(SKUs, exclusivity groups)` into independent connected components when no `order_threshold` couples them.
-2. **Branch-and-bound over groups and multi-unit rules:** Branch only on (a) exclusivity groups with ≥ 2 active candidate rules (governing per-unit, multi-unit, and order-level rules in that group) and (b) application counts/SKU picks of `bxgy` and `bundle` rules.
-3. **Exact leaf evaluation + threshold-trap solver:** Once group choices and multi-unit allocations are fixed, per-unit rules (`percent_off`, `fixed_off`) are independent per remaining unit. If an eligible `order_threshold` `T` has `subtotal_before_per_unit >= T.min_spend` but `best_per_unit` drops the subtotal below `T.min_spend`, the leaf also solves the bounded cap `item_saving <= subtotal_before_per_unit - T.min_spend` so the engine can deliberately skip/downgrade item discounts to unlock `T`.
-4. **Admissible upper bound & search budget:** `bound = savings_so_far + sum(max_possible_unit_saving) + max_possible_order_saving`. Prune only with strict `<` against `best`. Hard cap of **20,000 nodes or 25 ms** returns the best valid total found so far and marks `trace.search = "truncated"`.
+### 2.2 Deterministic Tie-Break & Exact Integer Money (`money.py`, `trace.py`)
+* **Why explicit comparator + strict `<` pruning:** Branching multi-unit rules before per-unit rules means visit order alone would let lower-priority `bxgy` beat higher-priority item rules on ties. Comparing `(-total_saving, sorted_applied_keys)` with strict `<` pruning preserves exact `(-priority, rule_id)` ordering. Sorting all outputs and never iterating Python `set`s guarantees identical SHA-256 `trace_hash` across `PYTHONHASHSEED` 1 and 2.
+* **Why integer minor units + largest-remainder `spread()` on bundles & orders:** Floats cause cent drift; naive truncation breaks line-sum invariants. All amounts use `bigint` minor units and floored basis points (`price * bp // 10_000`; `fixed_off` capped at unit price). Using `spread(D, weights)` (ties to later line) for both **multi-line bundles** and **order-level discounts** ensures `sum(line_discounts) == total_discount` always holds (1,000 across 3 lines → `333, 333, 334`; returning line 3 refunds `666`).
 
-### 2.2 Deterministic Tie-Break
-Candidate solutions are ordered by `(-total_saving, sorted_applied_keys)` where each applied rule key is `(-priority, rule_id, sorted_unit_ids)`. Strict `<` pruning ensures equal-total branches with better tie-break keys are never discarded. All internal dicts/lists are sorted before trace serialization and hashing—never iterating Python `set`s—giving identical SHA-256 `trace_hash` across replicas and `PYTHONHASHSEED` values.
-
-### 2.3 Exact Integer Money & Spread (`app/engine/money.py`)
-All money uses `bigint` minor units; percentages use integer basis points (`price * bp // 10_000`, floored). `fixed_off` is capped at `unit_price`. Both **multi-line `bundle` savings** and **order-level threshold savings** are allocated across participating lines via largest-remainder `spread(D, weights)`: `base_i = (D * w_i) // W`, then `+1` to the `D - sum(base_i)` lines with largest `(D * w_i) % W` (ties broken to the **later line**). Thus `sum(line_discounts) == total_discount` holds universally, and partial return refund for line `L` is `line_raw - line_total_discount`.
-
-### 2.4 Data Model & Consistency Model
+### 2.3 Versioning, Claims & Latency Trade-offs
 | Table | Purpose | Key Invariant |
 | --- | --- | --- |
 | `rule_sets` | Immutable versioned JSON rules + checksum | Published rows are never mutated |
@@ -49,24 +47,19 @@ All money uses `bigint` minor units; percentages use integer basis points (`pric
 | `orders` | `UNIQUE(quote_id)`, `version`, `status`, `result` | Repriced under `quote.version` if claim lost |
 | `promo_claims` | `PK(customer_id, rule_id)`, `status`, `order_id`, `hold_until` | Postgres row lock serializes racing replicas |
 
-* **Intra-quote consistency:** Each request reads `VersionManager.active` **once** at entry; a quote can never mix rules from two versions.
-* **Cross-replica publish consistency:** `POST /rulesets/{v}/publish` updates `active_version` and emits `NOTIFY ruleset`. Each uvicorn worker runs `LISTEN ruleset` (~1–5 ms convergence) plus a 500 ms fallback poll. **Honest trade-off:** during that short window after publish, replicas can serve `v` vs `v+1`, though every quote is internally consistent and tagged with its version.
-* **Once-per-30-days claims:** Quoting is read-only. At `POST /orders`, limited rules in the chosen solution are sorted by `rule_id` (preventing deadlocks) and reserved inside **one transaction** via `INSERT ... ON CONFLICT (customer_id, rule_id) DO UPDATE ... WHERE status = 'released' OR (status = 'reserved' AND hold_until < now()) OR (status = 'consumed' AND claimed_at < now() - interval '30 days')`. If any claim fails, the transaction rolls back (releasing partial claims), excludes the lost rule, reprices under `quote.version`, and retries. `/confirm` and `/cancel` guard updates with `AND order_id = $3 AND status = 'reserved'`, rejecting stale expired holds with `409`.
+* **Snapshot-per-request + eventual replica sync:** Reading `VersionManager.active` **once** at request start guarantees zero mixed-version quotes. `POST /rulesets/{v}/publish` flips `active_version` and emits `NOTIFY ruleset`; each worker runs `LISTEN ruleset` (~1–5 ms convergence) plus a 500 ms fallback poll. *Trade-off:* replicas can briefly serve `v` vs `v+1` (~1–5 ms), avoided only by an `effective_at` barrier (omitted to keep publish instant and clock-independent).
+* **Why claim at `POST /orders` (not `POST /quotes`):** Quoting stays read-only so browsing never locks customer promos. At redeem, limited rules are sorted by `rule_id` (deadlock-free) and reserved inside **one transaction** via atomic upsert on `PK(customer_id, rule_id)`. If any claim fails, the transaction rolls back partial claims, excludes the lost rule, reprices under `quote.version`, and retries. `/confirm` and `/cancel` guard with `AND order_id = $3 AND status = 'reserved'`, rejecting expired holds with `409`.
+* **Why `SET LOCAL synchronous_commit = off` on quote inserts only:** Under 200 rps on WSL2, synchronous `fsync` on quote audit rows adds tail latency. Deferring WAL flush only on `POST /quotes` (while keeping `orders` and `promo_claims` strictly `synchronous_commit = on`) yields **30.99 ms p95** (`0.00%` failures), trading at most milliseconds of unredeemed quote logs on sudden DB crash.
+* **Draft simulation (`POST /simulate`):** Reprices recent stored quotes in memory under a draft version without mutating any persisted quote or order.
 
-## 3. Assumptions
-* **Overlapping `bxgy` pools:** Within one `bxgy` application, matched `get` units must satisfy `price(get) <= min_price(buy)` so the cheapest units in the matched set are free.
-* **`stackable: true` rules:** A unit takes at most one `stackable: false` rule plus all eligible `stackable: true` rules (additive on original unit price, total capped at unit price).
-* **`nth_visit_in_month`:** Modifier on any rule (`conditions.nth_visit_in_month`); matches `visit_in_month == n`.
-* **Partial returns:** `GET /orders/{id}/refund?lines=...` operates at line granularity.
+## 3. Assumptions, Failure Modes & Deliberate Cuts
+* **Assumptions:** Overlapping `bxgy` pools require `price(get) ≤ min_price(buy)`; units take ≤ 1 `stackable:false` rule plus eligible `stackable:true` rules (additive, capped at unit price); `nth_visit_in_month` matches `visit_in_month == n`; partial returns are line-granular.
 
-## 4. Failure Modes & Handling
 | Failure Mode | Impact | Handling |
 | --- | --- | --- |
-| Combinatorial explosion (500 rules) | Latency spike > 50 ms | SKU/category index + connected components + 20k node / 25 ms cap (`truncated`) |
-| Missed `NOTIFY` across workers | Stale ruleset cache | 500 ms polling fallback per worker; each quote records exact `version` |
-| Abandoned checkout / `kill -9` | Locked 30-day promo | Lazy expiry after `HOLD_SECONDS` (15 min) via DB `now()`; `order_id` guard on confirm |
-| Multi-claim partial conflict | Deadlock or leaked claim | Sorted `rule_id` lock order + tx rollback + reprice under `quote.version` |
-| WSL2 Postgres `fsync` bottleneck | `POST /quotes` p95 > 50 ms | `orjson` codecs + tuned pool; fallback `SET LOCAL synchronous_commit = off` on quote insert only |
+| Dense 500-rule search blowup | Latency > 50 ms | SKU/category index + connected components + deterministic 1,000-node cap (`truncated`) |
+| Missed `NOTIFY` across workers | Stale cache | 500 ms fallback poll per worker; every quote records exact `version` |
+| Abandoned order / `kill -9` | Locked 30-day promo | 15-min lazy `hold_until` expiry via DB `now()`; `order_id` guard prevents stale confirm |
+| Multi-claim partial conflict | Deadlock / leaked claim | Sorted `rule_id` lock order + tx rollback + reprice under `quote.version` |
 
-## 5. Deliberately Left Out
-* Authentication/RBAC, marketing admin UI, tax calculation, multi-currency conversion, full payment/refund ledger workflow, server-side visit-count tracking (trusts caller `visit_in_month`), cloud deployment, and CI pipeline.
+* **Deliberately left out (and remaining risks):** Auth/RBAC and marketing UI (callers are trusted); tax and multi-currency (assumes single-currency minor units); full refund settlement ledger (computes refund amounts only); server-side visit ledger (trusts caller `visit_in_month`); cloud deploy and CI (verified locally via Docker Compose and `check_invariants.py`).
