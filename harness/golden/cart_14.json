@@ -1,0 +1,46 @@
+{
+  "name": "rule_14_nth_visit_hit_and_miss",
+  "greedy_should_lose": false,
+  "context": {
+    "branch_id": "B1",
+    "at": "2026-12-04T10:00:00Z",
+    "visit_in_month": 3
+  },
+  "excluded_rules": [],
+  "cart": {
+    "lines": [
+      {
+        "line_id": "L1",
+        "sku": "A",
+        "category": "c",
+        "unit_price_minor": 2000,
+        "qty": 1
+      }
+    ]
+  },
+  "rules": [
+    {
+      "id": "R14-V3",
+      "type": "order_threshold",
+      "params": {
+        "min_spend_minor": 0,
+        "off_minor": 500
+      },
+      "conditions": {
+        "nth_visit_in_month": 3
+      }
+    },
+    {
+      "id": "R14-V5",
+      "type": "order_threshold",
+      "params": {
+        "min_spend_minor": 0,
+        "off_minor": 900
+      },
+      "conditions": {
+        "nth_visit_in_month": 5
+      }
+    }
+  ],
+  "expected_total_minor": 1500
+}

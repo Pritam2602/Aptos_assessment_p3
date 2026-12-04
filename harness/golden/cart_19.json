@@ -1,0 +1,55 @@
+{
+  "name": "edge_19_date_window_filter",
+  "greedy_should_lose": false,
+  "context": {
+    "branch_id": "B1",
+    "at": "2026-12-04T10:00:00Z",
+    "visit_in_month": 1
+  },
+  "excluded_rules": [],
+  "cart": {
+    "lines": [
+      {
+        "line_id": "L1",
+        "sku": "A",
+        "category": "c",
+        "unit_price_minor": 1000,
+        "qty": 1
+      }
+    ]
+  },
+  "rules": [
+    {
+      "id": "R19-OK",
+      "type": "fixed_off",
+      "target": {
+        "skus": [
+          "A"
+        ]
+      },
+      "params": {
+        "off_minor": 200
+      },
+      "conditions": {
+        "valid_from": "2026-12-01T00:00:00Z",
+        "valid_to": "2026-12-10T00:00:00Z"
+      }
+    },
+    {
+      "id": "R19-EXP",
+      "type": "fixed_off",
+      "target": {
+        "skus": [
+          "A"
+        ]
+      },
+      "params": {
+        "off_minor": 500
+      },
+      "conditions": {
+        "valid_to": "2026-12-03T00:00:00Z"
+      }
+    }
+  ],
+  "expected_total_minor": 800
+}

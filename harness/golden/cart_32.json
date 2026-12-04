@@ -1,0 +1,54 @@
+{
+  "name": "bundle_32_negative_saving_bundle_ignored",
+  "greedy_should_lose": false,
+  "context": {
+    "branch_id": "B1",
+    "at": "2026-12-04T10:00:00Z",
+    "visit_in_month": 1
+  },
+  "excluded_rules": [],
+  "cart": {
+    "lines": [
+      {
+        "line_id": "L1",
+        "sku": "A",
+        "category": "c",
+        "unit_price_minor": 1000,
+        "qty": 1
+      },
+      {
+        "line_id": "L2",
+        "sku": "B",
+        "category": "c",
+        "unit_price_minor": 1000,
+        "qty": 1
+      }
+    ]
+  },
+  "rules": [
+    {
+      "id": "R32",
+      "type": "bundle",
+      "params": {
+        "components": [
+          {
+            "target": {
+              "skus": [
+                "A"
+              ]
+            }
+          },
+          {
+            "target": {
+              "skus": [
+                "B"
+              ]
+            }
+          }
+        ],
+        "price_minor": 5000
+      }
+    }
+  ],
+  "expected_total_minor": 2000
+}

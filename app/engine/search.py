@@ -451,6 +451,59 @@ def _solve_capped_item_savings(
     return max(0, best_saving), tuple(tuple(x) for x in best_assign)
 
 
+def _make_tie_key(
+    multi_apps: list[MultiAppOption],
+    unit_picks: tuple[tuple[tuple[int, tuple[CompiledRule, ...], int], ...], ...],
+    chosen_orders: tuple[tuple[CompiledRule, int], ...],
+) -> tuple[tuple[int, str, int, tuple[int, ...]], ...]:
+    """Deterministic total-order tie-break key across multi-unit, per-unit, and order rules."""
+    keys: list[tuple[int, str, int, tuple[int, ...]]] = []
+    for ma in multi_apps:
+        keys.append((-ma.rule.priority, ma.rule.id, 0, ma.consumed))
+    for ut_idx, picks in enumerate(unit_picks):
+        for cnt, rules, _ in picks:
+            if cnt > 0:
+                for r in rules:
+                    keys.append((-r.priority, r.id, 1, (ut_idx, -cnt)))
+    for r, _ in chosen_orders:
+        keys.append((-r.priority, r.id, 2, ()))
+    keys.sort()
+    return tuple(keys)
+
+
+def _fast_best_per_unit(
+    price_minor: int,
+    ns_rules: list[tuple[CompiledRule, int]],
+    st_rules: list[tuple[CompiledRule, int]],
+    group_choices: dict[str, str | None],
+) -> tuple[int, tuple[CompiledRule, ...]]:
+    """O(k) exact best per-unit pick using pre-sorted rules without subset enumeration."""
+    best_ns_rule: CompiledRule | None = None
+    best_ns_s = 0
+    for r, s in ns_rules:
+        if r.group is None or group_choices.get(r.group) == r.id:
+            best_ns_rule = r
+            best_ns_s = s
+            break
+
+    st_picked: list[CompiledRule] = []
+    st_sum = 0
+    for r, s in st_rules:
+        if r.group is None or group_choices.get(r.group) == r.id:
+            st_picked.append(r)
+            st_sum += s
+
+    total_s = min(price_minor, best_ns_s + st_sum)
+    if total_s == 0:
+        return 0, ()
+    if best_ns_rule is not None and not st_picked:
+        return total_s, (best_ns_rule,)
+    rules_used = tuple(
+        sorted(([best_ns_rule] if best_ns_rule is not None else []) + st_picked, key=lambda r: r.sort_key)
+    )
+    return total_s, rules_used
+
+
 def _solve_coupled(
     unit_types: list[UnitType],
     active_rules: list[CompiledRule],
@@ -458,11 +511,11 @@ def _solve_coupled(
     *,
     ut_indexed_rules: dict[tuple[str, str, int], list[CompiledRule]] | None = None,
 ) -> _Solution:
+    """Solve one coupled component using branch-and-bound + leaf threshold-trap check."""
     raw_total = sum(ut.price_minor * ut.total_qty for ut in unit_types)
     n_ut = len(unit_types)
     init_remaining = tuple(ut.total_qty for ut in unit_types)
 
-    # Filter out multi-unit rules with 0 valid applications and order rules exceeding raw_total
     bundle_opts_cache: dict[int, list[MultiAppOption]] = {}
     multi_rules: list[CompiledRule] = []
     for r in active_rules:
@@ -473,17 +526,14 @@ def _solve_coupled(
             if opts:
                 bundle_opts_cache[len(multi_rules)] = opts
                 multi_rules.append(r)
-        else:
-            if _generate_bxgy_options(r, unit_types, init_remaining):
-                multi_rules.append(r)
+        elif _generate_bxgy_options(r, unit_types, init_remaining):
+            multi_rules.append(r)
 
     per_unit_rules = [r for r in active_rules if r.kind == 0]
     order_rules = [r for r in active_rules if r.kind == 2 and r.min_spend_minor <= raw_total]
 
-    # Collect exclusivity groups that have >= 2 feasible active rules
-    feasible_rules = multi_rules + per_unit_rules + order_rules
     group_members: dict[str, list[CompiledRule]] = {}
-    for r in feasible_rules:
+    for r in multi_rules + per_unit_rules + order_rules:
         if r.group is not None:
             group_members.setdefault(r.group, []).append(r)
 
@@ -492,7 +542,6 @@ def _solve_coupled(
         g: members[0].id for g, members in group_members.items() if len(members) == 1
     }
 
-    # Precompute per-unit matching rules & savings ONCE using index if provided
     ut_ns_rules: list[list[tuple[CompiledRule, int]]] = []
     ut_st_rules: list[list[tuple[CompiledRule, int]]] = []
     ut_ns_fast: list[list[tuple[str, str | None, int]]] = []
@@ -511,71 +560,18 @@ def _solve_coupled(
             if s <= 0:
                 continue
             rule_ut_potentials.setdefault(r.id, []).append((idx_u, s))
-            if r.stackable:
-                st_list.append((r, s))
-            else:
-                ns_list.append((r, s))
+            (st_list if r.stackable else ns_list).append((r, s))
         ns_list.sort(key=lambda item: (-item[1], item[0].sort_key))
         ut_ns_rules.append(ns_list)
         ut_st_rules.append(st_list)
         ut_ns_fast.append([(r.id, r.group, s) for r, s in ns_list])
         ut_st_fast.append([(r.id, r.group, s) for r, s in st_list])
 
-    # Precompute order rule bounds as plain tuples
     ord_ns_fast = [(r.id, r.group, _order_rule_saving(r, raw_total)) for r in order_rules if not r.stackable]
     ord_st_fast = [(r.id, r.group, _order_rule_saving(r, raw_total)) for r in order_rules if r.stackable]
     has_positive_threshold = any(r.min_spend_minor > 0 for r in order_rules)
-
-    # Track best multi_saving reached at (mr_idx, apps_for_rule, remaining, group_choices)
     seen_bxgy_states: dict[tuple[int, int, tuple[int, ...], tuple[tuple[str, str | None], ...]], int] = {}
-
     best: _Solution | None = None
-
-    def make_tie_key(
-        multi_apps: list[MultiAppOption],
-        unit_picks: tuple[tuple[tuple[int, tuple[CompiledRule, ...], int], ...], ...],
-        chosen_orders: tuple[tuple[CompiledRule, int], ...],
-    ) -> tuple[tuple[int, str, int, tuple[int, ...]], ...]:
-        keys: list[tuple[int, str, int, tuple[int, ...]]] = []
-        for ma in multi_apps:
-            keys.append((-ma.rule.priority, ma.rule.id, 0, ma.consumed))
-        for ut_idx, picks in enumerate(unit_picks):
-            for cnt, rules, _ in picks:
-                if cnt > 0:
-                    for r in rules:
-                        keys.append((-r.priority, r.id, 1, (ut_idx, -cnt)))
-        for r, _ in chosen_orders:
-            keys.append((-r.priority, r.id, 2, ()))
-        keys.sort()
-        return tuple(keys)
-
-    def _fast_best_per_unit(
-        ut_idx: int,
-        group_choices: dict[str, str | None],
-    ) -> tuple[int, tuple[CompiledRule, ...]]:
-        """O(k) exact best per-unit pick using pre-sorted rules (no subset enumeration)."""
-        best_ns_rule: CompiledRule | None = None
-        best_ns_s = 0
-        for r, s in ut_ns_rules[ut_idx]:
-            if r.group is None or group_choices.get(r.group) == r.id:
-                best_ns_rule = r
-                best_ns_s = s
-                break
-
-        st_picked: list[CompiledRule] = []
-        st_sum = 0
-        for r, s in ut_st_rules[ut_idx]:
-            if r.group is None or group_choices.get(r.group) == r.id:
-                st_picked.append(r)
-                st_sum += s
-
-        total_s = min(unit_types[ut_idx].price_minor, best_ns_s + st_sum)
-        if total_s == 0:
-            return 0, ()
-        if best_ns_rule is not None and not st_picked:
-            return total_s, (best_ns_rule,)
-        rules_used = tuple(sorted(([best_ns_rule] if best_ns_rule is not None else []) + st_picked, key=lambda r: r.sort_key))
-        return total_s, rules_used
 
     def evaluate_leaf(
         remaining: tuple[int, ...],
@@ -585,8 +581,6 @@ def _solve_coupled(
     ) -> None:
         nonlocal best
         subtotal_before_item = raw_total - multi_saving
-
-        # Fast path: O(k) per unit type without subset enumeration
         item_saving_max = 0
         max_picks_list: list[tuple[tuple[int, tuple[CompiledRule, ...], int], ...]] = []
         for i in range(n_ut):
@@ -594,7 +588,9 @@ def _solve_coupled(
             if q == 0:
                 max_picks_list.append(())
                 continue
-            s_best, r_best = _fast_best_per_unit(i, group_choices)
+            s_best, r_best = _fast_best_per_unit(
+                unit_types[i].price_minor, ut_ns_rules[i], ut_st_rules[i], group_choices
+            )
             item_saving_max += q * s_best
             max_picks_list.append(((q, r_best, s_best),))
 
@@ -602,7 +598,7 @@ def _solve_coupled(
         sub_after_max = subtotal_before_item - item_saving_max
         order_s, chosen_orders = _best_order_level(sub_after_max, order_rules, group_choices)
         total_s = multi_saving + item_saving_max + order_s
-        tie_k = make_tie_key(multi_apps, max_picks, chosen_orders)
+        tie_k = _make_tie_key(multi_apps, max_picks, chosen_orders)
         if _is_better(total_s, tie_k, best):
             best = _Solution(
                 saving=total_s,
@@ -613,21 +609,17 @@ def _solve_coupled(
                 group_choices=dict(group_choices),
             )
 
-        # Threshold-trap check: only run full options when a promising threshold is crossed
         if item_saving_max > 0 and has_positive_threshold:
-            thresholds: set[int] = set()
-            for r in order_rules:
-                if r.group is not None and group_choices.get(r.group) != r.id:
-                    continue
-                if sub_after_max < r.min_spend_minor <= subtotal_before_item:
-                    thresholds.add(r.min_spend_minor)
-
+            thresholds = {
+                r.min_spend_minor
+                for r in order_rules
+                if (r.group is None or group_choices.get(r.group) == r.id)
+                and sub_after_max < r.min_spend_minor <= subtotal_before_item
+            }
             if not thresholds:
                 return
-
             max_ord_possible, _ = _best_order_level(subtotal_before_item, order_rules, group_choices)
             unit_opts: list[list[tuple[int, tuple[CompiledRule, ...]]]] | None = None
-
             for min_spend in sorted(thresholds):
                 cap = subtotal_before_item - min_spend
                 if best is not None and multi_saving + cap + max_ord_possible < best.saving:
@@ -640,7 +632,7 @@ def _solve_coupled(
                 sub_capped = subtotal_before_item - capped_item_s
                 ord_s2, chosen_ord2 = _best_order_level(sub_capped, order_rules, group_choices)
                 tot2 = multi_saving + capped_item_s + ord_s2
-                tie2 = make_tie_key(multi_apps, capped_picks, chosen_ord2)
+                tie2 = _make_tie_key(multi_apps, capped_picks, chosen_ord2)
                 if _is_better(tot2, tie2, best):
                     best = _Solution(
                         saving=tot2,
@@ -659,7 +651,6 @@ def _solve_coupled(
         multi_saving: int,
         group_choices: dict[str, str | None],
     ) -> int:
-        # Per-unit potential using precomputed flat tuples
         pu_bound = 0
         for i, q in enumerate(remaining):
             if q == 0:
@@ -669,14 +660,13 @@ def _solve_coupled(
                 if r_grp is None or r_grp not in group_choices or group_choices[r_grp] == r_id:
                     best_ns = s
                     break
-            st_sum = 0
-            for r_id, r_grp, s in ut_st_fast[i]:
-                if r_grp is None or r_grp not in group_choices or group_choices[r_grp] == r_id:
-                    st_sum += s
+            st_sum = sum(
+                s for r_id, r_grp, s in ut_st_fast[i]
+                if r_grp is None or r_grp not in group_choices or group_choices[r_grp] == r_id
+            )
             p_max = unit_types[i].price_minor
             pu_bound += q * (p_max if best_ns + st_sum > p_max else best_ns + st_sum)
 
-        # Undecided multi-unit rule potential
         mu_bound = 0
         for j in range(mr_idx, len(multi_rules)):
             mr = multi_rules[j]
@@ -684,11 +674,8 @@ def _solve_coupled(
                 continue
             max_apps = mr.max_applications if mr.max_applications is not None else 1_000_000
             if mr.type == "bundle":
-                opts = bundle_opts_cache[j]
-                if not opts:
-                    continue
                 best_rule_s = 0
-                for o in opts:
+                for o in bundle_opts_cache[j]:
                     fit = max_apps
                     for idx_u, need in enumerate(o.consumed):
                         if need > 0:
@@ -722,15 +709,14 @@ def _solve_coupled(
                 if max_fit > 0:
                     mu_bound += sum(get_prices[: max_fit * mr.get_qty])
 
-        # Tight order upper bound respecting already-chosen groups
         max_ns_ord = 0
         for r_id, r_grp, s in ord_ns_fast:
             if s > max_ns_ord and (r_grp is None or r_grp not in group_choices or group_choices[r_grp] == r_id):
                 max_ns_ord = s
-        st_ord_sum = 0
-        for r_id, r_grp, s in ord_st_fast:
-            if r_grp is None or r_grp not in group_choices or group_choices[r_grp] == r_id:
-                st_ord_sum += s
+        st_ord_sum = sum(
+            s for r_id, r_grp, s in ord_st_fast
+            if r_grp is None or r_grp not in group_choices or group_choices[r_grp] == r_id
+        )
         total_b = multi_saving + pu_bound + mu_bound + max_ns_ord + st_ord_sum
         return raw_total if total_b > raw_total else total_b
 
@@ -752,8 +738,7 @@ def _solve_coupled(
             return
 
         g_name = multi_group_names[g_idx]
-        # Only branch on non-multi rules in g_name that actually have positive potential on remaining units or order level
-        members = []
+        members: list[tuple[int, CompiledRule]] = []
         for r in group_members[g_name]:
             if r.is_multi_unit:
                 continue
@@ -803,14 +788,11 @@ def _solve_coupled(
             return
 
         mr = multi_rules[mr_idx]
-
-        # If group already locked to a different rule, skip this multi-unit rule
         if mr.group is not None and mr.group in group_choices and group_choices[mr.group] != mr.id:
             dfs_multi(mr_idx + 1, 0, 0, remaining, multi_apps, multi_saving, group_choices)
             return
 
         max_apps = mr.max_applications if mr.max_applications is not None else 1_000_000
-
         if mr.type == "bxgy":
             state_key = (mr_idx, apps_for_rule, remaining, tuple(sorted(group_choices.items())))
             prev_seen = seen_bxgy_states.get(state_key)
@@ -820,8 +802,7 @@ def _solve_coupled(
                 seen_bxgy_states[state_key] = multi_saving
 
             if apps_for_rule < max_apps:
-                bxgy_opts = _generate_bxgy_options(mr, unit_types, remaining)
-                for o in bxgy_opts:
+                for o in _generate_bxgy_options(mr, unit_types, remaining):
                     new_rem = tuple(remaining[i] - o.consumed[i] for i in range(n_ut))
                     prev_group_set = mr.group is not None and mr.group in group_choices
                     if mr.group is not None and not prev_group_set:
@@ -833,7 +814,6 @@ def _solve_coupled(
                         group_choices.pop(mr.group, None)
                     if budget.truncated:
                         return
-            # Advance to next multi-unit rule
             dfs_multi(mr_idx + 1, 0, 0, remaining, multi_apps, multi_saving, group_choices)
             return
 
@@ -842,7 +822,6 @@ def _solve_coupled(
             dfs_multi(mr_idx + 1, 0, 0, remaining, multi_apps, multi_saving, group_choices)
             return
 
-        # Fast path: single option vector for this rule -> branch k = max_fit .. 0 at once
         if len(opts) == 1 and apps_for_rule == 0:
             o = opts[0]
             fit = max_apps
@@ -861,13 +840,11 @@ def _solve_coupled(
                     group_choices.pop(mr.group, None)
                 if budget.truncated:
                     return
-            # k = 0 branch
             dfs_multi(mr_idx + 1, 0, 0, remaining, multi_apps, multi_saving, group_choices)
             return
 
         o = opts[opt_idx]
-        can_take = all(remaining[i] >= o.consumed[i] for i in range(n_ut))
-        if can_take:
+        if all(remaining[i] >= o.consumed[i] for i in range(n_ut)):
             new_rem = tuple(remaining[i] - o.consumed[i] for i in range(n_ut))
             prev_group_set = mr.group is not None and mr.group in group_choices
             if mr.group is not None and not prev_group_set:
@@ -880,11 +857,9 @@ def _solve_coupled(
             if budget.truncated:
                 return
 
-        # Skip this option vector and move to opt_idx + 1
         dfs_multi(mr_idx, opt_idx + 1, apps_for_rule, remaining, multi_apps, multi_saving, group_choices)
 
     if budget.truncated:
-        # Ensure component still evaluates a valid baseline leaf when prior components exhausted budget
         base_groups = dict(single_groups)
         for g_name in multi_group_names:
             first_non_multi = next((r for r in group_members[g_name] if not r.is_multi_unit), None)
@@ -978,27 +953,18 @@ def _split_components(
     return components
 
 
-def price_cart(
-    cart: dict[str, Any],
-    context: dict[str, Any],
-    ruleset: CompiledRuleSet,
-    *,
-    excluded_rules: frozenset[str] = frozenset(),
-) -> dict[str, Any]:
-    """Price a cart deterministically under `ruleset`."""
-    lines_in = cart["lines"]
-    branch_id = str(context.get("branch_id", ""))
-    visit_in_month = int(context.get("visit_in_month", 1))
+def _parse_context_at(context: dict[str, Any]) -> datetime:
     at_raw = context.get("at")
     if isinstance(at_raw, datetime):
-        at = at_raw.astimezone(timezone.utc) if at_raw.tzinfo else at_raw.replace(tzinfo=timezone.utc)
-    elif isinstance(at_raw, str):
+        return at_raw.astimezone(timezone.utc) if at_raw.tzinfo else at_raw.replace(tzinfo=timezone.utc)
+    if isinstance(at_raw, str):
         dt = datetime.fromisoformat(at_raw.replace("Z", "+00:00"))
-        at = dt.astimezone(timezone.utc) if dt.tzinfo else dt.replace(tzinfo=timezone.utc)
-    else:
-        raise ValueError("context['at'] timestamp is required for deterministic pricing")
+        return dt.astimezone(timezone.utc) if dt.tzinfo else dt.replace(tzinfo=timezone.utc)
+    raise ValueError("context['at'] timestamp is required for deterministic pricing")
 
-    # Group identical units in deterministic input line order
+
+def _build_unit_types(lines_in: list[dict[str, Any]]) -> tuple[list[UnitType], set[str], set[str], int]:
+    """Compress identical `(sku, category, unit_price_minor)` units in input line order."""
     ut_key_map: dict[tuple[str, str, int], list[tuple[int, int]]] = {}
     skus: set[str] = set()
     categories: set[str] = set()
@@ -1014,32 +980,32 @@ def price_cart(
         raw_total_minor += price * qty
         ut_key_map.setdefault((sku, cat, price), []).append((line_idx, qty))
 
-    unit_types: list[UnitType] = []
-    for idx, ((sku, cat, price), slices) in enumerate(ut_key_map.items()):
-        unit_types.append(
-            UnitType(
-                idx=idx,
-                sku=sku,
-                category=cat,
-                price_minor=price,
-                total_qty=sum(q for _, q in slices),
-                line_slices=tuple(slices),
-            )
+    unit_types = [
+        UnitType(
+            idx=idx,
+            sku=sku,
+            category=cat,
+            price_minor=price,
+            total_qty=sum(q for _, q in slices),
+            line_slices=tuple(slices),
         )
+        for idx, ((sku, cat, price), slices) in enumerate(ut_key_map.items())
+    ]
+    return unit_types, skus, categories, raw_total_minor
 
-    active_rules, rejected_list = gather_candidate_rules(
-        skus=skus,
-        categories=categories,
-        branch_id=branch_id,
-        at=at,
-        visit_in_month=visit_in_month,
-        ruleset=ruleset,
-        excluded_rules=excluded_rules,
-    )
 
-    budget = _SearchBudget()
-
-    # Check if connected-component splitting is safe using indexed lookup per unit type (O(cart), no O(cart*rules))
+def _plan_order_coupling(
+    unit_types: list[UnitType],
+    active_rules: list[CompiledRule],
+    ruleset: CompiledRuleSet,
+    raw_total_minor: int,
+) -> tuple[
+    dict[tuple[str, str, int], list[CompiledRule]],
+    list[CompiledRule],
+    list[CompiledRule],
+    bool,
+]:
+    """Build per-unit index cache, filter dominated order rules, and decide component coupling."""
     active_ids = {r.id for r in active_rules}
     ut_indexed_rules: dict[tuple[str, str, int], list[CompiledRule]] = {}
     max_item_saving_est = 0
@@ -1074,41 +1040,34 @@ def price_cart(
                 touched_multi_rules[r.id] = r
                 if r.type == "bxgy" and r.get_target is not None and r.get_target.matches(ut.sku, ut.category):
                     max_bxgy_u = ut.price_minor
-        # A unit cannot simultaneously take a non-stackable per-unit promo AND be free via bxgy
         max_item_saving_est += ut.total_qty * min(ut.price_minor, max(best_ns_u, max_bxgy_u) + st_u)
 
-    # Tight upper bound on extra saving from bundle rules
     max_bundle_extra = 0
     for r in touched_multi_rules.values():
-        if r.type == "bundle":
-            comp_max = 0
-            apps_bound = r.max_applications if r.max_applications is not None else 1_000_000
-            for c in r.bundle_components:
-                matched_uts = [ut for ut in unit_types if c.target.matches(ut.sku, ut.category)]
-                avail_c = sum(ut.total_qty for ut in matched_uts)
-                apps_bound = min(apps_bound, avail_c // c.qty)
-                best_c = max((ut.price_minor for ut in matched_uts), default=0)
-                comp_max += c.qty * best_c
-            if apps_bound > 0 and comp_max > r.bundle_price_minor:
-                max_bundle_extra += apps_bound * (comp_max - r.bundle_price_minor)
+        if r.type != "bundle":
+            continue
+        comp_max = 0
+        apps_bound = r.max_applications if r.max_applications is not None else 1_000_000
+        for c in r.bundle_components:
+            matched_uts = [ut for ut in unit_types if c.target.matches(ut.sku, ut.category)]
+            avail_c = sum(ut.total_qty for ut in matched_uts)
+            apps_bound = min(apps_bound, avail_c // c.qty)
+            best_c = max((ut.price_minor for ut in matched_uts), default=0)
+            comp_max += c.qty * best_c
+        if apps_bound > 0 and comp_max > r.bundle_price_minor:
+            max_bundle_extra += apps_bound * (comp_max - r.bundle_price_minor)
 
-    max_saving_est = min(raw_total_minor, max_item_saving_est + max_bundle_extra)
-    min_possible_subtotal = raw_total_minor - max_saving_est
+    min_possible_subtotal = raw_total_minor - min(raw_total_minor, max_item_saving_est + max_bundle_extra)
 
-    # Exact dominance filter for non-stackable fixed order_rules:
-    # An ungrouped rule `r_best` always eligible at `min_possible_subtotal` strictly dominates
-    # any worse non-stackable fixed order rule with equal/smaller saving and worse sort_key.
     raw_order_rules = [r for r in active_rules if r.kind == 2 and r.min_spend_minor <= raw_total_minor]
     always_free_ns = [
         r for r in raw_order_rules
         if not r.stackable and r.group is None and r.percent_bp == 0 and r.min_spend_minor <= min_possible_subtotal
     ]
-    dom_order_rules: list[CompiledRule] = []
-    best_dom: CompiledRule | None = None
-    if always_free_ns:
-        best_dom = min(always_free_ns, key=lambda r: (-r.off_minor, r.sort_key))
+    best_dom = min(always_free_ns, key=lambda r: (-r.off_minor, r.sort_key)) if always_free_ns else None
 
     dominated_order_ids: set[str] = set()
+    order_rules: list[CompiledRule] = []
     for r in raw_order_rules:
         if (
             best_dom is not None
@@ -1118,11 +1077,13 @@ def price_cart(
             and (-r.off_minor, r.sort_key) > (-best_dom.off_minor, best_dom.sort_key)
         ):
             dominated_order_ids.add(r.id)
-            continue
-        dom_order_rules.append(r)
+        else:
+            order_rules.append(r)
 
-    order_rules = dom_order_rules
-    search_active_rules = [r for r in active_rules if r.id not in dominated_order_ids and (r.kind != 2 or r.min_spend_minor <= raw_total_minor)]
+    search_active_rules = [
+        r for r in active_rules
+        if r.id not in dominated_order_ids and (r.kind != 2 or r.min_spend_minor <= raw_total_minor)
+    ]
     item_groups = {r.group for r in active_rules if r.kind != 2 and r.group is not None}
     group_counts: dict[str, int] = {}
     for r in active_rules:
@@ -1137,138 +1098,162 @@ def price_cart(
         or (r.group is not None and (r.group in item_groups or group_counts[r.group] >= 2))
         for r in order_rules
     )
+    return ut_indexed_rules, order_rules, search_active_rules, coupled_by_order
 
-    # Materialize per-line allocations and trace
+
+def _record_applied(
+    applied_entries: dict[str, dict[str, Any]],
+    rule: CompiledRule,
+    units: list[str],
+    saving: int,
+) -> None:
+    entry = applied_entries.get(rule.id)
+    if entry is None:
+        entry = {"rule": rule.id, "units": [], "saving": 0}
+        if rule.per_customer_days is not None:
+            entry["conditional"] = "customer_limit"
+        applied_entries[rule.id] = entry
+    entry["units"].extend(units)
+    entry["saving"] += saving
+
+
+def _materialize_component(
+    comp_uts: list[UnitType],
+    sol: _Solution,
+    unit_types: list[UnitType],
+    ut_unit_pool: list[list[tuple[int, str, int]]],
+    item_disc: list[int],
+    bundle_disc: list[int],
+    applied_entries: dict[str, dict[str, Any]],
+    chosen_group_winners: dict[str, str | None],
+) -> None:
+    """Assign winning multi-unit, bundle-spread, and per-unit discounts to concrete lines and units."""
+    chosen_group_winners.update(sol.group_choices)
+    ut_index_by_key = {(u.sku, u.category, u.price_minor): u.idx for u in unit_types}
+    cursors: dict[tuple[str, str, int], int] = {}
+    global_pools: list[list[tuple[int, str, int]]] = []
+    for ut in comp_uts:
+        key = (ut.sku, ut.category, ut.price_minor)
+        global_pools.append(ut_unit_pool[ut_index_by_key[key]])
+        cursors[key] = 0
+
+    for ma in sol.multi_apps:
+        if ma.rule.type == "bxgy":
+            buy_only = [ma.consumed[i] - ma.get_consumed[i] for i in range(len(comp_uts))]
+            app_units: list[str] = []
+            for i, ut in enumerate(comp_uts):
+                key = (ut.sku, ut.category, ut.price_minor)
+                pool, pos = global_pools[i], cursors[key]
+                for _ in range(buy_only[i]):
+                    app_units.append(pool[pos][1])
+                    pos += 1
+                for _ in range(ma.get_consumed[i]):
+                    l_idx, uid, u_price = pool[pos]
+                    app_units.append(uid)
+                    item_disc[l_idx] += u_price
+                    pos += 1
+                cursors[key] = pos
+            _record_applied(applied_entries, ma.rule, app_units, ma.saving)
+        else:
+            part_lines: list[int] = []
+            part_uids: list[str] = []
+            part_prices: list[int] = []
+            for i, ut in enumerate(comp_uts):
+                key = (ut.sku, ut.category, ut.price_minor)
+                pool, pos = global_pools[i], cursors[key]
+                for _ in range(ma.consumed[i]):
+                    l_idx, uid, u_price = pool[pos]
+                    part_lines.append(l_idx)
+                    part_uids.append(uid)
+                    part_prices.append(u_price)
+                    pos += 1
+                cursors[key] = pos
+            for l_idx, share in zip(part_lines, spread(ma.saving, part_prices)):
+                bundle_disc[l_idx] += share
+            _record_applied(applied_entries, ma.rule, part_uids, ma.saving)
+
+    for i, ut in enumerate(comp_uts):
+        key = (ut.sku, ut.category, ut.price_minor)
+        pool, pos = global_pools[i], cursors[key]
+        for cnt, rules_tup, per_u_saving in sol.unit_picks[i]:
+            for _ in range(cnt):
+                l_idx, uid, _ = pool[pos]
+                pos += 1
+                if per_u_saving <= 0 or not rules_tup:
+                    continue
+                item_disc[l_idx] += per_u_saving
+                rem_cap = per_u_saving
+                for r in rules_tup:
+                    r_save = min(rem_cap, _rule_unit_saving(r, ut.price_minor))
+                    if r_save > 0:
+                        _record_applied(applied_entries, r, [uid], r_save)
+                        rem_cap -= r_save
+        cursors[key] = pos
+
+
+def price_cart(
+    cart: dict[str, Any],
+    context: dict[str, Any],
+    ruleset: CompiledRuleSet,
+    *,
+    excluded_rules: frozenset[str] = frozenset(),
+) -> dict[str, Any]:
+    """Price a cart deterministically under `ruleset`."""
+    lines_in = cart["lines"]
+    branch_id = str(context.get("branch_id", ""))
+    visit_in_month = int(context.get("visit_in_month", 1))
+    at = _parse_context_at(context)
+
+    unit_types, skus, categories, raw_total_minor = _build_unit_types(lines_in)
+    active_rules, rejected_list = gather_candidate_rules(
+        skus=skus,
+        categories=categories,
+        branch_id=branch_id,
+        at=at,
+        visit_in_month=visit_in_month,
+        ruleset=ruleset,
+        excluded_rules=excluded_rules,
+    )
+
+    ut_indexed_rules, order_rules, search_active_rules, coupled_by_order = _plan_order_coupling(
+        unit_types, active_rules, ruleset, raw_total_minor
+    )
+
     n_lines = len(lines_in)
-    line_unit_ids: list[list[str]] = [
+    line_unit_ids = [
         [f"{line['line_id']}#{k}" for k in range(1, int(line["qty"]) + 1)]
         for line in lines_in
     ]
-    # Track next available unit offset inside each UnitType's flattened line units
-    ut_unit_pool: list[list[tuple[int, str, int]]] = []
-    for ut in unit_types:
-        pool: list[tuple[int, str, int]] = []
-        for l_idx, l_qty in ut.line_slices:
-            for k in range(l_qty):
-                # Find unit_id from line_unit_ids (slices are in line order so each line appears once per ut)
-                pool.append((l_idx, line_unit_ids[l_idx][k], ut.price_minor))
-        ut_unit_ids = pool
-        ut_unit_pool.append(ut_unit_ids)
+    ut_unit_pool = [
+        [(l_idx, line_unit_ids[l_idx][k], ut.price_minor) for l_idx, l_qty in ut.line_slices for k in range(l_qty)]
+        for ut in unit_types
+    ]
 
+    budget = _SearchBudget()
     item_disc = [0] * n_lines
     bundle_disc = [0] * n_lines
     applied_entries: dict[str, dict[str, Any]] = {}
     chosen_group_winners: dict[str, str | None] = {}
 
-    def record_applied(rule: CompiledRule, units: list[str], saving: int) -> None:
-        entry = applied_entries.get(rule.id)
-        if entry is None:
-            entry = {
-                "rule": rule.id,
-                "units": [],
-                "saving": 0,
-            }
-            if rule.per_customer_days is not None:
-                entry["conditional"] = "customer_limit"
-            applied_entries[rule.id] = entry
-        entry["units"].extend(units)
-        entry["saving"] += saving
-
-    def materialize_component(comp_uts: list[UnitType], sol: _Solution) -> None:
-        chosen_group_winners.update(sol.group_choices)
-        # Map component unit_type to global unit pool cursors
-        # Notice comp_uts have original line_slices!
-        cursors: dict[tuple[str, str, int], int] = {}
-        global_pools: list[list[tuple[int, str, int]]] = []
-        for ut in comp_uts:
-            key = (ut.sku, ut.category, ut.price_minor)
-            g_idx = next(u.idx for u in unit_types if (u.sku, u.category, u.price_minor) == key)
-            global_pools.append(ut_unit_pool[g_idx])
-            cursors[key] = 0
-
-        # 1. Multi-unit applications
-        for ma in sol.multi_apps:
-            if ma.rule.type == "bxgy":
-                buy_only = [ma.consumed[i] - ma.get_consumed[i] for i in range(len(comp_uts))]
-                app_units: list[str] = []
-                for i, ut in enumerate(comp_uts):
-                    key = (ut.sku, ut.category, ut.price_minor)
-                    pool = global_pools[i]
-                    pos = cursors[key]
-                    # Consume buy units
-                    for _ in range(buy_only[i]):
-                        _, uid, _ = pool[pos]
-                        app_units.append(uid)
-                        pos += 1
-                    # Consume get (free) units
-                    for _ in range(ma.get_consumed[i]):
-                        l_idx, uid, u_price = pool[pos]
-                        app_units.append(uid)
-                        item_disc[l_idx] += u_price
-                        pos += 1
-                    cursors[key] = pos
-                record_applied(ma.rule, app_units, ma.saving)
-            else:
-                # bundle: spread bundle saving across participating component units
-                part_lines: list[int] = []
-                part_uids: list[str] = []
-                part_prices: list[int] = []
-                for i, ut in enumerate(comp_uts):
-                    key = (ut.sku, ut.category, ut.price_minor)
-                    pool = global_pools[i]
-                    pos = cursors[key]
-                    for _ in range(ma.consumed[i]):
-                        l_idx, uid, u_price = pool[pos]
-                        part_lines.append(l_idx)
-                        part_uids.append(uid)
-                        part_prices.append(u_price)
-                        pos += 1
-                    cursors[key] = pos
-                shares = spread(ma.saving, part_prices)
-                for l_idx, share in zip(part_lines, shares):
-                    bundle_disc[l_idx] += share
-                record_applied(ma.rule, part_uids, ma.saving)
-
-        # 2. Per-unit applications
-        for i, ut in enumerate(comp_uts):
-            key = (ut.sku, ut.category, ut.price_minor)
-            pool = global_pools[i]
-            pos = cursors[key]
-            for cnt, rules_tup, per_u_saving in sol.unit_picks[i]:
-                for _ in range(cnt):
-                    l_idx, uid, _ = pool[pos]
-                    pos += 1
-                    if per_u_saving <= 0 or not rules_tup:
-                        continue
-                    item_disc[l_idx] += per_u_saving
-                    # Attribute unit saving across rules_tup (usually 1 rule; if stackable, split up to cap)
-                    rem_cap = per_u_saving
-                    for r in rules_tup:
-                        r_save = min(rem_cap, _rule_unit_saving(r, ut.price_minor))
-                        if r_save > 0:
-                            record_applied(r, [uid], r_save)
-                            rem_cap -= r_save
-            cursors[key] = pos
-
     chosen_order_rules: tuple[tuple[CompiledRule, int], ...] = ()
     if coupled_by_order:
         sol = _solve_coupled(unit_types, search_active_rules, budget, ut_indexed_rules=ut_indexed_rules)
-        materialize_component(unit_types, sol)
+        _materialize_component(
+            unit_types, sol, unit_types, ut_unit_pool, item_disc, bundle_disc, applied_entries, chosen_group_winners
+        )
         chosen_order_rules = sol.order_rules
     else:
-        components = _split_components(unit_types, search_active_rules)
-        for comp_uts, comp_rules in components:
+        for comp_uts, comp_rules in _split_components(unit_types, search_active_rules):
             sol = _solve_coupled(comp_uts, comp_rules, budget, ut_indexed_rules=ut_indexed_rules)
-            materialize_component(comp_uts, sol)
-        # Any order rule whose group wasn't coupled with item rules is the sole rule in its group
+            _materialize_component(
+                comp_uts, sol, unit_types, ut_unit_pool, item_disc, bundle_disc, applied_entries, chosen_group_winners
+            )
         for r in order_rules:
             if r.group is not None and r.group not in chosen_group_winners:
                 chosen_group_winners[r.group] = r.id
-        # Apply any min_spend==0 (or uncoupled) order rules on post-item subtotal
         sub_after_items = raw_total_minor - sum(item_disc) - sum(bundle_disc)
         _, chosen_order_rules = _best_order_level(sub_after_items, order_rules, chosen_group_winners)
 
-    # 3. Spread order-level discounts across lines
     order_total_saving = sum(s for _, s in chosen_order_rules)
     weights = [
         int(lines_in[i]["unit_price_minor"]) * int(lines_in[i]["qty"]) - item_disc[i] - bundle_disc[i]
@@ -1279,21 +1264,16 @@ def price_cart(
     for r, r_save in chosen_order_rules:
         if r.group is not None:
             chosen_group_winners[r.group] = r.id
-        record_applied(r, [], r_save)
+        _record_applied(applied_entries, r, [], r_save)
 
-    # 4. Build rejected list for active candidates that did not apply
     applied_ids = set(applied_entries.keys())
     for r in active_rules:
         if r.id in applied_ids:
             continue
-        if r.group is not None:
-            winner = chosen_group_winners.get(r.group)
-            if winner is not None and winner != r.id:
-                rejected_list.append({"rule": r.id, "reason": f"exclusive_with:{winner}"})
-                continue
-        rejected_list.append({"rule": r.id, "reason": "worse_total"})
+        winner = chosen_group_winners.get(r.group) if r.group is not None else None
+        reason = f"exclusive_with:{winner}" if (winner is not None and winner != r.id) else "worse_total"
+        rejected_list.append({"rule": r.id, "reason": reason})
 
-    # 5. Assemble line breakdown and final trace
     lines_out: list[dict[str, Any]] = []
     total_discount_minor = 0
     for i, line in enumerate(lines_in):
@@ -1326,7 +1306,6 @@ def price_cart(
         search_status="truncated" if budget.truncated else "exact",
         nodes_visited=budget.nodes,
     )
-
     result = {
         "version": ruleset.version,
         "raw_total_minor": raw_total_minor,

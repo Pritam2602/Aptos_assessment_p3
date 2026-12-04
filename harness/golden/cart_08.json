@@ -1,0 +1,65 @@
+{
+  "name": "greedy_loser_08_bxgy_mixed_price_same_category",
+  "greedy_should_lose": true,
+  "context": {
+    "branch_id": "B1",
+    "at": "2026-12-04T10:00:00Z",
+    "visit_in_month": 1
+  },
+  "excluded_rules": [],
+  "cart": {
+    "lines": [
+      {
+        "line_id": "L1",
+        "sku": "SHIRT-A",
+        "category": "shirts",
+        "unit_price_minor": 3000,
+        "qty": 2
+      },
+      {
+        "line_id": "L2",
+        "sku": "SHIRT-B",
+        "category": "shirts",
+        "unit_price_minor": 1000,
+        "qty": 2
+      }
+    ]
+  },
+  "rules": [
+    {
+      "id": "R-SHIRT-B2G1",
+      "type": "bxgy",
+      "params": {
+        "buy": {
+          "target": {
+            "categories": [
+              "shirts"
+            ]
+          },
+          "qty": 2
+        },
+        "get": {
+          "target": {
+            "categories": [
+              "shirts"
+            ]
+          },
+          "qty": 1
+        }
+      }
+    },
+    {
+      "id": "R-A25",
+      "type": "percent_off",
+      "target": {
+        "skus": [
+          "SHIRT-A"
+        ]
+      },
+      "params": {
+        "percent_bp": 2500
+      }
+    }
+  ],
+  "expected_total_minor": 6250
+}

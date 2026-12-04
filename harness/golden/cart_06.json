@@ -1,0 +1,65 @@
+{
+  "name": "greedy_loser_06_bxgy_vs_fixed_on_buy_units",
+  "greedy_should_lose": true,
+  "context": {
+    "branch_id": "B1",
+    "at": "2026-12-04T10:00:00Z",
+    "visit_in_month": 1
+  },
+  "excluded_rules": [],
+  "cart": {
+    "lines": [
+      {
+        "line_id": "L1",
+        "sku": "COF",
+        "category": "cafe",
+        "unit_price_minor": 600,
+        "qty": 2
+      },
+      {
+        "line_id": "L2",
+        "sku": "PST",
+        "category": "cafe",
+        "unit_price_minor": 400,
+        "qty": 1
+      }
+    ]
+  },
+  "rules": [
+    {
+      "id": "R-B2G1",
+      "type": "bxgy",
+      "params": {
+        "buy": {
+          "target": {
+            "skus": [
+              "COF"
+            ]
+          },
+          "qty": 2
+        },
+        "get": {
+          "target": {
+            "skus": [
+              "PST"
+            ]
+          },
+          "qty": 1
+        }
+      }
+    },
+    {
+      "id": "R-COFFEE250",
+      "type": "fixed_off",
+      "target": {
+        "skus": [
+          "COF"
+        ]
+      },
+      "params": {
+        "off_minor": 250
+      }
+    }
+  ],
+  "expected_total_minor": 1100
+}

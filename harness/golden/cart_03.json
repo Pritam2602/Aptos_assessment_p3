@@ -1,0 +1,44 @@
+{
+  "name": "greedy_loser_03_partial_unit_downgrade_threshold",
+  "greedy_should_lose": true,
+  "context": {
+    "branch_id": "B1",
+    "at": "2026-12-04T10:00:00Z",
+    "visit_in_month": 1
+  },
+  "excluded_rules": [],
+  "cart": {
+    "lines": [
+      {
+        "line_id": "L1",
+        "sku": "JEANS",
+        "category": "pants",
+        "unit_price_minor": 5000,
+        "qty": 2
+      }
+    ]
+  },
+  "rules": [
+    {
+      "id": "R-JEANS30",
+      "type": "percent_off",
+      "target": {
+        "skus": [
+          "JEANS"
+        ]
+      },
+      "params": {
+        "percent_bp": 3000
+      }
+    },
+    {
+      "id": "R-ORDER25",
+      "type": "order_threshold",
+      "params": {
+        "min_spend_minor": 8500,
+        "off_minor": 2500
+      }
+    }
+  ],
+  "expected_total_minor": 6000
+}

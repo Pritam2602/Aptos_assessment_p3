@@ -1,0 +1,80 @@
+{
+  "name": "greedy_loser_07_exclusivity_group_cascade",
+  "greedy_should_lose": true,
+  "context": {
+    "branch_id": "B1",
+    "at": "2026-12-04T10:00:00Z",
+    "visit_in_month": 1
+  },
+  "excluded_rules": [],
+  "cart": {
+    "lines": [
+      {
+        "line_id": "L1",
+        "sku": "SHIRT",
+        "category": "apparel",
+        "unit_price_minor": 3000,
+        "qty": 1
+      },
+      {
+        "line_id": "L2",
+        "sku": "TIE",
+        "category": "apparel",
+        "unit_price_minor": 1500,
+        "qty": 1
+      }
+    ]
+  },
+  "rules": [
+    {
+      "id": "R-G1-A",
+      "type": "bundle",
+      "group": "g1",
+      "params": {
+        "components": [
+          {
+            "target": {
+              "skus": [
+                "SHIRT"
+              ]
+            }
+          },
+          {
+            "target": {
+              "skus": [
+                "TIE"
+              ]
+            }
+          }
+        ],
+        "price_minor": 3600
+      }
+    },
+    {
+      "id": "R-G1-B",
+      "type": "percent_off",
+      "group": "g1",
+      "target": {
+        "skus": [
+          "SHIRT"
+        ]
+      },
+      "params": {
+        "percent_bp": 2500
+      }
+    },
+    {
+      "id": "R-TIE600",
+      "type": "fixed_off",
+      "target": {
+        "skus": [
+          "TIE"
+        ]
+      },
+      "params": {
+        "off_minor": 600
+      }
+    }
+  ],
+  "expected_total_minor": 3150
+}

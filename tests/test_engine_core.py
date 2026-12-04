@@ -287,3 +287,26 @@ def test_bundle_spread_and_stackable_rules() -> None:
     assert res["lines"][1]["bundle_discount_minor"] == 250
     assert res["lines"][2]["item_discount_minor"] == 300
     _assert_line_sum_invariant(res)
+
+
+def test_zero_price_line_and_duplicate_sku_lines_and_order_percent() -> None:
+    rs = compile_ruleset(
+        1,
+        [
+            {"id": "R-ORD-PCT", "type": "order_threshold", "params": {"min_spend_minor": 2000, "percent_bp": 1000}},
+            {"id": "R-BXGY", "type": "bxgy", "params": {"buy": {"target": {"skus": ["SHIRT"]}, "qty": 2}, "get": {"target": {"skus": ["CAP"]}, "qty": 1}}},
+        ],
+    )
+    cart = {
+        "lines": [
+            {"line_id": "L1", "sku": "SHIRT", "category": "apparel", "unit_price_minor": 1000, "qty": 1},
+            {"line_id": "L2", "sku": "SHIRT", "category": "apparel", "unit_price_minor": 1000, "qty": 1},
+            {"line_id": "L3", "sku": "CAP", "category": "acc", "unit_price_minor": 500, "qty": 1},
+            {"line_id": "L4", "sku": "FREEBIE", "category": "promo", "unit_price_minor": 0, "qty": 2},
+        ]
+    }
+    res = price_cart(cart, CTX, rs)
+    # Raw = 2500; BXGY saves 500 -> post-item = 2000 >= 2000; 10% order saves 200 -> total = 1800
+    assert res["total_minor"] == 1800
+    assert res["lines"][3]["total_discount_minor"] == 0
+    _assert_line_sum_invariant(res)

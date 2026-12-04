@@ -1,0 +1,46 @@
+{
+  "name": "group_31_order_rule_vs_item_rule_in_same_group",
+  "greedy_should_lose": false,
+  "context": {
+    "branch_id": "B1",
+    "at": "2026-12-04T10:00:00Z",
+    "visit_in_month": 1
+  },
+  "excluded_rules": [],
+  "cart": {
+    "lines": [
+      {
+        "line_id": "L1",
+        "sku": "A",
+        "category": "c",
+        "unit_price_minor": 1200,
+        "qty": 1
+      }
+    ]
+  },
+  "rules": [
+    {
+      "id": "R31-ITEM",
+      "type": "fixed_off",
+      "group": "G",
+      "target": {
+        "skus": [
+          "A"
+        ]
+      },
+      "params": {
+        "off_minor": 450
+      }
+    },
+    {
+      "id": "R31-ORD",
+      "type": "order_threshold",
+      "group": "G",
+      "params": {
+        "min_spend_minor": 1000,
+        "off_minor": 300
+      }
+    }
+  ],
+  "expected_total_minor": 750
+}

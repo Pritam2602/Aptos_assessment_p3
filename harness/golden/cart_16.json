@@ -1,0 +1,52 @@
+{
+  "name": "edge_16_exact_tie_break",
+  "greedy_should_lose": false,
+  "context": {
+    "branch_id": "B1",
+    "at": "2026-12-04T10:00:00Z",
+    "visit_in_month": 1
+  },
+  "excluded_rules": [],
+  "cart": {
+    "lines": [
+      {
+        "line_id": "L1",
+        "sku": "A",
+        "category": "c",
+        "unit_price_minor": 1500,
+        "qty": 1
+      }
+    ]
+  },
+  "rules": [
+    {
+      "id": "R-B",
+      "type": "fixed_off",
+      "target": {
+        "skus": [
+          "A"
+        ]
+      },
+      "params": {
+        "off_minor": 500
+      },
+      "group": "G",
+      "priority": 10
+    },
+    {
+      "id": "R-A",
+      "type": "fixed_off",
+      "target": {
+        "skus": [
+          "A"
+        ]
+      },
+      "params": {
+        "off_minor": 500
+      },
+      "group": "G",
+      "priority": 10
+    }
+  ],
+  "expected_total_minor": 1000
+}

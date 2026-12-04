@@ -1,0 +1,7227 @@
+{
+  "name": "scale_30line_500rules_38",
+  "greedy_should_lose": false,
+  "context": {
+    "branch_id": "B1",
+    "at": "2026-12-04T10:00:00Z",
+    "visit_in_month": 1
+  },
+  "excluded_rules": [],
+  "cart": {
+    "lines": [
+      {
+        "line_id": "L1",
+        "sku": "SKU-034",
+        "category": "cat-04",
+        "unit_price_minor": 2000,
+        "qty": 2
+      },
+      {
+        "line_id": "L2",
+        "sku": "SKU-082",
+        "category": "cat-02",
+        "unit_price_minor": 1200,
+        "qty": 1
+      },
+      {
+        "line_id": "L3",
+        "sku": "SKU-081",
+        "category": "cat-01",
+        "unit_price_minor": 800,
+        "qty": 2
+      },
+      {
+        "line_id": "L4",
+        "sku": "SKU-051",
+        "category": "cat-01",
+        "unit_price_minor": 2000,
+        "qty": 1
+      },
+      {
+        "line_id": "L5",
+        "sku": "SKU-061",
+        "category": "cat-01",
+        "unit_price_minor": 3200,
+        "qty": 2
+      },
+      {
+        "line_id": "L6",
+        "sku": "SKU-008",
+        "category": "cat-08",
+        "unit_price_minor": 2000,
+        "qty": 2
+      },
+      {
+        "line_id": "L7",
+        "sku": "SKU-075",
+        "category": "cat-05",
+        "unit_price_minor": 2500,
+        "qty": 3
+      },
+      {
+        "line_id": "L8",
+        "sku": "SKU-018",
+        "category": "cat-08",
+        "unit_price_minor": 1200,
+        "qty": 3
+      },
+      {
+        "line_id": "L9",
+        "sku": "SKU-087",
+        "category": "cat-07",
+        "unit_price_minor": 1200,
+        "qty": 2
+      },
+      {
+        "line_id": "L10",
+        "sku": "SKU-098",
+        "category": "cat-08",
+        "unit_price_minor": 3200,
+        "qty": 1
+      },
+      {
+        "line_id": "L11",
+        "sku": "SKU-068",
+        "category": "cat-08",
+        "unit_price_minor": 2000,
+        "qty": 2
+      },
+      {
+        "line_id": "L12",
+        "sku": "SKU-072",
+        "category": "cat-02",
+        "unit_price_minor": 1500,
+        "qty": 1
+      },
+      {
+        "line_id": "L13",
+        "sku": "SKU-025",
+        "category": "cat-05",
+        "unit_price_minor": 800,
+        "qty": 3
+      },
+      {
+        "line_id": "L14",
+        "sku": "SKU-066",
+        "category": "cat-06",
+        "unit_price_minor": 1500,
+        "qty": 1
+      },
+      {
+        "line_id": "L15",
+        "sku": "SKU-019",
+        "category": "cat-09",
+        "unit_price_minor": 3200,
+        "qty": 1
+      },
+      {
+        "line_id": "L16",
+        "sku": "SKU-065",
+        "category": "cat-05",
+        "unit_price_minor": 1200,
+        "qty": 3
+      },
+      {
+        "line_id": "L17",
+        "sku": "SKU-038",
+        "category": "cat-08",
+        "unit_price_minor": 800,
+        "qty": 2
+      },
+      {
+        "line_id": "L18",
+        "sku": "SKU-043",
+        "category": "cat-03",
+        "unit_price_minor": 2000,
+        "qty": 1
+      },
+      {
+        "line_id": "L19",
+        "sku": "SKU-076",
+        "category": "cat-06",
+        "unit_price_minor": 3200,
+        "qty": 2
+      },
+      {
+        "line_id": "L20",
+        "sku": "SKU-097",
+        "category": "cat-07",
+        "unit_price_minor": 2500,
+        "qty": 3
+      },
+      {
+        "line_id": "L21",
+        "sku": "SKU-059",
+        "category": "cat-09",
+        "unit_price_minor": 2000,
+        "qty": 1
+      },
+      {
+        "line_id": "L22",
+        "sku": "SKU-099",
+        "category": "cat-09",
+        "unit_price_minor": 2500,
+        "qty": 3
+      },
+      {
+        "line_id": "L23",
+        "sku": "SKU-084",
+        "category": "cat-04",
+        "unit_price_minor": 1500,
+        "qty": 3
+      },
+      {
+        "line_id": "L24",
+        "sku": "SKU-021",
+        "category": "cat-01",
+        "unit_price_minor": 800,
+        "qty": 2
+      },
+      {
+        "line_id": "L25",
+        "sku": "SKU-080",
+        "category": "cat-00",
+        "unit_price_minor": 800,
+        "qty": 3
+      },
+      {
+        "line_id": "L26",
+        "sku": "SKU-083",
+        "category": "cat-03",
+        "unit_price_minor": 1500,
+        "qty": 1
+      },
+      {
+        "line_id": "L27",
+        "sku": "SKU-055",
+        "category": "cat-05",
+        "unit_price_minor": 800,
+        "qty": 2
+      },
+      {
+        "line_id": "L28",
+        "sku": "SKU-078",
+        "category": "cat-08",
+        "unit_price_minor": 2500,
+        "qty": 2
+      },
+      {
+        "line_id": "L29",
+        "sku": "SKU-090",
+        "category": "cat-00",
+        "unit_price_minor": 3200,
+        "qty": 1
+      },
+      {
+        "line_id": "L30",
+        "sku": "SKU-026",
+        "category": "cat-06",
+        "unit_price_minor": 1500,
+        "qty": 1
+      }
+    ]
+  },
+  "rules": [
+    {
+      "id": "R-500-0000",
+      "type": "percent_off",
+      "target": {
+        "skus": [
+          "SKU-000"
+        ]
+      },
+      "params": {
+        "percent_bp": 1000
+      },
+      "priority": 10,
+      "group": "G-SKU-000"
+    },
+    {
+      "id": "R-500-0001",
+      "type": "fixed_off",
+      "target": {
+        "skus": [
+          "SKU-001"
+        ]
+      },
+      "params": {
+        "off_minor": 200
+      },
+      "priority": 10,
+      "group": "G-SKU-001"
+    },
+    {
+      "id": "R-500-0002",
+      "type": "percent_off",
+      "target": {
+        "skus": [
+          "SKU-002"
+        ]
+      },
+      "params": {
+        "percent_bp": 2000
+      },
+      "priority": 10,
+      "group": "G-SKU-002"
+    },
+    {
+      "id": "R-500-0003",
+      "type": "fixed_off",
+      "target": {
+        "skus": [
+          "SKU-003"
+        ]
+      },
+      "params": {
+        "off_minor": 100
+      },
+      "priority": 10,
+      "group": "G-SKU-003"
+    },
+    {
+      "id": "R-500-0004",
+      "type": "percent_off",
+      "target": {
+        "skus": [
+          "SKU-004"
+        ]
+      },
+      "params": {
+        "percent_bp": 1000
+      },
+      "priority": 10,
+      "group": "G-SKU-004"
+    },
+    {
+      "id": "R-500-0005",
+      "type": "fixed_off",
+      "target": {
+        "skus": [
+          "SKU-005"
+        ]
+      },
+      "params": {
+        "off_minor": 300
+      },
+      "priority": 10,
+      "group": "G-SKU-005"
+    },
+    {
+      "id": "R-500-0006",
+      "type": "percent_off",
+      "target": {
+        "skus": [
+          "SKU-006"
+        ]
+      },
+      "params": {
+        "percent_bp": 2000
+      },
+      "priority": 10,
+      "group": "G-SKU-006"
+    },
+    {
+      "id": "R-500-0007",
+      "type": "fixed_off",
+      "target": {
+        "skus": [
+          "SKU-007"
+        ]
+      },
+      "params": {
+        "off_minor": 200
+      },
+      "priority": 10,
+      "group": "G-SKU-007"
+    },
+    {
+      "id": "R-500-0008",
+      "type": "percent_off",
+      "target": {
+        "skus": [
+          "SKU-008"
+        ]
+      },
+      "params": {
+        "percent_bp": 1000
+      },
+      "priority": 10,
+      "group": "G-SKU-008"
+    },
+    {
+      "id": "R-500-0009",
+      "type": "fixed_off",
+      "target": {
+        "skus": [
+          "SKU-009"
+        ]
+      },
+      "params": {
+        "off_minor": 100
+      },
+      "priority": 10,
+      "group": "G-SKU-009"
+    },
+    {
+      "id": "R-500-0010",
+      "type": "percent_off",
+      "target": {
+        "skus": [
+          "SKU-010"
+        ]
+      },
+      "params": {
+        "percent_bp": 2000
+      },
+      "priority": 10,
+      "group": "G-SKU-010"
+    },
+    {
+      "id": "R-500-0011",
+      "type": "fixed_off",
+      "target": {
+        "skus": [
+          "SKU-011"
+        ]
+      },
+      "params": {
+        "off_minor": 300
+      },
+      "priority": 10,
+      "group": "G-SKU-011"
+    },
+    {
+      "id": "R-500-0012",
+      "type": "percent_off",
+      "target": {
+        "skus": [
+          "SKU-012"
+        ]
+      },
+      "params": {
+        "percent_bp": 1000
+      },
+      "priority": 10,
+      "group": "G-SKU-012"
+    },
+    {
+      "id": "R-500-0013",
+      "type": "fixed_off",
+      "target": {
+        "skus": [
+          "SKU-013"
+        ]
+      },
+      "params": {
+        "off_minor": 200
+      },
+      "priority": 10,
+      "group": "G-SKU-013"
+    },
+    {
+      "id": "R-500-0014",
+      "type": "percent_off",
+      "target": {
+        "skus": [
+          "SKU-014"
+        ]
+      },
+      "params": {
+        "percent_bp": 2000
+      },
+      "priority": 10,
+      "group": "G-SKU-014"
+    },
+    {
+      "id": "R-500-0015",
+      "type": "fixed_off",
+      "target": {
+        "skus": [
+          "SKU-015"
+        ]
+      },
+      "params": {
+        "off_minor": 100
+      },
+      "priority": 10,
+      "group": "G-SKU-015"
+    },
+    {
+      "id": "R-500-0016",
+      "type": "percent_off",
+      "target": {
+        "skus": [
+          "SKU-016"
+        ]
+      },
+      "params": {
+        "percent_bp": 1000
+      },
+      "priority": 10,
+      "group": "G-SKU-016"
+    },
+    {
+      "id": "R-500-0017",
+      "type": "fixed_off",
+      "target": {
+        "skus": [
+          "SKU-017"
+        ]
+      },
+      "params": {
+        "off_minor": 300
+      },
+      "priority": 10,
+      "group": "G-SKU-017"
+    },
+    {
+      "id": "R-500-0018",
+      "type": "percent_off",
+      "target": {
+        "skus": [
+          "SKU-018"
+        ]
+      },
+      "params": {
+        "percent_bp": 2000
+      },
+      "priority": 10,
+      "group": "G-SKU-018"
+    },
+    {
+      "id": "R-500-0019",
+      "type": "fixed_off",
+      "target": {
+        "skus": [
+          "SKU-019"
+        ]
+      },
+      "params": {
+        "off_minor": 200
+      },
+      "priority": 10,
+      "group": "G-SKU-019"
+    },
+    {
+      "id": "R-500-0020",
+      "type": "percent_off",
+      "target": {
+        "skus": [
+          "SKU-020"
+        ]
+      },
+      "params": {
+        "percent_bp": 1000
+      },
+      "priority": 10,
+      "group": "G-SKU-020"
+    },
+    {
+      "id": "R-500-0021",
+      "type": "fixed_off",
+      "target": {
+        "skus": [
+          "SKU-021"
+        ]
+      },
+      "params": {
+        "off_minor": 100
+      },
+      "priority": 10,
+      "group": "G-SKU-021"
+    },
+    {
+      "id": "R-500-0022",
+      "type": "percent_off",
+      "target": {
+        "skus": [
+          "SKU-022"
+        ]
+      },
+      "params": {
+        "percent_bp": 2000
+      },
+      "priority": 10,
+      "group": "G-SKU-022"
+    },
+    {
+      "id": "R-500-0023",
+      "type": "fixed_off",
+      "target": {
+        "skus": [
+          "SKU-023"
+        ]
+      },
+      "params": {
+        "off_minor": 300
+      },
+      "priority": 10,
+      "group": "G-SKU-023"
+    },
+    {
+      "id": "R-500-0024",
+      "type": "percent_off",
+      "target": {
+        "skus": [
+          "SKU-024"
+        ]
+      },
+      "params": {
+        "percent_bp": 1000
+      },
+      "priority": 10,
+      "group": "G-SKU-024"
+    },
+    {
+      "id": "R-500-0025",
+      "type": "fixed_off",
+      "target": {
+        "skus": [
+          "SKU-025"
+        ]
+      },
+      "params": {
+        "off_minor": 200
+      },
+      "priority": 10,
+      "group": "G-SKU-025"
+    },
+    {
+      "id": "R-500-0026",
+      "type": "percent_off",
+      "target": {
+        "skus": [
+          "SKU-026"
+        ]
+      },
+      "params": {
+        "percent_bp": 2000
+      },
+      "priority": 10,
+      "group": "G-SKU-026"
+    },
+    {
+      "id": "R-500-0027",
+      "type": "fixed_off",
+      "target": {
+        "skus": [
+          "SKU-027"
+        ]
+      },
+      "params": {
+        "off_minor": 100
+      },
+      "priority": 10,
+      "group": "G-SKU-027"
+    },
+    {
+      "id": "R-500-0028",
+      "type": "percent_off",
+      "target": {
+        "skus": [
+          "SKU-028"
+        ]
+      },
+      "params": {
+        "percent_bp": 1000
+      },
+      "priority": 10,
+      "group": "G-SKU-028"
+    },
+    {
+      "id": "R-500-0029",
+      "type": "fixed_off",
+      "target": {
+        "skus": [
+          "SKU-029"
+        ]
+      },
+      "params": {
+        "off_minor": 300
+      },
+      "priority": 10,
+      "group": "G-SKU-029"
+    },
+    {
+      "id": "R-500-0030",
+      "type": "percent_off",
+      "target": {
+        "skus": [
+          "SKU-030"
+        ]
+      },
+      "params": {
+        "percent_bp": 2000
+      },
+      "priority": 10,
+      "group": "G-SKU-030"
+    },
+    {
+      "id": "R-500-0031",
+      "type": "fixed_off",
+      "target": {
+        "skus": [
+          "SKU-031"
+        ]
+      },
+      "params": {
+        "off_minor": 200
+      },
+      "priority": 10,
+      "group": "G-SKU-031"
+    },
+    {
+      "id": "R-500-0032",
+      "type": "percent_off",
+      "target": {
+        "skus": [
+          "SKU-032"
+        ]
+      },
+      "params": {
+        "percent_bp": 1000
+      },
+      "priority": 10,
+      "group": "G-SKU-032"
+    },
+    {
+      "id": "R-500-0033",
+      "type": "fixed_off",
+      "target": {
+        "skus": [
+          "SKU-033"
+        ]
+      },
+      "params": {
+        "off_minor": 100
+      },
+      "priority": 10,
+      "group": "G-SKU-033"
+    },
+    {
+      "id": "R-500-0034",
+      "type": "percent_off",
+      "target": {
+        "skus": [
+          "SKU-034"
+        ]
+      },
+      "params": {
+        "percent_bp": 2000
+      },
+      "priority": 10,
+      "group": "G-SKU-034"
+    },
+    {
+      "id": "R-500-0035",
+      "type": "fixed_off",
+      "target": {
+        "skus": [
+          "SKU-035"
+        ]
+      },
+      "params": {
+        "off_minor": 300
+      },
+      "priority": 10,
+      "group": "G-SKU-035"
+    },
+    {
+      "id": "R-500-0036",
+      "type": "percent_off",
+      "target": {
+        "skus": [
+          "SKU-036"
+        ]
+      },
+      "params": {
+        "percent_bp": 1000
+      },
+      "priority": 10,
+      "group": "G-SKU-036"
+    },
+    {
+      "id": "R-500-0037",
+      "type": "fixed_off",
+      "target": {
+        "skus": [
+          "SKU-037"
+        ]
+      },
+      "params": {
+        "off_minor": 200
+      },
+      "priority": 10,
+      "group": "G-SKU-037"
+    },
+    {
+      "id": "R-500-0038",
+      "type": "percent_off",
+      "target": {
+        "skus": [
+          "SKU-038"
+        ]
+      },
+      "params": {
+        "percent_bp": 2000
+      },
+      "priority": 10,
+      "group": "G-SKU-038"
+    },
+    {
+      "id": "R-500-0039",
+      "type": "fixed_off",
+      "target": {
+        "skus": [
+          "SKU-039"
+        ]
+      },
+      "params": {
+        "off_minor": 100
+      },
+      "priority": 10,
+      "group": "G-SKU-039"
+    },
+    {
+      "id": "R-500-0040",
+      "type": "percent_off",
+      "target": {
+        "skus": [
+          "SKU-040"
+        ]
+      },
+      "params": {
+        "percent_bp": 1000
+      },
+      "priority": 10,
+      "group": "G-SKU-040"
+    },
+    {
+      "id": "R-500-0041",
+      "type": "fixed_off",
+      "target": {
+        "skus": [
+          "SKU-041"
+        ]
+      },
+      "params": {
+        "off_minor": 300
+      },
+      "priority": 10,
+      "group": "G-SKU-041"
+    },
+    {
+      "id": "R-500-0042",
+      "type": "percent_off",
+      "target": {
+        "skus": [
+          "SKU-042"
+        ]
+      },
+      "params": {
+        "percent_bp": 2000
+      },
+      "priority": 10,
+      "group": "G-SKU-042"
+    },
+    {
+      "id": "R-500-0043",
+      "type": "fixed_off",
+      "target": {
+        "skus": [
+          "SKU-043"
+        ]
+      },
+      "params": {
+        "off_minor": 200
+      },
+      "priority": 10,
+      "group": "G-SKU-043"
+    },
+    {
+      "id": "R-500-0044",
+      "type": "percent_off",
+      "target": {
+        "skus": [
+          "SKU-044"
+        ]
+      },
+      "params": {
+        "percent_bp": 1000
+      },
+      "priority": 10,
+      "group": "G-SKU-044"
+    },
+    {
+      "id": "R-500-0045",
+      "type": "fixed_off",
+      "target": {
+        "skus": [
+          "SKU-045"
+        ]
+      },
+      "params": {
+        "off_minor": 100
+      },
+      "priority": 10,
+      "group": "G-SKU-045"
+    },
+    {
+      "id": "R-500-0046",
+      "type": "percent_off",
+      "target": {
+        "skus": [
+          "SKU-046"
+        ]
+      },
+      "params": {
+        "percent_bp": 2000
+      },
+      "priority": 10,
+      "group": "G-SKU-046"
+    },
+    {
+      "id": "R-500-0047",
+      "type": "fixed_off",
+      "target": {
+        "skus": [
+          "SKU-047"
+        ]
+      },
+      "params": {
+        "off_minor": 300
+      },
+      "priority": 10,
+      "group": "G-SKU-047"
+    },
+    {
+      "id": "R-500-0048",
+      "type": "percent_off",
+      "target": {
+        "skus": [
+          "SKU-048"
+        ]
+      },
+      "params": {
+        "percent_bp": 1000
+      },
+      "priority": 10,
+      "group": "G-SKU-048"
+    },
+    {
+      "id": "R-500-0049",
+      "type": "fixed_off",
+      "target": {
+        "skus": [
+          "SKU-049"
+        ]
+      },
+      "params": {
+        "off_minor": 200
+      },
+      "priority": 10,
+      "group": "G-SKU-049"
+    },
+    {
+      "id": "R-500-0050",
+      "type": "percent_off",
+      "target": {
+        "skus": [
+          "SKU-050"
+        ]
+      },
+      "params": {
+        "percent_bp": 2000
+      },
+      "priority": 10,
+      "group": "G-SKU-050"
+    },
+    {
+      "id": "R-500-0051",
+      "type": "fixed_off",
+      "target": {
+        "skus": [
+          "SKU-051"
+        ]
+      },
+      "params": {
+        "off_minor": 100
+      },
+      "priority": 10,
+      "group": "G-SKU-051"
+    },
+    {
+      "id": "R-500-0052",
+      "type": "percent_off",
+      "target": {
+        "skus": [
+          "SKU-052"
+        ]
+      },
+      "params": {
+        "percent_bp": 1000
+      },
+      "priority": 10,
+      "group": "G-SKU-052"
+    },
+    {
+      "id": "R-500-0053",
+      "type": "fixed_off",
+      "target": {
+        "skus": [
+          "SKU-053"
+        ]
+      },
+      "params": {
+        "off_minor": 300
+      },
+      "priority": 10,
+      "group": "G-SKU-053"
+    },
+    {
+      "id": "R-500-0054",
+      "type": "percent_off",
+      "target": {
+        "skus": [
+          "SKU-054"
+        ]
+      },
+      "params": {
+        "percent_bp": 2000
+      },
+      "priority": 10,
+      "group": "G-SKU-054"
+    },
+    {
+      "id": "R-500-0055",
+      "type": "fixed_off",
+      "target": {
+        "skus": [
+          "SKU-055"
+        ]
+      },
+      "params": {
+        "off_minor": 200
+      },
+      "priority": 10,
+      "group": "G-SKU-055"
+    },
+    {
+      "id": "R-500-0056",
+      "type": "percent_off",
+      "target": {
+        "skus": [
+          "SKU-056"
+        ]
+      },
+      "params": {
+        "percent_bp": 1000
+      },
+      "priority": 10,
+      "group": "G-SKU-056"
+    },
+    {
+      "id": "R-500-0057",
+      "type": "fixed_off",
+      "target": {
+        "skus": [
+          "SKU-057"
+        ]
+      },
+      "params": {
+        "off_minor": 100
+      },
+      "priority": 10,
+      "group": "G-SKU-057"
+    },
+    {
+      "id": "R-500-0058",
+      "type": "percent_off",
+      "target": {
+        "skus": [
+          "SKU-058"
+        ]
+      },
+      "params": {
+        "percent_bp": 2000
+      },
+      "priority": 10,
+      "group": "G-SKU-058"
+    },
+    {
+      "id": "R-500-0059",
+      "type": "fixed_off",
+      "target": {
+        "skus": [
+          "SKU-059"
+        ]
+      },
+      "params": {
+        "off_minor": 300
+      },
+      "priority": 10,
+      "group": "G-SKU-059"
+    },
+    {
+      "id": "R-500-0060",
+      "type": "percent_off",
+      "target": {
+        "skus": [
+          "SKU-060"
+        ]
+      },
+      "params": {
+        "percent_bp": 1000
+      },
+      "priority": 10,
+      "group": "G-SKU-060"
+    },
+    {
+      "id": "R-500-0061",
+      "type": "fixed_off",
+      "target": {
+        "skus": [
+          "SKU-061"
+        ]
+      },
+      "params": {
+        "off_minor": 200
+      },
+      "priority": 10,
+      "group": "G-SKU-061"
+    },
+    {
+      "id": "R-500-0062",
+      "type": "percent_off",
+      "target": {
+        "skus": [
+          "SKU-062"
+        ]
+      },
+      "params": {
+        "percent_bp": 2000
+      },
+      "priority": 10,
+      "group": "G-SKU-062"
+    },
+    {
+      "id": "R-500-0063",
+      "type": "fixed_off",
+      "target": {
+        "skus": [
+          "SKU-063"
+        ]
+      },
+      "params": {
+        "off_minor": 100
+      },
+      "priority": 10,
+      "group": "G-SKU-063"
+    },
+    {
+      "id": "R-500-0064",
+      "type": "percent_off",
+      "target": {
+        "skus": [
+          "SKU-064"
+        ]
+      },
+      "params": {
+        "percent_bp": 1000
+      },
+      "priority": 10,
+      "group": "G-SKU-064"
+    },
+    {
+      "id": "R-500-0065",
+      "type": "fixed_off",
+      "target": {
+        "skus": [
+          "SKU-065"
+        ]
+      },
+      "params": {
+        "off_minor": 300
+      },
+      "priority": 10,
+      "group": "G-SKU-065"
+    },
+    {
+      "id": "R-500-0066",
+      "type": "percent_off",
+      "target": {
+        "skus": [
+          "SKU-066"
+        ]
+      },
+      "params": {
+        "percent_bp": 2000
+      },
+      "priority": 10,
+      "group": "G-SKU-066"
+    },
+    {
+      "id": "R-500-0067",
+      "type": "fixed_off",
+      "target": {
+        "skus": [
+          "SKU-067"
+        ]
+      },
+      "params": {
+        "off_minor": 200
+      },
+      "priority": 10,
+      "group": "G-SKU-067"
+    },
+    {
+      "id": "R-500-0068",
+      "type": "percent_off",
+      "target": {
+        "skus": [
+          "SKU-068"
+        ]
+      },
+      "params": {
+        "percent_bp": 1000
+      },
+      "priority": 10,
+      "group": "G-SKU-068"
+    },
+    {
+      "id": "R-500-0069",
+      "type": "fixed_off",
+      "target": {
+        "skus": [
+          "SKU-069"
+        ]
+      },
+      "params": {
+        "off_minor": 100
+      },
+      "priority": 10,
+      "group": "G-SKU-069"
+    },
+    {
+      "id": "R-500-0070",
+      "type": "percent_off",
+      "target": {
+        "skus": [
+          "SKU-070"
+        ]
+      },
+      "params": {
+        "percent_bp": 2000
+      },
+      "priority": 10,
+      "group": "G-SKU-070"
+    },
+    {
+      "id": "R-500-0071",
+      "type": "fixed_off",
+      "target": {
+        "skus": [
+          "SKU-071"
+        ]
+      },
+      "params": {
+        "off_minor": 300
+      },
+      "priority": 10,
+      "group": "G-SKU-071"
+    },
+    {
+      "id": "R-500-0072",
+      "type": "percent_off",
+      "target": {
+        "skus": [
+          "SKU-072"
+        ]
+      },
+      "params": {
+        "percent_bp": 1000
+      },
+      "priority": 10,
+      "group": "G-SKU-072"
+    },
+    {
+      "id": "R-500-0073",
+      "type": "fixed_off",
+      "target": {
+        "skus": [
+          "SKU-073"
+        ]
+      },
+      "params": {
+        "off_minor": 200
+      },
+      "priority": 10,
+      "group": "G-SKU-073"
+    },
+    {
+      "id": "R-500-0074",
+      "type": "percent_off",
+      "target": {
+        "skus": [
+          "SKU-074"
+        ]
+      },
+      "params": {
+        "percent_bp": 2000
+      },
+      "priority": 10,
+      "group": "G-SKU-074"
+    },
+    {
+      "id": "R-500-0075",
+      "type": "fixed_off",
+      "target": {
+        "skus": [
+          "SKU-075"
+        ]
+      },
+      "params": {
+        "off_minor": 100
+      },
+      "priority": 10,
+      "group": "G-SKU-075"
+    },
+    {
+      "id": "R-500-0076",
+      "type": "percent_off",
+      "target": {
+        "skus": [
+          "SKU-076"
+        ]
+      },
+      "params": {
+        "percent_bp": 1000
+      },
+      "priority": 10,
+      "group": "G-SKU-076"
+    },
+    {
+      "id": "R-500-0077",
+      "type": "fixed_off",
+      "target": {
+        "skus": [
+          "SKU-077"
+        ]
+      },
+      "params": {
+        "off_minor": 300
+      },
+      "priority": 10,
+      "group": "G-SKU-077"
+    },
+    {
+      "id": "R-500-0078",
+      "type": "percent_off",
+      "target": {
+        "skus": [
+          "SKU-078"
+        ]
+      },
+      "params": {
+        "percent_bp": 2000
+      },
+      "priority": 10,
+      "group": "G-SKU-078"
+    },
+    {
+      "id": "R-500-0079",
+      "type": "fixed_off",
+      "target": {
+        "skus": [
+          "SKU-079"
+        ]
+      },
+      "params": {
+        "off_minor": 200
+      },
+      "priority": 10,
+      "group": "G-SKU-079"
+    },
+    {
+      "id": "R-500-0080",
+      "type": "percent_off",
+      "target": {
+        "skus": [
+          "SKU-080"
+        ]
+      },
+      "params": {
+        "percent_bp": 1000
+      },
+      "priority": 10,
+      "group": "G-SKU-080"
+    },
+    {
+      "id": "R-500-0081",
+      "type": "fixed_off",
+      "target": {
+        "skus": [
+          "SKU-081"
+        ]
+      },
+      "params": {
+        "off_minor": 100
+      },
+      "priority": 10,
+      "group": "G-SKU-081"
+    },
+    {
+      "id": "R-500-0082",
+      "type": "percent_off",
+      "target": {
+        "skus": [
+          "SKU-082"
+        ]
+      },
+      "params": {
+        "percent_bp": 2000
+      },
+      "priority": 10,
+      "group": "G-SKU-082"
+    },
+    {
+      "id": "R-500-0083",
+      "type": "fixed_off",
+      "target": {
+        "skus": [
+          "SKU-083"
+        ]
+      },
+      "params": {
+        "off_minor": 300
+      },
+      "priority": 10,
+      "group": "G-SKU-083"
+    },
+    {
+      "id": "R-500-0084",
+      "type": "percent_off",
+      "target": {
+        "skus": [
+          "SKU-084"
+        ]
+      },
+      "params": {
+        "percent_bp": 1000
+      },
+      "priority": 10,
+      "group": "G-SKU-084"
+    },
+    {
+      "id": "R-500-0085",
+      "type": "fixed_off",
+      "target": {
+        "skus": [
+          "SKU-085"
+        ]
+      },
+      "params": {
+        "off_minor": 200
+      },
+      "priority": 10,
+      "group": "G-SKU-085"
+    },
+    {
+      "id": "R-500-0086",
+      "type": "percent_off",
+      "target": {
+        "skus": [
+          "SKU-086"
+        ]
+      },
+      "params": {
+        "percent_bp": 2000
+      },
+      "priority": 10,
+      "group": "G-SKU-086"
+    },
+    {
+      "id": "R-500-0087",
+      "type": "fixed_off",
+      "target": {
+        "skus": [
+          "SKU-087"
+        ]
+      },
+      "params": {
+        "off_minor": 100
+      },
+      "priority": 10,
+      "group": "G-SKU-087"
+    },
+    {
+      "id": "R-500-0088",
+      "type": "percent_off",
+      "target": {
+        "skus": [
+          "SKU-088"
+        ]
+      },
+      "params": {
+        "percent_bp": 1000
+      },
+      "priority": 10,
+      "group": "G-SKU-088"
+    },
+    {
+      "id": "R-500-0089",
+      "type": "fixed_off",
+      "target": {
+        "skus": [
+          "SKU-089"
+        ]
+      },
+      "params": {
+        "off_minor": 300
+      },
+      "priority": 10,
+      "group": "G-SKU-089"
+    },
+    {
+      "id": "R-500-0090",
+      "type": "percent_off",
+      "target": {
+        "skus": [
+          "SKU-090"
+        ]
+      },
+      "params": {
+        "percent_bp": 2000
+      },
+      "priority": 10,
+      "group": "G-SKU-090"
+    },
+    {
+      "id": "R-500-0091",
+      "type": "fixed_off",
+      "target": {
+        "skus": [
+          "SKU-091"
+        ]
+      },
+      "params": {
+        "off_minor": 200
+      },
+      "priority": 10,
+      "group": "G-SKU-091"
+    },
+    {
+      "id": "R-500-0092",
+      "type": "percent_off",
+      "target": {
+        "skus": [
+          "SKU-092"
+        ]
+      },
+      "params": {
+        "percent_bp": 1000
+      },
+      "priority": 10,
+      "group": "G-SKU-092"
+    },
+    {
+      "id": "R-500-0093",
+      "type": "fixed_off",
+      "target": {
+        "skus": [
+          "SKU-093"
+        ]
+      },
+      "params": {
+        "off_minor": 100
+      },
+      "priority": 10,
+      "group": "G-SKU-093"
+    },
+    {
+      "id": "R-500-0094",
+      "type": "percent_off",
+      "target": {
+        "skus": [
+          "SKU-094"
+        ]
+      },
+      "params": {
+        "percent_bp": 2000
+      },
+      "priority": 10,
+      "group": "G-SKU-094"
+    },
+    {
+      "id": "R-500-0095",
+      "type": "fixed_off",
+      "target": {
+        "skus": [
+          "SKU-095"
+        ]
+      },
+      "params": {
+        "off_minor": 300
+      },
+      "priority": 10,
+      "group": "G-SKU-095"
+    },
+    {
+      "id": "R-500-0096",
+      "type": "percent_off",
+      "target": {
+        "skus": [
+          "SKU-096"
+        ]
+      },
+      "params": {
+        "percent_bp": 1000
+      },
+      "priority": 10,
+      "group": "G-SKU-096"
+    },
+    {
+      "id": "R-500-0097",
+      "type": "fixed_off",
+      "target": {
+        "skus": [
+          "SKU-097"
+        ]
+      },
+      "params": {
+        "off_minor": 200
+      },
+      "priority": 10,
+      "group": "G-SKU-097"
+    },
+    {
+      "id": "R-500-0098",
+      "type": "percent_off",
+      "target": {
+        "skus": [
+          "SKU-098"
+        ]
+      },
+      "params": {
+        "percent_bp": 2000
+      },
+      "priority": 10,
+      "group": "G-SKU-098"
+    },
+    {
+      "id": "R-500-0099",
+      "type": "fixed_off",
+      "target": {
+        "skus": [
+          "SKU-099"
+        ]
+      },
+      "params": {
+        "off_minor": 100
+      },
+      "priority": 10,
+      "group": "G-SKU-099"
+    },
+    {
+      "id": "R-500-0100",
+      "type": "percent_off",
+      "target": {
+        "skus": [
+          "SKU-000"
+        ]
+      },
+      "params": {
+        "percent_bp": 1000
+      },
+      "priority": 10,
+      "group": "G-SKU-000"
+    },
+    {
+      "id": "R-500-0101",
+      "type": "fixed_off",
+      "target": {
+        "skus": [
+          "SKU-001"
+        ]
+      },
+      "params": {
+        "off_minor": 300
+      },
+      "priority": 10,
+      "group": "G-SKU-001"
+    },
+    {
+      "id": "R-500-0102",
+      "type": "percent_off",
+      "target": {
+        "skus": [
+          "SKU-002"
+        ]
+      },
+      "params": {
+        "percent_bp": 2000
+      },
+      "priority": 10,
+      "group": "G-SKU-002"
+    },
+    {
+      "id": "R-500-0103",
+      "type": "fixed_off",
+      "target": {
+        "skus": [
+          "SKU-003"
+        ]
+      },
+      "params": {
+        "off_minor": 200
+      },
+      "priority": 10,
+      "group": "G-SKU-003"
+    },
+    {
+      "id": "R-500-0104",
+      "type": "percent_off",
+      "target": {
+        "skus": [
+          "SKU-004"
+        ]
+      },
+      "params": {
+        "percent_bp": 1000
+      },
+      "priority": 10,
+      "group": "G-SKU-004"
+    },
+    {
+      "id": "R-500-0105",
+      "type": "fixed_off",
+      "target": {
+        "skus": [
+          "SKU-005"
+        ]
+      },
+      "params": {
+        "off_minor": 100
+      },
+      "priority": 10,
+      "group": "G-SKU-005"
+    },
+    {
+      "id": "R-500-0106",
+      "type": "percent_off",
+      "target": {
+        "skus": [
+          "SKU-006"
+        ]
+      },
+      "params": {
+        "percent_bp": 2000
+      },
+      "priority": 10,
+      "group": "G-SKU-006"
+    },
+    {
+      "id": "R-500-0107",
+      "type": "fixed_off",
+      "target": {
+        "skus": [
+          "SKU-007"
+        ]
+      },
+      "params": {
+        "off_minor": 300
+      },
+      "priority": 10,
+      "group": "G-SKU-007"
+    },
+    {
+      "id": "R-500-0108",
+      "type": "percent_off",
+      "target": {
+        "skus": [
+          "SKU-008"
+        ]
+      },
+      "params": {
+        "percent_bp": 1000
+      },
+      "priority": 10,
+      "group": "G-SKU-008"
+    },
+    {
+      "id": "R-500-0109",
+      "type": "fixed_off",
+      "target": {
+        "skus": [
+          "SKU-009"
+        ]
+      },
+      "params": {
+        "off_minor": 200
+      },
+      "priority": 10,
+      "group": "G-SKU-009"
+    },
+    {
+      "id": "R-500-0110",
+      "type": "percent_off",
+      "target": {
+        "skus": [
+          "SKU-010"
+        ]
+      },
+      "params": {
+        "percent_bp": 2000
+      },
+      "priority": 10,
+      "group": "G-SKU-010"
+    },
+    {
+      "id": "R-500-0111",
+      "type": "fixed_off",
+      "target": {
+        "skus": [
+          "SKU-011"
+        ]
+      },
+      "params": {
+        "off_minor": 100
+      },
+      "priority": 10,
+      "group": "G-SKU-011"
+    },
+    {
+      "id": "R-500-0112",
+      "type": "percent_off",
+      "target": {
+        "skus": [
+          "SKU-012"
+        ]
+      },
+      "params": {
+        "percent_bp": 1000
+      },
+      "priority": 10,
+      "group": "G-SKU-012"
+    },
+    {
+      "id": "R-500-0113",
+      "type": "fixed_off",
+      "target": {
+        "skus": [
+          "SKU-013"
+        ]
+      },
+      "params": {
+        "off_minor": 300
+      },
+      "priority": 10,
+      "group": "G-SKU-013"
+    },
+    {
+      "id": "R-500-0114",
+      "type": "percent_off",
+      "target": {
+        "skus": [
+          "SKU-014"
+        ]
+      },
+      "params": {
+        "percent_bp": 2000
+      },
+      "priority": 10,
+      "group": "G-SKU-014"
+    },
+    {
+      "id": "R-500-0115",
+      "type": "fixed_off",
+      "target": {
+        "skus": [
+          "SKU-015"
+        ]
+      },
+      "params": {
+        "off_minor": 200
+      },
+      "priority": 10,
+      "group": "G-SKU-015"
+    },
+    {
+      "id": "R-500-0116",
+      "type": "percent_off",
+      "target": {
+        "skus": [
+          "SKU-016"
+        ]
+      },
+      "params": {
+        "percent_bp": 1000
+      },
+      "priority": 10,
+      "group": "G-SKU-016"
+    },
+    {
+      "id": "R-500-0117",
+      "type": "fixed_off",
+      "target": {
+        "skus": [
+          "SKU-017"
+        ]
+      },
+      "params": {
+        "off_minor": 100
+      },
+      "priority": 10,
+      "group": "G-SKU-017"
+    },
+    {
+      "id": "R-500-0118",
+      "type": "percent_off",
+      "target": {
+        "skus": [
+          "SKU-018"
+        ]
+      },
+      "params": {
+        "percent_bp": 2000
+      },
+      "priority": 10,
+      "group": "G-SKU-018"
+    },
+    {
+      "id": "R-500-0119",
+      "type": "fixed_off",
+      "target": {
+        "skus": [
+          "SKU-019"
+        ]
+      },
+      "params": {
+        "off_minor": 300
+      },
+      "priority": 10,
+      "group": "G-SKU-019"
+    },
+    {
+      "id": "R-500-0120",
+      "type": "percent_off",
+      "target": {
+        "skus": [
+          "SKU-020"
+        ]
+      },
+      "params": {
+        "percent_bp": 1000
+      },
+      "priority": 10,
+      "group": "G-SKU-020"
+    },
+    {
+      "id": "R-500-0121",
+      "type": "fixed_off",
+      "target": {
+        "skus": [
+          "SKU-021"
+        ]
+      },
+      "params": {
+        "off_minor": 200
+      },
+      "priority": 10,
+      "group": "G-SKU-021"
+    },
+    {
+      "id": "R-500-0122",
+      "type": "percent_off",
+      "target": {
+        "skus": [
+          "SKU-022"
+        ]
+      },
+      "params": {
+        "percent_bp": 2000
+      },
+      "priority": 10,
+      "group": "G-SKU-022"
+    },
+    {
+      "id": "R-500-0123",
+      "type": "fixed_off",
+      "target": {
+        "skus": [
+          "SKU-023"
+        ]
+      },
+      "params": {
+        "off_minor": 100
+      },
+      "priority": 10,
+      "group": "G-SKU-023"
+    },
+    {
+      "id": "R-500-0124",
+      "type": "percent_off",
+      "target": {
+        "skus": [
+          "SKU-024"
+        ]
+      },
+      "params": {
+        "percent_bp": 1000
+      },
+      "priority": 10,
+      "group": "G-SKU-024"
+    },
+    {
+      "id": "R-500-0125",
+      "type": "fixed_off",
+      "target": {
+        "skus": [
+          "SKU-025"
+        ]
+      },
+      "params": {
+        "off_minor": 300
+      },
+      "priority": 10,
+      "group": "G-SKU-025"
+    },
+    {
+      "id": "R-500-0126",
+      "type": "percent_off",
+      "target": {
+        "skus": [
+          "SKU-026"
+        ]
+      },
+      "params": {
+        "percent_bp": 2000
+      },
+      "priority": 10,
+      "group": "G-SKU-026"
+    },
+    {
+      "id": "R-500-0127",
+      "type": "fixed_off",
+      "target": {
+        "skus": [
+          "SKU-027"
+        ]
+      },
+      "params": {
+        "off_minor": 200
+      },
+      "priority": 10,
+      "group": "G-SKU-027"
+    },
+    {
+      "id": "R-500-0128",
+      "type": "percent_off",
+      "target": {
+        "skus": [
+          "SKU-028"
+        ]
+      },
+      "params": {
+        "percent_bp": 1000
+      },
+      "priority": 10,
+      "group": "G-SKU-028"
+    },
+    {
+      "id": "R-500-0129",
+      "type": "fixed_off",
+      "target": {
+        "skus": [
+          "SKU-029"
+        ]
+      },
+      "params": {
+        "off_minor": 100
+      },
+      "priority": 10,
+      "group": "G-SKU-029"
+    },
+    {
+      "id": "R-500-0130",
+      "type": "percent_off",
+      "target": {
+        "skus": [
+          "SKU-030"
+        ]
+      },
+      "params": {
+        "percent_bp": 2000
+      },
+      "priority": 10,
+      "group": "G-SKU-030"
+    },
+    {
+      "id": "R-500-0131",
+      "type": "fixed_off",
+      "target": {
+        "skus": [
+          "SKU-031"
+        ]
+      },
+      "params": {
+        "off_minor": 300
+      },
+      "priority": 10,
+      "group": "G-SKU-031"
+    },
+    {
+      "id": "R-500-0132",
+      "type": "percent_off",
+      "target": {
+        "skus": [
+          "SKU-032"
+        ]
+      },
+      "params": {
+        "percent_bp": 1000
+      },
+      "priority": 10,
+      "group": "G-SKU-032"
+    },
+    {
+      "id": "R-500-0133",
+      "type": "fixed_off",
+      "target": {
+        "skus": [
+          "SKU-033"
+        ]
+      },
+      "params": {
+        "off_minor": 200
+      },
+      "priority": 10,
+      "group": "G-SKU-033"
+    },
+    {
+      "id": "R-500-0134",
+      "type": "percent_off",
+      "target": {
+        "skus": [
+          "SKU-034"
+        ]
+      },
+      "params": {
+        "percent_bp": 2000
+      },
+      "priority": 10,
+      "group": "G-SKU-034"
+    },
+    {
+      "id": "R-500-0135",
+      "type": "fixed_off",
+      "target": {
+        "skus": [
+          "SKU-035"
+        ]
+      },
+      "params": {
+        "off_minor": 100
+      },
+      "priority": 10,
+      "group": "G-SKU-035"
+    },
+    {
+      "id": "R-500-0136",
+      "type": "percent_off",
+      "target": {
+        "skus": [
+          "SKU-036"
+        ]
+      },
+      "params": {
+        "percent_bp": 1000
+      },
+      "priority": 10,
+      "group": "G-SKU-036"
+    },
+    {
+      "id": "R-500-0137",
+      "type": "fixed_off",
+      "target": {
+        "skus": [
+          "SKU-037"
+        ]
+      },
+      "params": {
+        "off_minor": 300
+      },
+      "priority": 10,
+      "group": "G-SKU-037"
+    },
+    {
+      "id": "R-500-0138",
+      "type": "percent_off",
+      "target": {
+        "skus": [
+          "SKU-038"
+        ]
+      },
+      "params": {
+        "percent_bp": 2000
+      },
+      "priority": 10,
+      "group": "G-SKU-038"
+    },
+    {
+      "id": "R-500-0139",
+      "type": "fixed_off",
+      "target": {
+        "skus": [
+          "SKU-039"
+        ]
+      },
+      "params": {
+        "off_minor": 200
+      },
+      "priority": 10,
+      "group": "G-SKU-039"
+    },
+    {
+      "id": "R-500-0140",
+      "type": "percent_off",
+      "target": {
+        "skus": [
+          "SKU-040"
+        ]
+      },
+      "params": {
+        "percent_bp": 1000
+      },
+      "priority": 10,
+      "group": "G-SKU-040"
+    },
+    {
+      "id": "R-500-0141",
+      "type": "fixed_off",
+      "target": {
+        "skus": [
+          "SKU-041"
+        ]
+      },
+      "params": {
+        "off_minor": 100
+      },
+      "priority": 10,
+      "group": "G-SKU-041"
+    },
+    {
+      "id": "R-500-0142",
+      "type": "percent_off",
+      "target": {
+        "skus": [
+          "SKU-042"
+        ]
+      },
+      "params": {
+        "percent_bp": 2000
+      },
+      "priority": 10,
+      "group": "G-SKU-042"
+    },
+    {
+      "id": "R-500-0143",
+      "type": "fixed_off",
+      "target": {
+        "skus": [
+          "SKU-043"
+        ]
+      },
+      "params": {
+        "off_minor": 300
+      },
+      "priority": 10,
+      "group": "G-SKU-043"
+    },
+    {
+      "id": "R-500-0144",
+      "type": "percent_off",
+      "target": {
+        "skus": [
+          "SKU-044"
+        ]
+      },
+      "params": {
+        "percent_bp": 1000
+      },
+      "priority": 10,
+      "group": "G-SKU-044"
+    },
+    {
+      "id": "R-500-0145",
+      "type": "fixed_off",
+      "target": {
+        "skus": [
+          "SKU-045"
+        ]
+      },
+      "params": {
+        "off_minor": 200
+      },
+      "priority": 10,
+      "group": "G-SKU-045"
+    },
+    {
+      "id": "R-500-0146",
+      "type": "percent_off",
+      "target": {
+        "skus": [
+          "SKU-046"
+        ]
+      },
+      "params": {
+        "percent_bp": 2000
+      },
+      "priority": 10,
+      "group": "G-SKU-046"
+    },
+    {
+      "id": "R-500-0147",
+      "type": "fixed_off",
+      "target": {
+        "skus": [
+          "SKU-047"
+        ]
+      },
+      "params": {
+        "off_minor": 100
+      },
+      "priority": 10,
+      "group": "G-SKU-047"
+    },
+    {
+      "id": "R-500-0148",
+      "type": "percent_off",
+      "target": {
+        "skus": [
+          "SKU-048"
+        ]
+      },
+      "params": {
+        "percent_bp": 1000
+      },
+      "priority": 10,
+      "group": "G-SKU-048"
+    },
+    {
+      "id": "R-500-0149",
+      "type": "fixed_off",
+      "target": {
+        "skus": [
+          "SKU-049"
+        ]
+      },
+      "params": {
+        "off_minor": 300
+      },
+      "priority": 10,
+      "group": "G-SKU-049"
+    },
+    {
+      "id": "R-500-0150",
+      "type": "percent_off",
+      "target": {
+        "skus": [
+          "SKU-050"
+        ]
+      },
+      "params": {
+        "percent_bp": 2000
+      },
+      "priority": 10,
+      "group": "G-SKU-050"
+    },
+    {
+      "id": "R-500-0151",
+      "type": "fixed_off",
+      "target": {
+        "skus": [
+          "SKU-051"
+        ]
+      },
+      "params": {
+        "off_minor": 200
+      },
+      "priority": 10,
+      "group": "G-SKU-051"
+    },
+    {
+      "id": "R-500-0152",
+      "type": "percent_off",
+      "target": {
+        "skus": [
+          "SKU-052"
+        ]
+      },
+      "params": {
+        "percent_bp": 1000
+      },
+      "priority": 10,
+      "group": "G-SKU-052"
+    },
+    {
+      "id": "R-500-0153",
+      "type": "fixed_off",
+      "target": {
+        "skus": [
+          "SKU-053"
+        ]
+      },
+      "params": {
+        "off_minor": 100
+      },
+      "priority": 10,
+      "group": "G-SKU-053"
+    },
+    {
+      "id": "R-500-0154",
+      "type": "percent_off",
+      "target": {
+        "skus": [
+          "SKU-054"
+        ]
+      },
+      "params": {
+        "percent_bp": 2000
+      },
+      "priority": 10,
+      "group": "G-SKU-054"
+    },
+    {
+      "id": "R-500-0155",
+      "type": "fixed_off",
+      "target": {
+        "skus": [
+          "SKU-055"
+        ]
+      },
+      "params": {
+        "off_minor": 300
+      },
+      "priority": 10,
+      "group": "G-SKU-055"
+    },
+    {
+      "id": "R-500-0156",
+      "type": "percent_off",
+      "target": {
+        "skus": [
+          "SKU-056"
+        ]
+      },
+      "params": {
+        "percent_bp": 1000
+      },
+      "priority": 10,
+      "group": "G-SKU-056"
+    },
+    {
+      "id": "R-500-0157",
+      "type": "fixed_off",
+      "target": {
+        "skus": [
+          "SKU-057"
+        ]
+      },
+      "params": {
+        "off_minor": 200
+      },
+      "priority": 10,
+      "group": "G-SKU-057"
+    },
+    {
+      "id": "R-500-0158",
+      "type": "percent_off",
+      "target": {
+        "skus": [
+          "SKU-058"
+        ]
+      },
+      "params": {
+        "percent_bp": 2000
+      },
+      "priority": 10,
+      "group": "G-SKU-058"
+    },
+    {
+      "id": "R-500-0159",
+      "type": "fixed_off",
+      "target": {
+        "skus": [
+          "SKU-059"
+        ]
+      },
+      "params": {
+        "off_minor": 100
+      },
+      "priority": 10,
+      "group": "G-SKU-059"
+    },
+    {
+      "id": "R-500-0160",
+      "type": "percent_off",
+      "target": {
+        "skus": [
+          "SKU-060"
+        ]
+      },
+      "params": {
+        "percent_bp": 1000
+      },
+      "priority": 10,
+      "group": "G-SKU-060"
+    },
+    {
+      "id": "R-500-0161",
+      "type": "fixed_off",
+      "target": {
+        "skus": [
+          "SKU-061"
+        ]
+      },
+      "params": {
+        "off_minor": 300
+      },
+      "priority": 10,
+      "group": "G-SKU-061"
+    },
+    {
+      "id": "R-500-0162",
+      "type": "percent_off",
+      "target": {
+        "skus": [
+          "SKU-062"
+        ]
+      },
+      "params": {
+        "percent_bp": 2000
+      },
+      "priority": 10,
+      "group": "G-SKU-062"
+    },
+    {
+      "id": "R-500-0163",
+      "type": "fixed_off",
+      "target": {
+        "skus": [
+          "SKU-063"
+        ]
+      },
+      "params": {
+        "off_minor": 200
+      },
+      "priority": 10,
+      "group": "G-SKU-063"
+    },
+    {
+      "id": "R-500-0164",
+      "type": "percent_off",
+      "target": {
+        "skus": [
+          "SKU-064"
+        ]
+      },
+      "params": {
+        "percent_bp": 1000
+      },
+      "priority": 10,
+      "group": "G-SKU-064"
+    },
+    {
+      "id": "R-500-0165",
+      "type": "fixed_off",
+      "target": {
+        "skus": [
+          "SKU-065"
+        ]
+      },
+      "params": {
+        "off_minor": 100
+      },
+      "priority": 10,
+      "group": "G-SKU-065"
+    },
+    {
+      "id": "R-500-0166",
+      "type": "percent_off",
+      "target": {
+        "skus": [
+          "SKU-066"
+        ]
+      },
+      "params": {
+        "percent_bp": 2000
+      },
+      "priority": 10,
+      "group": "G-SKU-066"
+    },
+    {
+      "id": "R-500-0167",
+      "type": "fixed_off",
+      "target": {
+        "skus": [
+          "SKU-067"
+        ]
+      },
+      "params": {
+        "off_minor": 300
+      },
+      "priority": 10,
+      "group": "G-SKU-067"
+    },
+    {
+      "id": "R-500-0168",
+      "type": "percent_off",
+      "target": {
+        "skus": [
+          "SKU-068"
+        ]
+      },
+      "params": {
+        "percent_bp": 1000
+      },
+      "priority": 10,
+      "group": "G-SKU-068"
+    },
+    {
+      "id": "R-500-0169",
+      "type": "fixed_off",
+      "target": {
+        "skus": [
+          "SKU-069"
+        ]
+      },
+      "params": {
+        "off_minor": 200
+      },
+      "priority": 10,
+      "group": "G-SKU-069"
+    },
+    {
+      "id": "R-500-0170",
+      "type": "percent_off",
+      "target": {
+        "skus": [
+          "SKU-070"
+        ]
+      },
+      "params": {
+        "percent_bp": 2000
+      },
+      "priority": 10,
+      "group": "G-SKU-070"
+    },
+    {
+      "id": "R-500-0171",
+      "type": "fixed_off",
+      "target": {
+        "skus": [
+          "SKU-071"
+        ]
+      },
+      "params": {
+        "off_minor": 100
+      },
+      "priority": 10,
+      "group": "G-SKU-071"
+    },
+    {
+      "id": "R-500-0172",
+      "type": "percent_off",
+      "target": {
+        "skus": [
+          "SKU-072"
+        ]
+      },
+      "params": {
+        "percent_bp": 1000
+      },
+      "priority": 10,
+      "group": "G-SKU-072"
+    },
+    {
+      "id": "R-500-0173",
+      "type": "fixed_off",
+      "target": {
+        "skus": [
+          "SKU-073"
+        ]
+      },
+      "params": {
+        "off_minor": 300
+      },
+      "priority": 10,
+      "group": "G-SKU-073"
+    },
+    {
+      "id": "R-500-0174",
+      "type": "percent_off",
+      "target": {
+        "skus": [
+          "SKU-074"
+        ]
+      },
+      "params": {
+        "percent_bp": 2000
+      },
+      "priority": 10,
+      "group": "G-SKU-074"
+    },
+    {
+      "id": "R-500-0175",
+      "type": "fixed_off",
+      "target": {
+        "skus": [
+          "SKU-075"
+        ]
+      },
+      "params": {
+        "off_minor": 200
+      },
+      "priority": 10,
+      "group": "G-SKU-075"
+    },
+    {
+      "id": "R-500-0176",
+      "type": "percent_off",
+      "target": {
+        "skus": [
+          "SKU-076"
+        ]
+      },
+      "params": {
+        "percent_bp": 1000
+      },
+      "priority": 10,
+      "group": "G-SKU-076"
+    },
+    {
+      "id": "R-500-0177",
+      "type": "fixed_off",
+      "target": {
+        "skus": [
+          "SKU-077"
+        ]
+      },
+      "params": {
+        "off_minor": 100
+      },
+      "priority": 10,
+      "group": "G-SKU-077"
+    },
+    {
+      "id": "R-500-0178",
+      "type": "percent_off",
+      "target": {
+        "skus": [
+          "SKU-078"
+        ]
+      },
+      "params": {
+        "percent_bp": 2000
+      },
+      "priority": 10,
+      "group": "G-SKU-078"
+    },
+    {
+      "id": "R-500-0179",
+      "type": "fixed_off",
+      "target": {
+        "skus": [
+          "SKU-079"
+        ]
+      },
+      "params": {
+        "off_minor": 300
+      },
+      "priority": 10,
+      "group": "G-SKU-079"
+    },
+    {
+      "id": "R-500-0180",
+      "type": "percent_off",
+      "target": {
+        "skus": [
+          "SKU-080"
+        ]
+      },
+      "params": {
+        "percent_bp": 1000
+      },
+      "priority": 10,
+      "group": "G-SKU-080"
+    },
+    {
+      "id": "R-500-0181",
+      "type": "fixed_off",
+      "target": {
+        "skus": [
+          "SKU-081"
+        ]
+      },
+      "params": {
+        "off_minor": 200
+      },
+      "priority": 10,
+      "group": "G-SKU-081"
+    },
+    {
+      "id": "R-500-0182",
+      "type": "percent_off",
+      "target": {
+        "skus": [
+          "SKU-082"
+        ]
+      },
+      "params": {
+        "percent_bp": 2000
+      },
+      "priority": 10,
+      "group": "G-SKU-082"
+    },
+    {
+      "id": "R-500-0183",
+      "type": "fixed_off",
+      "target": {
+        "skus": [
+          "SKU-083"
+        ]
+      },
+      "params": {
+        "off_minor": 100
+      },
+      "priority": 10,
+      "group": "G-SKU-083"
+    },
+    {
+      "id": "R-500-0184",
+      "type": "percent_off",
+      "target": {
+        "skus": [
+          "SKU-084"
+        ]
+      },
+      "params": {
+        "percent_bp": 1000
+      },
+      "priority": 10,
+      "group": "G-SKU-084"
+    },
+    {
+      "id": "R-500-0185",
+      "type": "fixed_off",
+      "target": {
+        "skus": [
+          "SKU-085"
+        ]
+      },
+      "params": {
+        "off_minor": 300
+      },
+      "priority": 10,
+      "group": "G-SKU-085"
+    },
+    {
+      "id": "R-500-0186",
+      "type": "percent_off",
+      "target": {
+        "skus": [
+          "SKU-086"
+        ]
+      },
+      "params": {
+        "percent_bp": 2000
+      },
+      "priority": 10,
+      "group": "G-SKU-086"
+    },
+    {
+      "id": "R-500-0187",
+      "type": "fixed_off",
+      "target": {
+        "skus": [
+          "SKU-087"
+        ]
+      },
+      "params": {
+        "off_minor": 200
+      },
+      "priority": 10,
+      "group": "G-SKU-087"
+    },
+    {
+      "id": "R-500-0188",
+      "type": "percent_off",
+      "target": {
+        "skus": [
+          "SKU-088"
+        ]
+      },
+      "params": {
+        "percent_bp": 1000
+      },
+      "priority": 10,
+      "group": "G-SKU-088"
+    },
+    {
+      "id": "R-500-0189",
+      "type": "fixed_off",
+      "target": {
+        "skus": [
+          "SKU-089"
+        ]
+      },
+      "params": {
+        "off_minor": 100
+      },
+      "priority": 10,
+      "group": "G-SKU-089"
+    },
+    {
+      "id": "R-500-0190",
+      "type": "percent_off",
+      "target": {
+        "skus": [
+          "SKU-090"
+        ]
+      },
+      "params": {
+        "percent_bp": 2000
+      },
+      "priority": 10,
+      "group": "G-SKU-090"
+    },
+    {
+      "id": "R-500-0191",
+      "type": "fixed_off",
+      "target": {
+        "skus": [
+          "SKU-091"
+        ]
+      },
+      "params": {
+        "off_minor": 300
+      },
+      "priority": 10,
+      "group": "G-SKU-091"
+    },
+    {
+      "id": "R-500-0192",
+      "type": "percent_off",
+      "target": {
+        "skus": [
+          "SKU-092"
+        ]
+      },
+      "params": {
+        "percent_bp": 1000
+      },
+      "priority": 10,
+      "group": "G-SKU-092"
+    },
+    {
+      "id": "R-500-0193",
+      "type": "fixed_off",
+      "target": {
+        "skus": [
+          "SKU-093"
+        ]
+      },
+      "params": {
+        "off_minor": 200
+      },
+      "priority": 10,
+      "group": "G-SKU-093"
+    },
+    {
+      "id": "R-500-0194",
+      "type": "percent_off",
+      "target": {
+        "skus": [
+          "SKU-094"
+        ]
+      },
+      "params": {
+        "percent_bp": 2000
+      },
+      "priority": 10,
+      "group": "G-SKU-094"
+    },
+    {
+      "id": "R-500-0195",
+      "type": "fixed_off",
+      "target": {
+        "skus": [
+          "SKU-095"
+        ]
+      },
+      "params": {
+        "off_minor": 100
+      },
+      "priority": 10,
+      "group": "G-SKU-095"
+    },
+    {
+      "id": "R-500-0196",
+      "type": "percent_off",
+      "target": {
+        "skus": [
+          "SKU-096"
+        ]
+      },
+      "params": {
+        "percent_bp": 1000
+      },
+      "priority": 10,
+      "group": "G-SKU-096"
+    },
+    {
+      "id": "R-500-0197",
+      "type": "fixed_off",
+      "target": {
+        "skus": [
+          "SKU-097"
+        ]
+      },
+      "params": {
+        "off_minor": 300
+      },
+      "priority": 10,
+      "group": "G-SKU-097"
+    },
+    {
+      "id": "R-500-0198",
+      "type": "percent_off",
+      "target": {
+        "skus": [
+          "SKU-098"
+        ]
+      },
+      "params": {
+        "percent_bp": 2000
+      },
+      "priority": 10,
+      "group": "G-SKU-098"
+    },
+    {
+      "id": "R-500-0199",
+      "type": "fixed_off",
+      "target": {
+        "skus": [
+          "SKU-099"
+        ]
+      },
+      "params": {
+        "off_minor": 200
+      },
+      "priority": 10,
+      "group": "G-SKU-099"
+    },
+    {
+      "id": "R-500-0200",
+      "type": "percent_off",
+      "target": {
+        "skus": [
+          "SKU-000"
+        ]
+      },
+      "params": {
+        "percent_bp": 1000
+      },
+      "priority": 10,
+      "group": "G-SKU-000"
+    },
+    {
+      "id": "R-500-0201",
+      "type": "fixed_off",
+      "target": {
+        "skus": [
+          "SKU-001"
+        ]
+      },
+      "params": {
+        "off_minor": 100
+      },
+      "priority": 10,
+      "group": "G-SKU-001"
+    },
+    {
+      "id": "R-500-0202",
+      "type": "percent_off",
+      "target": {
+        "skus": [
+          "SKU-002"
+        ]
+      },
+      "params": {
+        "percent_bp": 2000
+      },
+      "priority": 10,
+      "group": "G-SKU-002"
+    },
+    {
+      "id": "R-500-0203",
+      "type": "fixed_off",
+      "target": {
+        "skus": [
+          "SKU-003"
+        ]
+      },
+      "params": {
+        "off_minor": 300
+      },
+      "priority": 10,
+      "group": "G-SKU-003"
+    },
+    {
+      "id": "R-500-0204",
+      "type": "percent_off",
+      "target": {
+        "skus": [
+          "SKU-004"
+        ]
+      },
+      "params": {
+        "percent_bp": 1000
+      },
+      "priority": 10,
+      "group": "G-SKU-004"
+    },
+    {
+      "id": "R-500-0205",
+      "type": "fixed_off",
+      "target": {
+        "skus": [
+          "SKU-005"
+        ]
+      },
+      "params": {
+        "off_minor": 200
+      },
+      "priority": 10,
+      "group": "G-SKU-005"
+    },
+    {
+      "id": "R-500-0206",
+      "type": "percent_off",
+      "target": {
+        "skus": [
+          "SKU-006"
+        ]
+      },
+      "params": {
+        "percent_bp": 2000
+      },
+      "priority": 10,
+      "group": "G-SKU-006"
+    },
+    {
+      "id": "R-500-0207",
+      "type": "fixed_off",
+      "target": {
+        "skus": [
+          "SKU-007"
+        ]
+      },
+      "params": {
+        "off_minor": 100
+      },
+      "priority": 10,
+      "group": "G-SKU-007"
+    },
+    {
+      "id": "R-500-0208",
+      "type": "percent_off",
+      "target": {
+        "skus": [
+          "SKU-008"
+        ]
+      },
+      "params": {
+        "percent_bp": 1000
+      },
+      "priority": 10,
+      "group": "G-SKU-008"
+    },
+    {
+      "id": "R-500-0209",
+      "type": "fixed_off",
+      "target": {
+        "skus": [
+          "SKU-009"
+        ]
+      },
+      "params": {
+        "off_minor": 300
+      },
+      "priority": 10,
+      "group": "G-SKU-009"
+    },
+    {
+      "id": "R-500-0210",
+      "type": "percent_off",
+      "target": {
+        "skus": [
+          "SKU-010"
+        ]
+      },
+      "params": {
+        "percent_bp": 2000
+      },
+      "priority": 10,
+      "group": "G-SKU-010"
+    },
+    {
+      "id": "R-500-0211",
+      "type": "fixed_off",
+      "target": {
+        "skus": [
+          "SKU-011"
+        ]
+      },
+      "params": {
+        "off_minor": 200
+      },
+      "priority": 10,
+      "group": "G-SKU-011"
+    },
+    {
+      "id": "R-500-0212",
+      "type": "percent_off",
+      "target": {
+        "skus": [
+          "SKU-012"
+        ]
+      },
+      "params": {
+        "percent_bp": 1000
+      },
+      "priority": 10,
+      "group": "G-SKU-012"
+    },
+    {
+      "id": "R-500-0213",
+      "type": "fixed_off",
+      "target": {
+        "skus": [
+          "SKU-013"
+        ]
+      },
+      "params": {
+        "off_minor": 100
+      },
+      "priority": 10,
+      "group": "G-SKU-013"
+    },
+    {
+      "id": "R-500-0214",
+      "type": "percent_off",
+      "target": {
+        "skus": [
+          "SKU-014"
+        ]
+      },
+      "params": {
+        "percent_bp": 2000
+      },
+      "priority": 10,
+      "group": "G-SKU-014"
+    },
+    {
+      "id": "R-500-0215",
+      "type": "fixed_off",
+      "target": {
+        "skus": [
+          "SKU-015"
+        ]
+      },
+      "params": {
+        "off_minor": 300
+      },
+      "priority": 10,
+      "group": "G-SKU-015"
+    },
+    {
+      "id": "R-500-0216",
+      "type": "percent_off",
+      "target": {
+        "skus": [
+          "SKU-016"
+        ]
+      },
+      "params": {
+        "percent_bp": 1000
+      },
+      "priority": 10,
+      "group": "G-SKU-016"
+    },
+    {
+      "id": "R-500-0217",
+      "type": "fixed_off",
+      "target": {
+        "skus": [
+          "SKU-017"
+        ]
+      },
+      "params": {
+        "off_minor": 200
+      },
+      "priority": 10,
+      "group": "G-SKU-017"
+    },
+    {
+      "id": "R-500-0218",
+      "type": "percent_off",
+      "target": {
+        "skus": [
+          "SKU-018"
+        ]
+      },
+      "params": {
+        "percent_bp": 2000
+      },
+      "priority": 10,
+      "group": "G-SKU-018"
+    },
+    {
+      "id": "R-500-0219",
+      "type": "fixed_off",
+      "target": {
+        "skus": [
+          "SKU-019"
+        ]
+      },
+      "params": {
+        "off_minor": 100
+      },
+      "priority": 10,
+      "group": "G-SKU-019"
+    },
+    {
+      "id": "R-500-0220",
+      "type": "percent_off",
+      "target": {
+        "skus": [
+          "SKU-020"
+        ]
+      },
+      "params": {
+        "percent_bp": 1000
+      },
+      "priority": 10,
+      "group": "G-SKU-020"
+    },
+    {
+      "id": "R-500-0221",
+      "type": "fixed_off",
+      "target": {
+        "skus": [
+          "SKU-021"
+        ]
+      },
+      "params": {
+        "off_minor": 300
+      },
+      "priority": 10,
+      "group": "G-SKU-021"
+    },
+    {
+      "id": "R-500-0222",
+      "type": "percent_off",
+      "target": {
+        "skus": [
+          "SKU-022"
+        ]
+      },
+      "params": {
+        "percent_bp": 2000
+      },
+      "priority": 10,
+      "group": "G-SKU-022"
+    },
+    {
+      "id": "R-500-0223",
+      "type": "fixed_off",
+      "target": {
+        "skus": [
+          "SKU-023"
+        ]
+      },
+      "params": {
+        "off_minor": 200
+      },
+      "priority": 10,
+      "group": "G-SKU-023"
+    },
+    {
+      "id": "R-500-0224",
+      "type": "percent_off",
+      "target": {
+        "skus": [
+          "SKU-024"
+        ]
+      },
+      "params": {
+        "percent_bp": 1000
+      },
+      "priority": 10,
+      "group": "G-SKU-024"
+    },
+    {
+      "id": "R-500-0225",
+      "type": "fixed_off",
+      "target": {
+        "skus": [
+          "SKU-025"
+        ]
+      },
+      "params": {
+        "off_minor": 100
+      },
+      "priority": 10,
+      "group": "G-SKU-025"
+    },
+    {
+      "id": "R-500-0226",
+      "type": "percent_off",
+      "target": {
+        "skus": [
+          "SKU-026"
+        ]
+      },
+      "params": {
+        "percent_bp": 2000
+      },
+      "priority": 10,
+      "group": "G-SKU-026"
+    },
+    {
+      "id": "R-500-0227",
+      "type": "fixed_off",
+      "target": {
+        "skus": [
+          "SKU-027"
+        ]
+      },
+      "params": {
+        "off_minor": 300
+      },
+      "priority": 10,
+      "group": "G-SKU-027"
+    },
+    {
+      "id": "R-500-0228",
+      "type": "percent_off",
+      "target": {
+        "skus": [
+          "SKU-028"
+        ]
+      },
+      "params": {
+        "percent_bp": 1000
+      },
+      "priority": 10,
+      "group": "G-SKU-028"
+    },
+    {
+      "id": "R-500-0229",
+      "type": "fixed_off",
+      "target": {
+        "skus": [
+          "SKU-029"
+        ]
+      },
+      "params": {
+        "off_minor": 200
+      },
+      "priority": 10,
+      "group": "G-SKU-029"
+    },
+    {
+      "id": "R-500-0230",
+      "type": "percent_off",
+      "target": {
+        "skus": [
+          "SKU-030"
+        ]
+      },
+      "params": {
+        "percent_bp": 2000
+      },
+      "priority": 10,
+      "group": "G-SKU-030"
+    },
+    {
+      "id": "R-500-0231",
+      "type": "fixed_off",
+      "target": {
+        "skus": [
+          "SKU-031"
+        ]
+      },
+      "params": {
+        "off_minor": 100
+      },
+      "priority": 10,
+      "group": "G-SKU-031"
+    },
+    {
+      "id": "R-500-0232",
+      "type": "percent_off",
+      "target": {
+        "skus": [
+          "SKU-032"
+        ]
+      },
+      "params": {
+        "percent_bp": 1000
+      },
+      "priority": 10,
+      "group": "G-SKU-032"
+    },
+    {
+      "id": "R-500-0233",
+      "type": "fixed_off",
+      "target": {
+        "skus": [
+          "SKU-033"
+        ]
+      },
+      "params": {
+        "off_minor": 300
+      },
+      "priority": 10,
+      "group": "G-SKU-033"
+    },
+    {
+      "id": "R-500-0234",
+      "type": "percent_off",
+      "target": {
+        "skus": [
+          "SKU-034"
+        ]
+      },
+      "params": {
+        "percent_bp": 2000
+      },
+      "priority": 10,
+      "group": "G-SKU-034"
+    },
+    {
+      "id": "R-500-0235",
+      "type": "fixed_off",
+      "target": {
+        "skus": [
+          "SKU-035"
+        ]
+      },
+      "params": {
+        "off_minor": 200
+      },
+      "priority": 10,
+      "group": "G-SKU-035"
+    },
+    {
+      "id": "R-500-0236",
+      "type": "percent_off",
+      "target": {
+        "skus": [
+          "SKU-036"
+        ]
+      },
+      "params": {
+        "percent_bp": 1000
+      },
+      "priority": 10,
+      "group": "G-SKU-036"
+    },
+    {
+      "id": "R-500-0237",
+      "type": "fixed_off",
+      "target": {
+        "skus": [
+          "SKU-037"
+        ]
+      },
+      "params": {
+        "off_minor": 100
+      },
+      "priority": 10,
+      "group": "G-SKU-037"
+    },
+    {
+      "id": "R-500-0238",
+      "type": "percent_off",
+      "target": {
+        "skus": [
+          "SKU-038"
+        ]
+      },
+      "params": {
+        "percent_bp": 2000
+      },
+      "priority": 10,
+      "group": "G-SKU-038"
+    },
+    {
+      "id": "R-500-0239",
+      "type": "fixed_off",
+      "target": {
+        "skus": [
+          "SKU-039"
+        ]
+      },
+      "params": {
+        "off_minor": 300
+      },
+      "priority": 10,
+      "group": "G-SKU-039"
+    },
+    {
+      "id": "R-500-0240",
+      "type": "percent_off",
+      "target": {
+        "skus": [
+          "SKU-040"
+        ]
+      },
+      "params": {
+        "percent_bp": 1000
+      },
+      "priority": 10,
+      "group": "G-SKU-040"
+    },
+    {
+      "id": "R-500-0241",
+      "type": "fixed_off",
+      "target": {
+        "skus": [
+          "SKU-041"
+        ]
+      },
+      "params": {
+        "off_minor": 200
+      },
+      "priority": 10,
+      "group": "G-SKU-041"
+    },
+    {
+      "id": "R-500-0242",
+      "type": "percent_off",
+      "target": {
+        "skus": [
+          "SKU-042"
+        ]
+      },
+      "params": {
+        "percent_bp": 2000
+      },
+      "priority": 10,
+      "group": "G-SKU-042"
+    },
+    {
+      "id": "R-500-0243",
+      "type": "fixed_off",
+      "target": {
+        "skus": [
+          "SKU-043"
+        ]
+      },
+      "params": {
+        "off_minor": 100
+      },
+      "priority": 10,
+      "group": "G-SKU-043"
+    },
+    {
+      "id": "R-500-0244",
+      "type": "percent_off",
+      "target": {
+        "skus": [
+          "SKU-044"
+        ]
+      },
+      "params": {
+        "percent_bp": 1000
+      },
+      "priority": 10,
+      "group": "G-SKU-044"
+    },
+    {
+      "id": "R-500-0245",
+      "type": "fixed_off",
+      "target": {
+        "skus": [
+          "SKU-045"
+        ]
+      },
+      "params": {
+        "off_minor": 300
+      },
+      "priority": 10,
+      "group": "G-SKU-045"
+    },
+    {
+      "id": "R-500-0246",
+      "type": "percent_off",
+      "target": {
+        "skus": [
+          "SKU-046"
+        ]
+      },
+      "params": {
+        "percent_bp": 2000
+      },
+      "priority": 10,
+      "group": "G-SKU-046"
+    },
+    {
+      "id": "R-500-0247",
+      "type": "fixed_off",
+      "target": {
+        "skus": [
+          "SKU-047"
+        ]
+      },
+      "params": {
+        "off_minor": 200
+      },
+      "priority": 10,
+      "group": "G-SKU-047"
+    },
+    {
+      "id": "R-500-0248",
+      "type": "percent_off",
+      "target": {
+        "skus": [
+          "SKU-048"
+        ]
+      },
+      "params": {
+        "percent_bp": 1000
+      },
+      "priority": 10,
+      "group": "G-SKU-048"
+    },
+    {
+      "id": "R-500-0249",
+      "type": "fixed_off",
+      "target": {
+        "skus": [
+          "SKU-049"
+        ]
+      },
+      "params": {
+        "off_minor": 100
+      },
+      "priority": 10,
+      "group": "G-SKU-049"
+    },
+    {
+      "id": "R-500-0250",
+      "type": "percent_off",
+      "target": {
+        "skus": [
+          "SKU-050"
+        ]
+      },
+      "params": {
+        "percent_bp": 2000
+      },
+      "priority": 10,
+      "group": "G-SKU-050"
+    },
+    {
+      "id": "R-500-0251",
+      "type": "fixed_off",
+      "target": {
+        "skus": [
+          "SKU-051"
+        ]
+      },
+      "params": {
+        "off_minor": 300
+      },
+      "priority": 10,
+      "group": "G-SKU-051"
+    },
+    {
+      "id": "R-500-0252",
+      "type": "percent_off",
+      "target": {
+        "skus": [
+          "SKU-052"
+        ]
+      },
+      "params": {
+        "percent_bp": 1000
+      },
+      "priority": 10,
+      "group": "G-SKU-052"
+    },
+    {
+      "id": "R-500-0253",
+      "type": "fixed_off",
+      "target": {
+        "skus": [
+          "SKU-053"
+        ]
+      },
+      "params": {
+        "off_minor": 200
+      },
+      "priority": 10,
+      "group": "G-SKU-053"
+    },
+    {
+      "id": "R-500-0254",
+      "type": "percent_off",
+      "target": {
+        "skus": [
+          "SKU-054"
+        ]
+      },
+      "params": {
+        "percent_bp": 2000
+      },
+      "priority": 10,
+      "group": "G-SKU-054"
+    },
+    {
+      "id": "R-500-0255",
+      "type": "fixed_off",
+      "target": {
+        "skus": [
+          "SKU-055"
+        ]
+      },
+      "params": {
+        "off_minor": 100
+      },
+      "priority": 10,
+      "group": "G-SKU-055"
+    },
+    {
+      "id": "R-500-0256",
+      "type": "percent_off",
+      "target": {
+        "skus": [
+          "SKU-056"
+        ]
+      },
+      "params": {
+        "percent_bp": 1000
+      },
+      "priority": 10,
+      "group": "G-SKU-056"
+    },
+    {
+      "id": "R-500-0257",
+      "type": "fixed_off",
+      "target": {
+        "skus": [
+          "SKU-057"
+        ]
+      },
+      "params": {
+        "off_minor": 300
+      },
+      "priority": 10,
+      "group": "G-SKU-057"
+    },
+    {
+      "id": "R-500-0258",
+      "type": "percent_off",
+      "target": {
+        "skus": [
+          "SKU-058"
+        ]
+      },
+      "params": {
+        "percent_bp": 2000
+      },
+      "priority": 10,
+      "group": "G-SKU-058"
+    },
+    {
+      "id": "R-500-0259",
+      "type": "fixed_off",
+      "target": {
+        "skus": [
+          "SKU-059"
+        ]
+      },
+      "params": {
+        "off_minor": 200
+      },
+      "priority": 10,
+      "group": "G-SKU-059"
+    },
+    {
+      "id": "R-500-0260",
+      "type": "percent_off",
+      "target": {
+        "skus": [
+          "SKU-060"
+        ]
+      },
+      "params": {
+        "percent_bp": 1000
+      },
+      "priority": 10,
+      "group": "G-SKU-060"
+    },
+    {
+      "id": "R-500-0261",
+      "type": "fixed_off",
+      "target": {
+        "skus": [
+          "SKU-061"
+        ]
+      },
+      "params": {
+        "off_minor": 100
+      },
+      "priority": 10,
+      "group": "G-SKU-061"
+    },
+    {
+      "id": "R-500-0262",
+      "type": "percent_off",
+      "target": {
+        "skus": [
+          "SKU-062"
+        ]
+      },
+      "params": {
+        "percent_bp": 2000
+      },
+      "priority": 10,
+      "group": "G-SKU-062"
+    },
+    {
+      "id": "R-500-0263",
+      "type": "fixed_off",
+      "target": {
+        "skus": [
+          "SKU-063"
+        ]
+      },
+      "params": {
+        "off_minor": 300
+      },
+      "priority": 10,
+      "group": "G-SKU-063"
+    },
+    {
+      "id": "R-500-0264",
+      "type": "percent_off",
+      "target": {
+        "skus": [
+          "SKU-064"
+        ]
+      },
+      "params": {
+        "percent_bp": 1000
+      },
+      "priority": 10,
+      "group": "G-SKU-064"
+    },
+    {
+      "id": "R-500-0265",
+      "type": "fixed_off",
+      "target": {
+        "skus": [
+          "SKU-065"
+        ]
+      },
+      "params": {
+        "off_minor": 200
+      },
+      "priority": 10,
+      "group": "G-SKU-065"
+    },
+    {
+      "id": "R-500-0266",
+      "type": "percent_off",
+      "target": {
+        "skus": [
+          "SKU-066"
+        ]
+      },
+      "params": {
+        "percent_bp": 2000
+      },
+      "priority": 10,
+      "group": "G-SKU-066"
+    },
+    {
+      "id": "R-500-0267",
+      "type": "fixed_off",
+      "target": {
+        "skus": [
+          "SKU-067"
+        ]
+      },
+      "params": {
+        "off_minor": 100
+      },
+      "priority": 10,
+      "group": "G-SKU-067"
+    },
+    {
+      "id": "R-500-0268",
+      "type": "percent_off",
+      "target": {
+        "skus": [
+          "SKU-068"
+        ]
+      },
+      "params": {
+        "percent_bp": 1000
+      },
+      "priority": 10,
+      "group": "G-SKU-068"
+    },
+    {
+      "id": "R-500-0269",
+      "type": "fixed_off",
+      "target": {
+        "skus": [
+          "SKU-069"
+        ]
+      },
+      "params": {
+        "off_minor": 300
+      },
+      "priority": 10,
+      "group": "G-SKU-069"
+    },
+    {
+      "id": "R-500-0270",
+      "type": "percent_off",
+      "target": {
+        "skus": [
+          "SKU-070"
+        ]
+      },
+      "params": {
+        "percent_bp": 2000
+      },
+      "priority": 10,
+      "group": "G-SKU-070"
+    },
+    {
+      "id": "R-500-0271",
+      "type": "fixed_off",
+      "target": {
+        "skus": [
+          "SKU-071"
+        ]
+      },
+      "params": {
+        "off_minor": 200
+      },
+      "priority": 10,
+      "group": "G-SKU-071"
+    },
+    {
+      "id": "R-500-0272",
+      "type": "percent_off",
+      "target": {
+        "skus": [
+          "SKU-072"
+        ]
+      },
+      "params": {
+        "percent_bp": 1000
+      },
+      "priority": 10,
+      "group": "G-SKU-072"
+    },
+    {
+      "id": "R-500-0273",
+      "type": "fixed_off",
+      "target": {
+        "skus": [
+          "SKU-073"
+        ]
+      },
+      "params": {
+        "off_minor": 100
+      },
+      "priority": 10,
+      "group": "G-SKU-073"
+    },
+    {
+      "id": "R-500-0274",
+      "type": "percent_off",
+      "target": {
+        "skus": [
+          "SKU-074"
+        ]
+      },
+      "params": {
+        "percent_bp": 2000
+      },
+      "priority": 10,
+      "group": "G-SKU-074"
+    },
+    {
+      "id": "R-500-0275",
+      "type": "fixed_off",
+      "target": {
+        "skus": [
+          "SKU-075"
+        ]
+      },
+      "params": {
+        "off_minor": 300
+      },
+      "priority": 10,
+      "group": "G-SKU-075"
+    },
+    {
+      "id": "R-500-0276",
+      "type": "percent_off",
+      "target": {
+        "skus": [
+          "SKU-076"
+        ]
+      },
+      "params": {
+        "percent_bp": 1000
+      },
+      "priority": 10,
+      "group": "G-SKU-076"
+    },
+    {
+      "id": "R-500-0277",
+      "type": "fixed_off",
+      "target": {
+        "skus": [
+          "SKU-077"
+        ]
+      },
+      "params": {
+        "off_minor": 200
+      },
+      "priority": 10,
+      "group": "G-SKU-077"
+    },
+    {
+      "id": "R-500-0278",
+      "type": "percent_off",
+      "target": {
+        "skus": [
+          "SKU-078"
+        ]
+      },
+      "params": {
+        "percent_bp": 2000
+      },
+      "priority": 10,
+      "group": "G-SKU-078"
+    },
+    {
+      "id": "R-500-0279",
+      "type": "fixed_off",
+      "target": {
+        "skus": [
+          "SKU-079"
+        ]
+      },
+      "params": {
+        "off_minor": 100
+      },
+      "priority": 10,
+      "group": "G-SKU-079"
+    },
+    {
+      "id": "R-500-0280",
+      "type": "percent_off",
+      "target": {
+        "skus": [
+          "SKU-080"
+        ]
+      },
+      "params": {
+        "percent_bp": 1000
+      },
+      "priority": 10,
+      "group": "G-SKU-080"
+    },
+    {
+      "id": "R-500-0281",
+      "type": "fixed_off",
+      "target": {
+        "skus": [
+          "SKU-081"
+        ]
+      },
+      "params": {
+        "off_minor": 300
+      },
+      "priority": 10,
+      "group": "G-SKU-081"
+    },
+    {
+      "id": "R-500-0282",
+      "type": "percent_off",
+      "target": {
+        "skus": [
+          "SKU-082"
+        ]
+      },
+      "params": {
+        "percent_bp": 2000
+      },
+      "priority": 10,
+      "group": "G-SKU-082"
+    },
+    {
+      "id": "R-500-0283",
+      "type": "fixed_off",
+      "target": {
+        "skus": [
+          "SKU-083"
+        ]
+      },
+      "params": {
+        "off_minor": 200
+      },
+      "priority": 10,
+      "group": "G-SKU-083"
+    },
+    {
+      "id": "R-500-0284",
+      "type": "percent_off",
+      "target": {
+        "skus": [
+          "SKU-084"
+        ]
+      },
+      "params": {
+        "percent_bp": 1000
+      },
+      "priority": 10,
+      "group": "G-SKU-084"
+    },
+    {
+      "id": "R-500-0285",
+      "type": "fixed_off",
+      "target": {
+        "skus": [
+          "SKU-085"
+        ]
+      },
+      "params": {
+        "off_minor": 100
+      },
+      "priority": 10,
+      "group": "G-SKU-085"
+    },
+    {
+      "id": "R-500-0286",
+      "type": "percent_off",
+      "target": {
+        "skus": [
+          "SKU-086"
+        ]
+      },
+      "params": {
+        "percent_bp": 2000
+      },
+      "priority": 10,
+      "group": "G-SKU-086"
+    },
+    {
+      "id": "R-500-0287",
+      "type": "fixed_off",
+      "target": {
+        "skus": [
+          "SKU-087"
+        ]
+      },
+      "params": {
+        "off_minor": 300
+      },
+      "priority": 10,
+      "group": "G-SKU-087"
+    },
+    {
+      "id": "R-500-0288",
+      "type": "percent_off",
+      "target": {
+        "skus": [
+          "SKU-088"
+        ]
+      },
+      "params": {
+        "percent_bp": 1000
+      },
+      "priority": 10,
+      "group": "G-SKU-088"
+    },
+    {
+      "id": "R-500-0289",
+      "type": "fixed_off",
+      "target": {
+        "skus": [
+          "SKU-089"
+        ]
+      },
+      "params": {
+        "off_minor": 200
+      },
+      "priority": 10,
+      "group": "G-SKU-089"
+    },
+    {
+      "id": "R-500-0290",
+      "type": "percent_off",
+      "target": {
+        "skus": [
+          "SKU-090"
+        ]
+      },
+      "params": {
+        "percent_bp": 2000
+      },
+      "priority": 10,
+      "group": "G-SKU-090"
+    },
+    {
+      "id": "R-500-0291",
+      "type": "fixed_off",
+      "target": {
+        "skus": [
+          "SKU-091"
+        ]
+      },
+      "params": {
+        "off_minor": 100
+      },
+      "priority": 10,
+      "group": "G-SKU-091"
+    },
+    {
+      "id": "R-500-0292",
+      "type": "percent_off",
+      "target": {
+        "skus": [
+          "SKU-092"
+        ]
+      },
+      "params": {
+        "percent_bp": 1000
+      },
+      "priority": 10,
+      "group": "G-SKU-092"
+    },
+    {
+      "id": "R-500-0293",
+      "type": "fixed_off",
+      "target": {
+        "skus": [
+          "SKU-093"
+        ]
+      },
+      "params": {
+        "off_minor": 300
+      },
+      "priority": 10,
+      "group": "G-SKU-093"
+    },
+    {
+      "id": "R-500-0294",
+      "type": "percent_off",
+      "target": {
+        "skus": [
+          "SKU-094"
+        ]
+      },
+      "params": {
+        "percent_bp": 2000
+      },
+      "priority": 10,
+      "group": "G-SKU-094"
+    },
+    {
+      "id": "R-500-0295",
+      "type": "fixed_off",
+      "target": {
+        "skus": [
+          "SKU-095"
+        ]
+      },
+      "params": {
+        "off_minor": 200
+      },
+      "priority": 10,
+      "group": "G-SKU-095"
+    },
+    {
+      "id": "R-500-0296",
+      "type": "percent_off",
+      "target": {
+        "skus": [
+          "SKU-096"
+        ]
+      },
+      "params": {
+        "percent_bp": 1000
+      },
+      "priority": 10,
+      "group": "G-SKU-096"
+    },
+    {
+      "id": "R-500-0297",
+      "type": "fixed_off",
+      "target": {
+        "skus": [
+          "SKU-097"
+        ]
+      },
+      "params": {
+        "off_minor": 100
+      },
+      "priority": 10,
+      "group": "G-SKU-097"
+    },
+    {
+      "id": "R-500-0298",
+      "type": "percent_off",
+      "target": {
+        "skus": [
+          "SKU-098"
+        ]
+      },
+      "params": {
+        "percent_bp": 2000
+      },
+      "priority": 10,
+      "group": "G-SKU-098"
+    },
+    {
+      "id": "R-500-0299",
+      "type": "fixed_off",
+      "target": {
+        "skus": [
+          "SKU-099"
+        ]
+      },
+      "params": {
+        "off_minor": 300
+      },
+      "priority": 10,
+      "group": "G-SKU-099"
+    },
+    {
+      "id": "R-500-0300",
+      "type": "percent_off",
+      "target": {
+        "skus": [
+          "SKU-000"
+        ]
+      },
+      "params": {
+        "percent_bp": 1000
+      },
+      "priority": 10,
+      "group": "G-SKU-000"
+    },
+    {
+      "id": "R-500-0301",
+      "type": "fixed_off",
+      "target": {
+        "skus": [
+          "SKU-001"
+        ]
+      },
+      "params": {
+        "off_minor": 200
+      },
+      "priority": 10,
+      "group": "G-SKU-001"
+    },
+    {
+      "id": "R-500-0302",
+      "type": "percent_off",
+      "target": {
+        "skus": [
+          "SKU-002"
+        ]
+      },
+      "params": {
+        "percent_bp": 2000
+      },
+      "priority": 10,
+      "group": "G-SKU-002"
+    },
+    {
+      "id": "R-500-0303",
+      "type": "fixed_off",
+      "target": {
+        "skus": [
+          "SKU-003"
+        ]
+      },
+      "params": {
+        "off_minor": 100
+      },
+      "priority": 10,
+      "group": "G-SKU-003"
+    },
+    {
+      "id": "R-500-0304",
+      "type": "percent_off",
+      "target": {
+        "skus": [
+          "SKU-004"
+        ]
+      },
+      "params": {
+        "percent_bp": 1000
+      },
+      "priority": 10,
+      "group": "G-SKU-004"
+    },
+    {
+      "id": "R-500-0305",
+      "type": "fixed_off",
+      "target": {
+        "skus": [
+          "SKU-005"
+        ]
+      },
+      "params": {
+        "off_minor": 300
+      },
+      "priority": 10,
+      "group": "G-SKU-005"
+    },
+    {
+      "id": "R-500-0306",
+      "type": "percent_off",
+      "target": {
+        "skus": [
+          "SKU-006"
+        ]
+      },
+      "params": {
+        "percent_bp": 2000
+      },
+      "priority": 10,
+      "group": "G-SKU-006"
+    },
+    {
+      "id": "R-500-0307",
+      "type": "fixed_off",
+      "target": {
+        "skus": [
+          "SKU-007"
+        ]
+      },
+      "params": {
+        "off_minor": 200
+      },
+      "priority": 10,
+      "group": "G-SKU-007"
+    },
+    {
+      "id": "R-500-0308",
+      "type": "percent_off",
+      "target": {
+        "skus": [
+          "SKU-008"
+        ]
+      },
+      "params": {
+        "percent_bp": 1000
+      },
+      "priority": 10,
+      "group": "G-SKU-008"
+    },
+    {
+      "id": "R-500-0309",
+      "type": "fixed_off",
+      "target": {
+        "skus": [
+          "SKU-009"
+        ]
+      },
+      "params": {
+        "off_minor": 100
+      },
+      "priority": 10,
+      "group": "G-SKU-009"
+    },
+    {
+      "id": "R-500-0310",
+      "type": "percent_off",
+      "target": {
+        "skus": [
+          "SKU-010"
+        ]
+      },
+      "params": {
+        "percent_bp": 2000
+      },
+      "priority": 10,
+      "group": "G-SKU-010"
+    },
+    {
+      "id": "R-500-0311",
+      "type": "fixed_off",
+      "target": {
+        "skus": [
+          "SKU-011"
+        ]
+      },
+      "params": {
+        "off_minor": 300
+      },
+      "priority": 10,
+      "group": "G-SKU-011"
+    },
+    {
+      "id": "R-500-0312",
+      "type": "percent_off",
+      "target": {
+        "skus": [
+          "SKU-012"
+        ]
+      },
+      "params": {
+        "percent_bp": 1000
+      },
+      "priority": 10,
+      "group": "G-SKU-012"
+    },
+    {
+      "id": "R-500-0313",
+      "type": "fixed_off",
+      "target": {
+        "skus": [
+          "SKU-013"
+        ]
+      },
+      "params": {
+        "off_minor": 200
+      },
+      "priority": 10,
+      "group": "G-SKU-013"
+    },
+    {
+      "id": "R-500-0314",
+      "type": "percent_off",
+      "target": {
+        "skus": [
+          "SKU-014"
+        ]
+      },
+      "params": {
+        "percent_bp": 2000
+      },
+      "priority": 10,
+      "group": "G-SKU-014"
+    },
+    {
+      "id": "R-500-0315",
+      "type": "fixed_off",
+      "target": {
+        "skus": [
+          "SKU-015"
+        ]
+      },
+      "params": {
+        "off_minor": 100
+      },
+      "priority": 10,
+      "group": "G-SKU-015"
+    },
+    {
+      "id": "R-500-0316",
+      "type": "percent_off",
+      "target": {
+        "skus": [
+          "SKU-016"
+        ]
+      },
+      "params": {
+        "percent_bp": 1000
+      },
+      "priority": 10,
+      "group": "G-SKU-016"
+    },
+    {
+      "id": "R-500-0317",
+      "type": "fixed_off",
+      "target": {
+        "skus": [
+          "SKU-017"
+        ]
+      },
+      "params": {
+        "off_minor": 300
+      },
+      "priority": 10,
+      "group": "G-SKU-017"
+    },
+    {
+      "id": "R-500-0318",
+      "type": "percent_off",
+      "target": {
+        "skus": [
+          "SKU-018"
+        ]
+      },
+      "params": {
+        "percent_bp": 2000
+      },
+      "priority": 10,
+      "group": "G-SKU-018"
+    },
+    {
+      "id": "R-500-0319",
+      "type": "fixed_off",
+      "target": {
+        "skus": [
+          "SKU-019"
+        ]
+      },
+      "params": {
+        "off_minor": 200
+      },
+      "priority": 10,
+      "group": "G-SKU-019"
+    },
+    {
+      "id": "R-500-0320",
+      "type": "percent_off",
+      "target": {
+        "skus": [
+          "SKU-020"
+        ]
+      },
+      "params": {
+        "percent_bp": 1000
+      },
+      "priority": 10,
+      "group": "G-SKU-020"
+    },
+    {
+      "id": "R-500-0321",
+      "type": "fixed_off",
+      "target": {
+        "skus": [
+          "SKU-021"
+        ]
+      },
+      "params": {
+        "off_minor": 100
+      },
+      "priority": 10,
+      "group": "G-SKU-021"
+    },
+    {
+      "id": "R-500-0322",
+      "type": "percent_off",
+      "target": {
+        "skus": [
+          "SKU-022"
+        ]
+      },
+      "params": {
+        "percent_bp": 2000
+      },
+      "priority": 10,
+      "group": "G-SKU-022"
+    },
+    {
+      "id": "R-500-0323",
+      "type": "fixed_off",
+      "target": {
+        "skus": [
+          "SKU-023"
+        ]
+      },
+      "params": {
+        "off_minor": 300
+      },
+      "priority": 10,
+      "group": "G-SKU-023"
+    },
+    {
+      "id": "R-500-0324",
+      "type": "percent_off",
+      "target": {
+        "skus": [
+          "SKU-024"
+        ]
+      },
+      "params": {
+        "percent_bp": 1000
+      },
+      "priority": 10,
+      "group": "G-SKU-024"
+    },
+    {
+      "id": "R-500-0325",
+      "type": "fixed_off",
+      "target": {
+        "skus": [
+          "SKU-025"
+        ]
+      },
+      "params": {
+        "off_minor": 200
+      },
+      "priority": 10,
+      "group": "G-SKU-025"
+    },
+    {
+      "id": "R-500-0326",
+      "type": "percent_off",
+      "target": {
+        "skus": [
+          "SKU-026"
+        ]
+      },
+      "params": {
+        "percent_bp": 2000
+      },
+      "priority": 10,
+      "group": "G-SKU-026"
+    },
+    {
+      "id": "R-500-0327",
+      "type": "fixed_off",
+      "target": {
+        "skus": [
+          "SKU-027"
+        ]
+      },
+      "params": {
+        "off_minor": 100
+      },
+      "priority": 10,
+      "group": "G-SKU-027"
+    },
+    {
+      "id": "R-500-0328",
+      "type": "percent_off",
+      "target": {
+        "skus": [
+          "SKU-028"
+        ]
+      },
+      "params": {
+        "percent_bp": 1000
+      },
+      "priority": 10,
+      "group": "G-SKU-028"
+    },
+    {
+      "id": "R-500-0329",
+      "type": "fixed_off",
+      "target": {
+        "skus": [
+          "SKU-029"
+        ]
+      },
+      "params": {
+        "off_minor": 300
+      },
+      "priority": 10,
+      "group": "G-SKU-029"
+    },
+    {
+      "id": "R-500-0330",
+      "type": "percent_off",
+      "target": {
+        "skus": [
+          "SKU-030"
+        ]
+      },
+      "params": {
+        "percent_bp": 2000
+      },
+      "priority": 10,
+      "group": "G-SKU-030"
+    },
+    {
+      "id": "R-500-0331",
+      "type": "fixed_off",
+      "target": {
+        "skus": [
+          "SKU-031"
+        ]
+      },
+      "params": {
+        "off_minor": 200
+      },
+      "priority": 10,
+      "group": "G-SKU-031"
+    },
+    {
+      "id": "R-500-0332",
+      "type": "percent_off",
+      "target": {
+        "skus": [
+          "SKU-032"
+        ]
+      },
+      "params": {
+        "percent_bp": 1000
+      },
+      "priority": 10,
+      "group": "G-SKU-032"
+    },
+    {
+      "id": "R-500-0333",
+      "type": "fixed_off",
+      "target": {
+        "skus": [
+          "SKU-033"
+        ]
+      },
+      "params": {
+        "off_minor": 100
+      },
+      "priority": 10,
+      "group": "G-SKU-033"
+    },
+    {
+      "id": "R-500-0334",
+      "type": "percent_off",
+      "target": {
+        "skus": [
+          "SKU-034"
+        ]
+      },
+      "params": {
+        "percent_bp": 2000
+      },
+      "priority": 10,
+      "group": "G-SKU-034"
+    },
+    {
+      "id": "R-500-0335",
+      "type": "fixed_off",
+      "target": {
+        "skus": [
+          "SKU-035"
+        ]
+      },
+      "params": {
+        "off_minor": 300
+      },
+      "priority": 10,
+      "group": "G-SKU-035"
+    },
+    {
+      "id": "R-500-0336",
+      "type": "percent_off",
+      "target": {
+        "skus": [
+          "SKU-036"
+        ]
+      },
+      "params": {
+        "percent_bp": 1000
+      },
+      "priority": 10,
+      "group": "G-SKU-036"
+    },
+    {
+      "id": "R-500-0337",
+      "type": "fixed_off",
+      "target": {
+        "skus": [
+          "SKU-037"
+        ]
+      },
+      "params": {
+        "off_minor": 200
+      },
+      "priority": 10,
+      "group": "G-SKU-037"
+    },
+    {
+      "id": "R-500-0338",
+      "type": "percent_off",
+      "target": {
+        "skus": [
+          "SKU-038"
+        ]
+      },
+      "params": {
+        "percent_bp": 2000
+      },
+      "priority": 10,
+      "group": "G-SKU-038"
+    },
+    {
+      "id": "R-500-0339",
+      "type": "fixed_off",
+      "target": {
+        "skus": [
+          "SKU-039"
+        ]
+      },
+      "params": {
+        "off_minor": 100
+      },
+      "priority": 10,
+      "group": "G-SKU-039"
+    },
+    {
+      "id": "R-500-0340",
+      "type": "percent_off",
+      "target": {
+        "skus": [
+          "SKU-040"
+        ]
+      },
+      "params": {
+        "percent_bp": 1000
+      },
+      "priority": 10,
+      "group": "G-SKU-040"
+    },
+    {
+      "id": "R-500-0341",
+      "type": "fixed_off",
+      "target": {
+        "skus": [
+          "SKU-041"
+        ]
+      },
+      "params": {
+        "off_minor": 300
+      },
+      "priority": 10,
+      "group": "G-SKU-041"
+    },
+    {
+      "id": "R-500-0342",
+      "type": "percent_off",
+      "target": {
+        "skus": [
+          "SKU-042"
+        ]
+      },
+      "params": {
+        "percent_bp": 2000
+      },
+      "priority": 10,
+      "group": "G-SKU-042"
+    },
+    {
+      "id": "R-500-0343",
+      "type": "fixed_off",
+      "target": {
+        "skus": [
+          "SKU-043"
+        ]
+      },
+      "params": {
+        "off_minor": 200
+      },
+      "priority": 10,
+      "group": "G-SKU-043"
+    },
+    {
+      "id": "R-500-0344",
+      "type": "percent_off",
+      "target": {
+        "skus": [
+          "SKU-044"
+        ]
+      },
+      "params": {
+        "percent_bp": 1000
+      },
+      "priority": 10,
+      "group": "G-SKU-044"
+    },
+    {
+      "id": "R-500-0345",
+      "type": "fixed_off",
+      "target": {
+        "skus": [
+          "SKU-045"
+        ]
+      },
+      "params": {
+        "off_minor": 100
+      },
+      "priority": 10,
+      "group": "G-SKU-045"
+    },
+    {
+      "id": "R-500-0346",
+      "type": "percent_off",
+      "target": {
+        "skus": [
+          "SKU-046"
+        ]
+      },
+      "params": {
+        "percent_bp": 2000
+      },
+      "priority": 10,
+      "group": "G-SKU-046"
+    },
+    {
+      "id": "R-500-0347",
+      "type": "fixed_off",
+      "target": {
+        "skus": [
+          "SKU-047"
+        ]
+      },
+      "params": {
+        "off_minor": 300
+      },
+      "priority": 10,
+      "group": "G-SKU-047"
+    },
+    {
+      "id": "R-500-0348",
+      "type": "percent_off",
+      "target": {
+        "skus": [
+          "SKU-048"
+        ]
+      },
+      "params": {
+        "percent_bp": 1000
+      },
+      "priority": 10,
+      "group": "G-SKU-048"
+    },
+    {
+      "id": "R-500-0349",
+      "type": "fixed_off",
+      "target": {
+        "skus": [
+          "SKU-049"
+        ]
+      },
+      "params": {
+        "off_minor": 200
+      },
+      "priority": 10,
+      "group": "G-SKU-049"
+    },
+    {
+      "id": "R-500-0350",
+      "type": "percent_off",
+      "target": {
+        "skus": [
+          "SKU-050"
+        ]
+      },
+      "params": {
+        "percent_bp": 2000
+      },
+      "priority": 10,
+      "group": "G-SKU-050"
+    },
+    {
+      "id": "R-500-0351",
+      "type": "fixed_off",
+      "target": {
+        "skus": [
+          "SKU-051"
+        ]
+      },
+      "params": {
+        "off_minor": 100
+      },
+      "priority": 10,
+      "group": "G-SKU-051"
+    },
+    {
+      "id": "R-500-0352",
+      "type": "percent_off",
+      "target": {
+        "skus": [
+          "SKU-052"
+        ]
+      },
+      "params": {
+        "percent_bp": 1000
+      },
+      "priority": 10,
+      "group": "G-SKU-052"
+    },
+    {
+      "id": "R-500-0353",
+      "type": "fixed_off",
+      "target": {
+        "skus": [
+          "SKU-053"
+        ]
+      },
+      "params": {
+        "off_minor": 300
+      },
+      "priority": 10,
+      "group": "G-SKU-053"
+    },
+    {
+      "id": "R-500-0354",
+      "type": "percent_off",
+      "target": {
+        "skus": [
+          "SKU-054"
+        ]
+      },
+      "params": {
+        "percent_bp": 2000
+      },
+      "priority": 10,
+      "group": "G-SKU-054"
+    },
+    {
+      "id": "R-500-0355",
+      "type": "fixed_off",
+      "target": {
+        "skus": [
+          "SKU-055"
+        ]
+      },
+      "params": {
+        "off_minor": 200
+      },
+      "priority": 10,
+      "group": "G-SKU-055"
+    },
+    {
+      "id": "R-500-0356",
+      "type": "percent_off",
+      "target": {
+        "skus": [
+          "SKU-056"
+        ]
+      },
+      "params": {
+        "percent_bp": 1000
+      },
+      "priority": 10,
+      "group": "G-SKU-056"
+    },
+    {
+      "id": "R-500-0357",
+      "type": "fixed_off",
+      "target": {
+        "skus": [
+          "SKU-057"
+        ]
+      },
+      "params": {
+        "off_minor": 100
+      },
+      "priority": 10,
+      "group": "G-SKU-057"
+    },
+    {
+      "id": "R-500-0358",
+      "type": "percent_off",
+      "target": {
+        "skus": [
+          "SKU-058"
+        ]
+      },
+      "params": {
+        "percent_bp": 2000
+      },
+      "priority": 10,
+      "group": "G-SKU-058"
+    },
+    {
+      "id": "R-500-0359",
+      "type": "fixed_off",
+      "target": {
+        "skus": [
+          "SKU-059"
+        ]
+      },
+      "params": {
+        "off_minor": 300
+      },
+      "priority": 10,
+      "group": "G-SKU-059"
+    },
+    {
+      "id": "R-500-0360",
+      "type": "percent_off",
+      "target": {
+        "skus": [
+          "SKU-060"
+        ]
+      },
+      "params": {
+        "percent_bp": 1000
+      },
+      "priority": 10,
+      "group": "G-SKU-060"
+    },
+    {
+      "id": "R-500-0361",
+      "type": "fixed_off",
+      "target": {
+        "skus": [
+          "SKU-061"
+        ]
+      },
+      "params": {
+        "off_minor": 200
+      },
+      "priority": 10,
+      "group": "G-SKU-061"
+    },
+    {
+      "id": "R-500-0362",
+      "type": "percent_off",
+      "target": {
+        "skus": [
+          "SKU-062"
+        ]
+      },
+      "params": {
+        "percent_bp": 2000
+      },
+      "priority": 10,
+      "group": "G-SKU-062"
+    },
+    {
+      "id": "R-500-0363",
+      "type": "fixed_off",
+      "target": {
+        "skus": [
+          "SKU-063"
+        ]
+      },
+      "params": {
+        "off_minor": 100
+      },
+      "priority": 10,
+      "group": "G-SKU-063"
+    },
+    {
+      "id": "R-500-0364",
+      "type": "percent_off",
+      "target": {
+        "skus": [
+          "SKU-064"
+        ]
+      },
+      "params": {
+        "percent_bp": 1000
+      },
+      "priority": 10,
+      "group": "G-SKU-064"
+    },
+    {
+      "id": "R-500-0365",
+      "type": "fixed_off",
+      "target": {
+        "skus": [
+          "SKU-065"
+        ]
+      },
+      "params": {
+        "off_minor": 300
+      },
+      "priority": 10,
+      "group": "G-SKU-065"
+    },
+    {
+      "id": "R-500-0366",
+      "type": "percent_off",
+      "target": {
+        "skus": [
+          "SKU-066"
+        ]
+      },
+      "params": {
+        "percent_bp": 2000
+      },
+      "priority": 10,
+      "group": "G-SKU-066"
+    },
+    {
+      "id": "R-500-0367",
+      "type": "fixed_off",
+      "target": {
+        "skus": [
+          "SKU-067"
+        ]
+      },
+      "params": {
+        "off_minor": 200
+      },
+      "priority": 10,
+      "group": "G-SKU-067"
+    },
+    {
+      "id": "R-500-0368",
+      "type": "percent_off",
+      "target": {
+        "skus": [
+          "SKU-068"
+        ]
+      },
+      "params": {
+        "percent_bp": 1000
+      },
+      "priority": 10,
+      "group": "G-SKU-068"
+    },
+    {
+      "id": "R-500-0369",
+      "type": "fixed_off",
+      "target": {
+        "skus": [
+          "SKU-069"
+        ]
+      },
+      "params": {
+        "off_minor": 100
+      },
+      "priority": 10,
+      "group": "G-SKU-069"
+    },
+    {
+      "id": "R-500-0370",
+      "type": "percent_off",
+      "target": {
+        "skus": [
+          "SKU-070"
+        ]
+      },
+      "params": {
+        "percent_bp": 2000
+      },
+      "priority": 10,
+      "group": "G-SKU-070"
+    },
+    {
+      "id": "R-500-0371",
+      "type": "fixed_off",
+      "target": {
+        "skus": [
+          "SKU-071"
+        ]
+      },
+      "params": {
+        "off_minor": 300
+      },
+      "priority": 10,
+      "group": "G-SKU-071"
+    },
+    {
+      "id": "R-500-0372",
+      "type": "percent_off",
+      "target": {
+        "skus": [
+          "SKU-072"
+        ]
+      },
+      "params": {
+        "percent_bp": 1000
+      },
+      "priority": 10,
+      "group": "G-SKU-072"
+    },
+    {
+      "id": "R-500-0373",
+      "type": "fixed_off",
+      "target": {
+        "skus": [
+          "SKU-073"
+        ]
+      },
+      "params": {
+        "off_minor": 200
+      },
+      "priority": 10,
+      "group": "G-SKU-073"
+    },
+    {
+      "id": "R-500-0374",
+      "type": "percent_off",
+      "target": {
+        "skus": [
+          "SKU-074"
+        ]
+      },
+      "params": {
+        "percent_bp": 2000
+      },
+      "priority": 10,
+      "group": "G-SKU-074"
+    },
+    {
+      "id": "R-500-0375",
+      "type": "fixed_off",
+      "target": {
+        "skus": [
+          "SKU-075"
+        ]
+      },
+      "params": {
+        "off_minor": 100
+      },
+      "priority": 10,
+      "group": "G-SKU-075"
+    },
+    {
+      "id": "R-500-0376",
+      "type": "percent_off",
+      "target": {
+        "skus": [
+          "SKU-076"
+        ]
+      },
+      "params": {
+        "percent_bp": 1000
+      },
+      "priority": 10,
+      "group": "G-SKU-076"
+    },
+    {
+      "id": "R-500-0377",
+      "type": "fixed_off",
+      "target": {
+        "skus": [
+          "SKU-077"
+        ]
+      },
+      "params": {
+        "off_minor": 300
+      },
+      "priority": 10,
+      "group": "G-SKU-077"
+    },
+    {
+      "id": "R-500-0378",
+      "type": "percent_off",
+      "target": {
+        "skus": [
+          "SKU-078"
+        ]
+      },
+      "params": {
+        "percent_bp": 2000
+      },
+      "priority": 10,
+      "group": "G-SKU-078"
+    },
+    {
+      "id": "R-500-0379",
+      "type": "fixed_off",
+      "target": {
+        "skus": [
+          "SKU-079"
+        ]
+      },
+      "params": {
+        "off_minor": 200
+      },
+      "priority": 10,
+      "group": "G-SKU-079"
+    },
+    {
+      "id": "R-500-0380",
+      "type": "percent_off",
+      "target": {
+        "skus": [
+          "SKU-080"
+        ]
+      },
+      "params": {
+        "percent_bp": 1000
+      },
+      "priority": 10,
+      "group": "G-SKU-080"
+    },
+    {
+      "id": "R-500-0381",
+      "type": "fixed_off",
+      "target": {
+        "skus": [
+          "SKU-081"
+        ]
+      },
+      "params": {
+        "off_minor": 100
+      },
+      "priority": 10,
+      "group": "G-SKU-081"
+    },
+    {
+      "id": "R-500-0382",
+      "type": "percent_off",
+      "target": {
+        "skus": [
+          "SKU-082"
+        ]
+      },
+      "params": {
+        "percent_bp": 2000
+      },
+      "priority": 10,
+      "group": "G-SKU-082"
+    },
+    {
+      "id": "R-500-0383",
+      "type": "fixed_off",
+      "target": {
+        "skus": [
+          "SKU-083"
+        ]
+      },
+      "params": {
+        "off_minor": 300
+      },
+      "priority": 10,
+      "group": "G-SKU-083"
+    },
+    {
+      "id": "R-500-0384",
+      "type": "percent_off",
+      "target": {
+        "skus": [
+          "SKU-084"
+        ]
+      },
+      "params": {
+        "percent_bp": 1000
+      },
+      "priority": 10,
+      "group": "G-SKU-084"
+    },
+    {
+      "id": "R-500-0385",
+      "type": "fixed_off",
+      "target": {
+        "skus": [
+          "SKU-085"
+        ]
+      },
+      "params": {
+        "off_minor": 200
+      },
+      "priority": 10,
+      "group": "G-SKU-085"
+    },
+    {
+      "id": "R-500-0386",
+      "type": "percent_off",
+      "target": {
+        "skus": [
+          "SKU-086"
+        ]
+      },
+      "params": {
+        "percent_bp": 2000
+      },
+      "priority": 10,
+      "group": "G-SKU-086"
+    },
+    {
+      "id": "R-500-0387",
+      "type": "fixed_off",
+      "target": {
+        "skus": [
+          "SKU-087"
+        ]
+      },
+      "params": {
+        "off_minor": 100
+      },
+      "priority": 10,
+      "group": "G-SKU-087"
+    },
+    {
+      "id": "R-500-0388",
+      "type": "percent_off",
+      "target": {
+        "skus": [
+          "SKU-088"
+        ]
+      },
+      "params": {
+        "percent_bp": 1000
+      },
+      "priority": 10,
+      "group": "G-SKU-088"
+    },
+    {
+      "id": "R-500-0389",
+      "type": "fixed_off",
+      "target": {
+        "skus": [
+          "SKU-089"
+        ]
+      },
+      "params": {
+        "off_minor": 300
+      },
+      "priority": 10,
+      "group": "G-SKU-089"
+    },
+    {
+      "id": "R-500-0390",
+      "type": "percent_off",
+      "target": {
+        "skus": [
+          "SKU-090"
+        ]
+      },
+      "params": {
+        "percent_bp": 2000
+      },
+      "priority": 10,
+      "group": "G-SKU-090"
+    },
+    {
+      "id": "R-500-0391",
+      "type": "fixed_off",
+      "target": {
+        "skus": [
+          "SKU-091"
+        ]
+      },
+      "params": {
+        "off_minor": 200
+      },
+      "priority": 10,
+      "group": "G-SKU-091"
+    },
+    {
+      "id": "R-500-0392",
+      "type": "percent_off",
+      "target": {
+        "skus": [
+          "SKU-092"
+        ]
+      },
+      "params": {
+        "percent_bp": 1000
+      },
+      "priority": 10,
+      "group": "G-SKU-092"
+    },
+    {
+      "id": "R-500-0393",
+      "type": "fixed_off",
+      "target": {
+        "skus": [
+          "SKU-093"
+        ]
+      },
+      "params": {
+        "off_minor": 100
+      },
+      "priority": 10,
+      "group": "G-SKU-093"
+    },
+    {
+      "id": "R-500-0394",
+      "type": "percent_off",
+      "target": {
+        "skus": [
+          "SKU-094"
+        ]
+      },
+      "params": {
+        "percent_bp": 2000
+      },
+      "priority": 10,
+      "group": "G-SKU-094"
+    },
+    {
+      "id": "R-500-0395",
+      "type": "fixed_off",
+      "target": {
+        "skus": [
+          "SKU-095"
+        ]
+      },
+      "params": {
+        "off_minor": 300
+      },
+      "priority": 10,
+      "group": "G-SKU-095"
+    },
+    {
+      "id": "R-500-0396",
+      "type": "percent_off",
+      "target": {
+        "skus": [
+          "SKU-096"
+        ]
+      },
+      "params": {
+        "percent_bp": 1000
+      },
+      "priority": 10,
+      "group": "G-SKU-096"
+    },
+    {
+      "id": "R-500-0397",
+      "type": "fixed_off",
+      "target": {
+        "skus": [
+          "SKU-097"
+        ]
+      },
+      "params": {
+        "off_minor": 200
+      },
+      "priority": 10,
+      "group": "G-SKU-097"
+    },
+    {
+      "id": "R-500-0398",
+      "type": "percent_off",
+      "target": {
+        "skus": [
+          "SKU-098"
+        ]
+      },
+      "params": {
+        "percent_bp": 2000
+      },
+      "priority": 10,
+      "group": "G-SKU-098"
+    },
+    {
+      "id": "R-500-0399",
+      "type": "fixed_off",
+      "target": {
+        "skus": [
+          "SKU-099"
+        ]
+      },
+      "params": {
+        "off_minor": 100
+      },
+      "priority": 10,
+      "group": "G-SKU-099"
+    },
+    {
+      "id": "R-500-0400",
+      "type": "percent_off",
+      "target": {
+        "skus": [
+          "SKU-000"
+        ]
+      },
+      "params": {
+        "percent_bp": 1000
+      },
+      "priority": 10,
+      "group": "G-SKU-000"
+    },
+    {
+      "id": "R-500-0401",
+      "type": "fixed_off",
+      "target": {
+        "skus": [
+          "SKU-001"
+        ]
+      },
+      "params": {
+        "off_minor": 300
+      },
+      "priority": 10,
+      "group": "G-SKU-001"
+    },
+    {
+      "id": "R-500-0402",
+      "type": "percent_off",
+      "target": {
+        "skus": [
+          "SKU-002"
+        ]
+      },
+      "params": {
+        "percent_bp": 2000
+      },
+      "priority": 10,
+      "group": "G-SKU-002"
+    },
+    {
+      "id": "R-500-0403",
+      "type": "fixed_off",
+      "target": {
+        "skus": [
+          "SKU-003"
+        ]
+      },
+      "params": {
+        "off_minor": 200
+      },
+      "priority": 10,
+      "group": "G-SKU-003"
+    },
+    {
+      "id": "R-500-0404",
+      "type": "percent_off",
+      "target": {
+        "skus": [
+          "SKU-004"
+        ]
+      },
+      "params": {
+        "percent_bp": 1000
+      },
+      "priority": 10,
+      "group": "G-SKU-004"
+    },
+    {
+      "id": "R-500-0405",
+      "type": "fixed_off",
+      "target": {
+        "skus": [
+          "SKU-005"
+        ]
+      },
+      "params": {
+        "off_minor": 100
+      },
+      "priority": 10,
+      "group": "G-SKU-005"
+    },
+    {
+      "id": "R-500-0406",
+      "type": "percent_off",
+      "target": {
+        "skus": [
+          "SKU-006"
+        ]
+      },
+      "params": {
+        "percent_bp": 2000
+      },
+      "priority": 10,
+      "group": "G-SKU-006"
+    },
+    {
+      "id": "R-500-0407",
+      "type": "fixed_off",
+      "target": {
+        "skus": [
+          "SKU-007"
+        ]
+      },
+      "params": {
+        "off_minor": 300
+      },
+      "priority": 10,
+      "group": "G-SKU-007"
+    },
+    {
+      "id": "R-500-0408",
+      "type": "percent_off",
+      "target": {
+        "skus": [
+          "SKU-008"
+        ]
+      },
+      "params": {
+        "percent_bp": 1000
+      },
+      "priority": 10,
+      "group": "G-SKU-008"
+    },
+    {
+      "id": "R-500-0409",
+      "type": "fixed_off",
+      "target": {
+        "skus": [
+          "SKU-009"
+        ]
+      },
+      "params": {
+        "off_minor": 200
+      },
+      "priority": 10,
+      "group": "G-SKU-009"
+    },
+    {
+      "id": "R-500-0410",
+      "type": "percent_off",
+      "target": {
+        "skus": [
+          "SKU-010"
+        ]
+      },
+      "params": {
+        "percent_bp": 2000
+      },
+      "priority": 10,
+      "group": "G-SKU-010"
+    },
+    {
+      "id": "R-500-0411",
+      "type": "fixed_off",
+      "target": {
+        "skus": [
+          "SKU-011"
+        ]
+      },
+      "params": {
+        "off_minor": 100
+      },
+      "priority": 10,
+      "group": "G-SKU-011"
+    },
+    {
+      "id": "R-500-0412",
+      "type": "percent_off",
+      "target": {
+        "skus": [
+          "SKU-012"
+        ]
+      },
+      "params": {
+        "percent_bp": 1000
+      },
+      "priority": 10,
+      "group": "G-SKU-012"
+    },
+    {
+      "id": "R-500-0413",
+      "type": "fixed_off",
+      "target": {
+        "skus": [
+          "SKU-013"
+        ]
+      },
+      "params": {
+        "off_minor": 300
+      },
+      "priority": 10,
+      "group": "G-SKU-013"
+    },
+    {
+      "id": "R-500-0414",
+      "type": "percent_off",
+      "target": {
+        "skus": [
+          "SKU-014"
+        ]
+      },
+      "params": {
+        "percent_bp": 2000
+      },
+      "priority": 10,
+      "group": "G-SKU-014"
+    },
+    {
+      "id": "R-500-0415",
+      "type": "fixed_off",
+      "target": {
+        "skus": [
+          "SKU-015"
+        ]
+      },
+      "params": {
+        "off_minor": 200
+      },
+      "priority": 10,
+      "group": "G-SKU-015"
+    },
+    {
+      "id": "R-500-0416",
+      "type": "percent_off",
+      "target": {
+        "skus": [
+          "SKU-016"
+        ]
+      },
+      "params": {
+        "percent_bp": 1000
+      },
+      "priority": 10,
+      "group": "G-SKU-016"
+    },
+    {
+      "id": "R-500-0417",
+      "type": "fixed_off",
+      "target": {
+        "skus": [
+          "SKU-017"
+        ]
+      },
+      "params": {
+        "off_minor": 100
+      },
+      "priority": 10,
+      "group": "G-SKU-017"
+    },
+    {
+      "id": "R-500-0418",
+      "type": "percent_off",
+      "target": {
+        "skus": [
+          "SKU-018"
+        ]
+      },
+      "params": {
+        "percent_bp": 2000
+      },
+      "priority": 10,
+      "group": "G-SKU-018"
+    },
+    {
+      "id": "R-500-0419",
+      "type": "fixed_off",
+      "target": {
+        "skus": [
+          "SKU-019"
+        ]
+      },
+      "params": {
+        "off_minor": 300
+      },
+      "priority": 10,
+      "group": "G-SKU-019"
+    },
+    {
+      "id": "R-500-0420",
+      "type": "percent_off",
+      "target": {
+        "skus": [
+          "SKU-020"
+        ]
+      },
+      "params": {
+        "percent_bp": 1000
+      },
+      "priority": 10,
+      "group": "G-SKU-020"
+    },
+    {
+      "id": "R-500-0421",
+      "type": "fixed_off",
+      "target": {
+        "skus": [
+          "SKU-021"
+        ]
+      },
+      "params": {
+        "off_minor": 200
+      },
+      "priority": 10,
+      "group": "G-SKU-021"
+    },
+    {
+      "id": "R-500-0422",
+      "type": "percent_off",
+      "target": {
+        "skus": [
+          "SKU-022"
+        ]
+      },
+      "params": {
+        "percent_bp": 2000
+      },
+      "priority": 10,
+      "group": "G-SKU-022"
+    },
+    {
+      "id": "R-500-0423",
+      "type": "fixed_off",
+      "target": {
+        "skus": [
+          "SKU-023"
+        ]
+      },
+      "params": {
+        "off_minor": 100
+      },
+      "priority": 10,
+      "group": "G-SKU-023"
+    },
+    {
+      "id": "R-500-0424",
+      "type": "percent_off",
+      "target": {
+        "skus": [
+          "SKU-024"
+        ]
+      },
+      "params": {
+        "percent_bp": 1000
+      },
+      "priority": 10,
+      "group": "G-SKU-024"
+    },
+    {
+      "id": "R-500-0425",
+      "type": "fixed_off",
+      "target": {
+        "skus": [
+          "SKU-025"
+        ]
+      },
+      "params": {
+        "off_minor": 300
+      },
+      "priority": 10,
+      "group": "G-SKU-025"
+    },
+    {
+      "id": "R-500-0426",
+      "type": "percent_off",
+      "target": {
+        "skus": [
+          "SKU-026"
+        ]
+      },
+      "params": {
+        "percent_bp": 2000
+      },
+      "priority": 10,
+      "group": "G-SKU-026"
+    },
+    {
+      "id": "R-500-0427",
+      "type": "fixed_off",
+      "target": {
+        "skus": [
+          "SKU-027"
+        ]
+      },
+      "params": {
+        "off_minor": 200
+      },
+      "priority": 10,
+      "group": "G-SKU-027"
+    },
+    {
+      "id": "R-500-0428",
+      "type": "percent_off",
+      "target": {
+        "skus": [
+          "SKU-028"
+        ]
+      },
+      "params": {
+        "percent_bp": 1000
+      },
+      "priority": 10,
+      "group": "G-SKU-028"
+    },
+    {
+      "id": "R-500-0429",
+      "type": "fixed_off",
+      "target": {
+        "skus": [
+          "SKU-029"
+        ]
+      },
+      "params": {
+        "off_minor": 100
+      },
+      "priority": 10,
+      "group": "G-SKU-029"
+    },
+    {
+      "id": "R-500-0430",
+      "type": "percent_off",
+      "target": {
+        "skus": [
+          "SKU-030"
+        ]
+      },
+      "params": {
+        "percent_bp": 2000
+      },
+      "priority": 10,
+      "group": "G-SKU-030"
+    },
+    {
+      "id": "R-500-0431",
+      "type": "fixed_off",
+      "target": {
+        "skus": [
+          "SKU-031"
+        ]
+      },
+      "params": {
+        "off_minor": 300
+      },
+      "priority": 10,
+      "group": "G-SKU-031"
+    },
+    {
+      "id": "R-500-0432",
+      "type": "percent_off",
+      "target": {
+        "skus": [
+          "SKU-032"
+        ]
+      },
+      "params": {
+        "percent_bp": 1000
+      },
+      "priority": 10,
+      "group": "G-SKU-032"
+    },
+    {
+      "id": "R-500-0433",
+      "type": "fixed_off",
+      "target": {
+        "skus": [
+          "SKU-033"
+        ]
+      },
+      "params": {
+        "off_minor": 200
+      },
+      "priority": 10,
+      "group": "G-SKU-033"
+    },
+    {
+      "id": "R-500-0434",
+      "type": "percent_off",
+      "target": {
+        "skus": [
+          "SKU-034"
+        ]
+      },
+      "params": {
+        "percent_bp": 2000
+      },
+      "priority": 10,
+      "group": "G-SKU-034"
+    },
+    {
+      "id": "R-500-0435",
+      "type": "fixed_off",
+      "target": {
+        "skus": [
+          "SKU-035"
+        ]
+      },
+      "params": {
+        "off_minor": 100
+      },
+      "priority": 10,
+      "group": "G-SKU-035"
+    },
+    {
+      "id": "R-500-0436",
+      "type": "percent_off",
+      "target": {
+        "skus": [
+          "SKU-036"
+        ]
+      },
+      "params": {
+        "percent_bp": 1000
+      },
+      "priority": 10,
+      "group": "G-SKU-036"
+    },
+    {
+      "id": "R-500-0437",
+      "type": "fixed_off",
+      "target": {
+        "skus": [
+          "SKU-037"
+        ]
+      },
+      "params": {
+        "off_minor": 300
+      },
+      "priority": 10,
+      "group": "G-SKU-037"
+    },
+    {
+      "id": "R-500-0438",
+      "type": "percent_off",
+      "target": {
+        "skus": [
+          "SKU-038"
+        ]
+      },
+      "params": {
+        "percent_bp": 2000
+      },
+      "priority": 10,
+      "group": "G-SKU-038"
+    },
+    {
+      "id": "R-500-0439",
+      "type": "fixed_off",
+      "target": {
+        "skus": [
+          "SKU-039"
+        ]
+      },
+      "params": {
+        "off_minor": 200
+      },
+      "priority": 10,
+      "group": "G-SKU-039"
+    },
+    {
+      "id": "R-500-0440",
+      "type": "percent_off",
+      "target": {
+        "skus": [
+          "SKU-040"
+        ]
+      },
+      "params": {
+        "percent_bp": 1000
+      },
+      "priority": 10,
+      "group": "G-SKU-040"
+    },
+    {
+      "id": "R-500-0441",
+      "type": "fixed_off",
+      "target": {
+        "skus": [
+          "SKU-041"
+        ]
+      },
+      "params": {
+        "off_minor": 100
+      },
+      "priority": 10,
+      "group": "G-SKU-041"
+    },
+    {
+      "id": "R-500-0442",
+      "type": "percent_off",
+      "target": {
+        "skus": [
+          "SKU-042"
+        ]
+      },
+      "params": {
+        "percent_bp": 2000
+      },
+      "priority": 10,
+      "group": "G-SKU-042"
+    },
+    {
+      "id": "R-500-0443",
+      "type": "fixed_off",
+      "target": {
+        "skus": [
+          "SKU-043"
+        ]
+      },
+      "params": {
+        "off_minor": 300
+      },
+      "priority": 10,
+      "group": "G-SKU-043"
+    },
+    {
+      "id": "R-500-0444",
+      "type": "percent_off",
+      "target": {
+        "skus": [
+          "SKU-044"
+        ]
+      },
+      "params": {
+        "percent_bp": 1000
+      },
+      "priority": 10,
+      "group": "G-SKU-044"
+    },
+    {
+      "id": "R-500-0445",
+      "type": "fixed_off",
+      "target": {
+        "skus": [
+          "SKU-045"
+        ]
+      },
+      "params": {
+        "off_minor": 200
+      },
+      "priority": 10,
+      "group": "G-SKU-045"
+    },
+    {
+      "id": "R-500-0446",
+      "type": "percent_off",
+      "target": {
+        "skus": [
+          "SKU-046"
+        ]
+      },
+      "params": {
+        "percent_bp": 2000
+      },
+      "priority": 10,
+      "group": "G-SKU-046"
+    },
+    {
+      "id": "R-500-0447",
+      "type": "fixed_off",
+      "target": {
+        "skus": [
+          "SKU-047"
+        ]
+      },
+      "params": {
+        "off_minor": 100
+      },
+      "priority": 10,
+      "group": "G-SKU-047"
+    },
+    {
+      "id": "R-500-0448",
+      "type": "percent_off",
+      "target": {
+        "skus": [
+          "SKU-048"
+        ]
+      },
+      "params": {
+        "percent_bp": 1000
+      },
+      "priority": 10,
+      "group": "G-SKU-048"
+    },
+    {
+      "id": "R-500-0449",
+      "type": "fixed_off",
+      "target": {
+        "skus": [
+          "SKU-049"
+        ]
+      },
+      "params": {
+        "off_minor": 300
+      },
+      "priority": 10,
+      "group": "G-SKU-049"
+    },
+    {
+      "id": "R-500-0450",
+      "type": "percent_off",
+      "target": {
+        "skus": [
+          "SKU-050"
+        ]
+      },
+      "params": {
+        "percent_bp": 2000
+      },
+      "priority": 10,
+      "group": "G-SKU-050"
+    },
+    {
+      "id": "R-500-0451",
+      "type": "fixed_off",
+      "target": {
+        "skus": [
+          "SKU-051"
+        ]
+      },
+      "params": {
+        "off_minor": 200
+      },
+      "priority": 10,
+      "group": "G-SKU-051"
+    },
+    {
+      "id": "R-500-0452",
+      "type": "percent_off",
+      "target": {
+        "skus": [
+          "SKU-052"
+        ]
+      },
+      "params": {
+        "percent_bp": 1000
+      },
+      "priority": 10,
+      "group": "G-SKU-052"
+    },
+    {
+      "id": "R-500-0453",
+      "type": "fixed_off",
+      "target": {
+        "skus": [
+          "SKU-053"
+        ]
+      },
+      "params": {
+        "off_minor": 100
+      },
+      "priority": 10,
+      "group": "G-SKU-053"
+    },
+    {
+      "id": "R-500-0454",
+      "type": "percent_off",
+      "target": {
+        "skus": [
+          "SKU-054"
+        ]
+      },
+      "params": {
+        "percent_bp": 2000
+      },
+      "priority": 10,
+      "group": "G-SKU-054"
+    },
+    {
+      "id": "R-500-0455",
+      "type": "fixed_off",
+      "target": {
+        "skus": [
+          "SKU-055"
+        ]
+      },
+      "params": {
+        "off_minor": 300
+      },
+      "priority": 10,
+      "group": "G-SKU-055"
+    },
+    {
+      "id": "R-500-0456",
+      "type": "percent_off",
+      "target": {
+        "skus": [
+          "SKU-056"
+        ]
+      },
+      "params": {
+        "percent_bp": 1000
+      },
+      "priority": 10,
+      "group": "G-SKU-056"
+    },
+    {
+      "id": "R-500-0457",
+      "type": "fixed_off",
+      "target": {
+        "skus": [
+          "SKU-057"
+        ]
+      },
+      "params": {
+        "off_minor": 200
+      },
+      "priority": 10,
+      "group": "G-SKU-057"
+    },
+    {
+      "id": "R-500-0458",
+      "type": "percent_off",
+      "target": {
+        "skus": [
+          "SKU-058"
+        ]
+      },
+      "params": {
+        "percent_bp": 2000
+      },
+      "priority": 10,
+      "group": "G-SKU-058"
+    },
+    {
+      "id": "R-500-0459",
+      "type": "fixed_off",
+      "target": {
+        "skus": [
+          "SKU-059"
+        ]
+      },
+      "params": {
+        "off_minor": 100
+      },
+      "priority": 10,
+      "group": "G-SKU-059"
+    },
+    {
+      "id": "R-500-0460",
+      "type": "percent_off",
+      "target": {
+        "skus": [
+          "SKU-060"
+        ]
+      },
+      "params": {
+        "percent_bp": 1000
+      },
+      "priority": 10,
+      "group": "G-SKU-060"
+    },
+    {
+      "id": "R-500-0461",
+      "type": "fixed_off",
+      "target": {
+        "skus": [
+          "SKU-061"
+        ]
+      },
+      "params": {
+        "off_minor": 300
+      },
+      "priority": 10,
+      "group": "G-SKU-061"
+    },
+    {
+      "id": "R-500-0462",
+      "type": "percent_off",
+      "target": {
+        "skus": [
+          "SKU-062"
+        ]
+      },
+      "params": {
+        "percent_bp": 2000
+      },
+      "priority": 10,
+      "group": "G-SKU-062"
+    },
+    {
+      "id": "R-500-0463",
+      "type": "fixed_off",
+      "target": {
+        "skus": [
+          "SKU-063"
+        ]
+      },
+      "params": {
+        "off_minor": 200
+      },
+      "priority": 10,
+      "group": "G-SKU-063"
+    },
+    {
+      "id": "R-500-0464",
+      "type": "percent_off",
+      "target": {
+        "skus": [
+          "SKU-064"
+        ]
+      },
+      "params": {
+        "percent_bp": 1000
+      },
+      "priority": 10,
+      "group": "G-SKU-064"
+    },
+    {
+      "id": "R-500-0465",
+      "type": "fixed_off",
+      "target": {
+        "skus": [
+          "SKU-065"
+        ]
+      },
+      "params": {
+        "off_minor": 100
+      },
+      "priority": 10,
+      "group": "G-SKU-065"
+    },
+    {
+      "id": "R-500-0466",
+      "type": "percent_off",
+      "target": {
+        "skus": [
+          "SKU-066"
+        ]
+      },
+      "params": {
+        "percent_bp": 2000
+      },
+      "priority": 10,
+      "group": "G-SKU-066"
+    },
+    {
+      "id": "R-500-0467",
+      "type": "fixed_off",
+      "target": {
+        "skus": [
+          "SKU-067"
+        ]
+      },
+      "params": {
+        "off_minor": 300
+      },
+      "priority": 10,
+      "group": "G-SKU-067"
+    },
+    {
+      "id": "R-500-0468",
+      "type": "percent_off",
+      "target": {
+        "skus": [
+          "SKU-068"
+        ]
+      },
+      "params": {
+        "percent_bp": 1000
+      },
+      "priority": 10,
+      "group": "G-SKU-068"
+    },
+    {
+      "id": "R-500-0469",
+      "type": "fixed_off",
+      "target": {
+        "skus": [
+          "SKU-069"
+        ]
+      },
+      "params": {
+        "off_minor": 200
+      },
+      "priority": 10,
+      "group": "G-SKU-069"
+    },
+    {
+      "id": "R-500-0470",
+      "type": "percent_off",
+      "target": {
+        "skus": [
+          "SKU-070"
+        ]
+      },
+      "params": {
+        "percent_bp": 2000
+      },
+      "priority": 10,
+      "group": "G-SKU-070"
+    },
+    {
+      "id": "R-500-0471",
+      "type": "fixed_off",
+      "target": {
+        "skus": [
+          "SKU-071"
+        ]
+      },
+      "params": {
+        "off_minor": 100
+      },
+      "priority": 10,
+      "group": "G-SKU-071"
+    },
+    {
+      "id": "R-500-0472",
+      "type": "percent_off",
+      "target": {
+        "skus": [
+          "SKU-072"
+        ]
+      },
+      "params": {
+        "percent_bp": 1000
+      },
+      "priority": 10,
+      "group": "G-SKU-072"
+    },
+    {
+      "id": "R-500-0473",
+      "type": "fixed_off",
+      "target": {
+        "skus": [
+          "SKU-073"
+        ]
+      },
+      "params": {
+        "off_minor": 300
+      },
+      "priority": 10,
+      "group": "G-SKU-073"
+    },
+    {
+      "id": "R-500-0474",
+      "type": "percent_off",
+      "target": {
+        "skus": [
+          "SKU-074"
+        ]
+      },
+      "params": {
+        "percent_bp": 2000
+      },
+      "priority": 10,
+      "group": "G-SKU-074"
+    },
+    {
+      "id": "R-500-0475",
+      "type": "fixed_off",
+      "target": {
+        "skus": [
+          "SKU-075"
+        ]
+      },
+      "params": {
+        "off_minor": 200
+      },
+      "priority": 10,
+      "group": "G-SKU-075"
+    },
+    {
+      "id": "R-500-0476",
+      "type": "percent_off",
+      "target": {
+        "skus": [
+          "SKU-076"
+        ]
+      },
+      "params": {
+        "percent_bp": 1000
+      },
+      "priority": 10,
+      "group": "G-SKU-076"
+    },
+    {
+      "id": "R-500-0477",
+      "type": "fixed_off",
+      "target": {
+        "skus": [
+          "SKU-077"
+        ]
+      },
+      "params": {
+        "off_minor": 100
+      },
+      "priority": 10,
+      "group": "G-SKU-077"
+    },
+    {
+      "id": "R-500-0478",
+      "type": "percent_off",
+      "target": {
+        "skus": [
+          "SKU-078"
+        ]
+      },
+      "params": {
+        "percent_bp": 2000
+      },
+      "priority": 10,
+      "group": "G-SKU-078"
+    },
+    {
+      "id": "R-500-0479",
+      "type": "fixed_off",
+      "target": {
+        "skus": [
+          "SKU-079"
+        ]
+      },
+      "params": {
+        "off_minor": 300
+      },
+      "priority": 10,
+      "group": "G-SKU-079"
+    },
+    {
+      "id": "R-500-0480",
+      "type": "percent_off",
+      "target": {
+        "skus": [
+          "SKU-080"
+        ]
+      },
+      "params": {
+        "percent_bp": 1000
+      },
+      "priority": 10,
+      "group": "G-SKU-080"
+    },
+    {
+      "id": "R-500-0481",
+      "type": "fixed_off",
+      "target": {
+        "skus": [
+          "SKU-081"
+        ]
+      },
+      "params": {
+        "off_minor": 200
+      },
+      "priority": 10,
+      "group": "G-SKU-081"
+    },
+    {
+      "id": "R-500-0482",
+      "type": "percent_off",
+      "target": {
+        "skus": [
+          "SKU-082"
+        ]
+      },
+      "params": {
+        "percent_bp": 2000
+      },
+      "priority": 10,
+      "group": "G-SKU-082"
+    },
+    {
+      "id": "R-500-0483",
+      "type": "fixed_off",
+      "target": {
+        "skus": [
+          "SKU-083"
+        ]
+      },
+      "params": {
+        "off_minor": 100
+      },
+      "priority": 10,
+      "group": "G-SKU-083"
+    },
+    {
+      "id": "R-500-0484",
+      "type": "percent_off",
+      "target": {
+        "skus": [
+          "SKU-084"
+        ]
+      },
+      "params": {
+        "percent_bp": 1000
+      },
+      "priority": 10,
+      "group": "G-SKU-084"
+    },
+    {
+      "id": "R-500-0485",
+      "type": "fixed_off",
+      "target": {
+        "skus": [
+          "SKU-085"
+        ]
+      },
+      "params": {
+        "off_minor": 300
+      },
+      "priority": 10,
+      "group": "G-SKU-085"
+    },
+    {
+      "id": "R-500-0486",
+      "type": "percent_off",
+      "target": {
+        "skus": [
+          "SKU-086"
+        ]
+      },
+      "params": {
+        "percent_bp": 2000
+      },
+      "priority": 10,
+      "group": "G-SKU-086"
+    },
+    {
+      "id": "R-500-0487",
+      "type": "fixed_off",
+      "target": {
+        "skus": [
+          "SKU-087"
+        ]
+      },
+      "params": {
+        "off_minor": 200
+      },
+      "priority": 10,
+      "group": "G-SKU-087"
+    },
+    {
+      "id": "R-500-0488",
+      "type": "percent_off",
+      "target": {
+        "skus": [
+          "SKU-088"
+        ]
+      },
+      "params": {
+        "percent_bp": 1000
+      },
+      "priority": 10,
+      "group": "G-SKU-088"
+    },
+    {
+      "id": "R-500-0489",
+      "type": "fixed_off",
+      "target": {
+        "skus": [
+          "SKU-089"
+        ]
+      },
+      "params": {
+        "off_minor": 100
+      },
+      "priority": 10,
+      "group": "G-SKU-089"
+    },
+    {
+      "id": "R-500-0490",
+      "type": "percent_off",
+      "target": {
+        "skus": [
+          "SKU-090"
+        ]
+      },
+      "params": {
+        "percent_bp": 2000
+      },
+      "priority": 10,
+      "group": "G-SKU-090"
+    },
+    {
+      "id": "R-500-0491",
+      "type": "fixed_off",
+      "target": {
+        "skus": [
+          "SKU-091"
+        ]
+      },
+      "params": {
+        "off_minor": 300
+      },
+      "priority": 10,
+      "group": "G-SKU-091"
+    },
+    {
+      "id": "R-500-0492",
+      "type": "percent_off",
+      "target": {
+        "skus": [
+          "SKU-092"
+        ]
+      },
+      "params": {
+        "percent_bp": 1000
+      },
+      "priority": 10,
+      "group": "G-SKU-092"
+    },
+    {
+      "id": "R-500-0493",
+      "type": "fixed_off",
+      "target": {
+        "skus": [
+          "SKU-093"
+        ]
+      },
+      "params": {
+        "off_minor": 200
+      },
+      "priority": 10,
+      "group": "G-SKU-093"
+    },
+    {
+      "id": "R-500-0494",
+      "type": "percent_off",
+      "target": {
+        "skus": [
+          "SKU-094"
+        ]
+      },
+      "params": {
+        "percent_bp": 2000
+      },
+      "priority": 10,
+      "group": "G-SKU-094"
+    },
+    {
+      "id": "R-500-0495",
+      "type": "fixed_off",
+      "target": {
+        "skus": [
+          "SKU-095"
+        ]
+      },
+      "params": {
+        "off_minor": 100
+      },
+      "priority": 10,
+      "group": "G-SKU-095"
+    },
+    {
+      "id": "R-500-0496",
+      "type": "percent_off",
+      "target": {
+        "skus": [
+          "SKU-096"
+        ]
+      },
+      "params": {
+        "percent_bp": 1000
+      },
+      "priority": 10,
+      "group": "G-SKU-096"
+    },
+    {
+      "id": "R-500-0497",
+      "type": "fixed_off",
+      "target": {
+        "skus": [
+          "SKU-097"
+        ]
+      },
+      "params": {
+        "off_minor": 300
+      },
+      "priority": 10,
+      "group": "G-SKU-097"
+    },
+    {
+      "id": "R-500-0498",
+      "type": "percent_off",
+      "target": {
+        "skus": [
+          "SKU-098"
+        ]
+      },
+      "params": {
+        "percent_bp": 2000
+      },
+      "priority": 10,
+      "group": "G-SKU-098"
+    },
+    {
+      "id": "R-500-0499",
+      "type": "fixed_off",
+      "target": {
+        "skus": [
+          "SKU-099"
+        ]
+      },
+      "params": {
+        "off_minor": 200
+      },
+      "priority": 10,
+      "group": "G-SKU-099"
+    }
+  ],
+  "expected_total_minor": 84160
+}

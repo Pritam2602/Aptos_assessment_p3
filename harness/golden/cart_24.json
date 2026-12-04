@@ -1,0 +1,74 @@
+{
+  "name": "spread_24_unequal_seven_lines",
+  "greedy_should_lose": false,
+  "context": {
+    "branch_id": "B1",
+    "at": "2026-12-04T10:00:00Z",
+    "visit_in_month": 1
+  },
+  "excluded_rules": [],
+  "cart": {
+    "lines": [
+      {
+        "line_id": "L1",
+        "sku": "S1",
+        "category": "c",
+        "unit_price_minor": 611,
+        "qty": 1
+      },
+      {
+        "line_id": "L2",
+        "sku": "S2",
+        "category": "c",
+        "unit_price_minor": 722,
+        "qty": 1
+      },
+      {
+        "line_id": "L3",
+        "sku": "S3",
+        "category": "c",
+        "unit_price_minor": 833,
+        "qty": 1
+      },
+      {
+        "line_id": "L4",
+        "sku": "S4",
+        "category": "c",
+        "unit_price_minor": 944,
+        "qty": 1
+      },
+      {
+        "line_id": "L5",
+        "sku": "S5",
+        "category": "c",
+        "unit_price_minor": 1055,
+        "qty": 1
+      },
+      {
+        "line_id": "L6",
+        "sku": "S6",
+        "category": "c",
+        "unit_price_minor": 1166,
+        "qty": 1
+      },
+      {
+        "line_id": "L7",
+        "sku": "S7",
+        "category": "c",
+        "unit_price_minor": 1277,
+        "qty": 1
+      }
+    ]
+  },
+  "rules": [
+    {
+      "id": "R24",
+      "type": "order_threshold",
+      "params": {
+        "min_spend_minor": 1000,
+        "off_minor": 777
+      }
+    }
+  ],
+  "expected_total_minor": 5831
+}

@@ -1,0 +1,102 @@
+{
+  "name": "greedy_loser_04_bundle_vs_bxgy_and_fixed",
+  "greedy_should_lose": true,
+  "context": {
+    "branch_id": "B1",
+    "at": "2026-12-04T10:00:00Z",
+    "visit_in_month": 1
+  },
+  "excluded_rules": [],
+  "cart": {
+    "lines": [
+      {
+        "line_id": "L1",
+        "sku": "BRG",
+        "category": "food",
+        "unit_price_minor": 1200,
+        "qty": 1
+      },
+      {
+        "line_id": "L2",
+        "sku": "FRS",
+        "category": "food",
+        "unit_price_minor": 500,
+        "qty": 1
+      },
+      {
+        "line_id": "L3",
+        "sku": "DRK",
+        "category": "drink",
+        "unit_price_minor": 400,
+        "qty": 1
+      }
+    ]
+  },
+  "rules": [
+    {
+      "id": "R-MEAL",
+      "type": "bundle",
+      "params": {
+        "components": [
+          {
+            "target": {
+              "skus": [
+                "BRG"
+              ]
+            }
+          },
+          {
+            "target": {
+              "skus": [
+                "FRS"
+              ]
+            }
+          },
+          {
+            "target": {
+              "skus": [
+                "DRK"
+              ]
+            }
+          }
+        ],
+        "price_minor": 1600
+      }
+    },
+    {
+      "id": "R-BURGER400",
+      "type": "fixed_off",
+      "target": {
+        "skus": [
+          "BRG"
+        ]
+      },
+      "params": {
+        "off_minor": 400
+      }
+    },
+    {
+      "id": "R-SNACK",
+      "type": "bxgy",
+      "params": {
+        "buy": {
+          "target": {
+            "skus": [
+              "FRS"
+            ]
+          },
+          "qty": 1
+        },
+        "get": {
+          "target": {
+            "skus": [
+              "DRK"
+            ]
+          },
+          "qty": 1
+        }
+      }
+    }
+  ],
+  "expected_total_minor": 1300
+}

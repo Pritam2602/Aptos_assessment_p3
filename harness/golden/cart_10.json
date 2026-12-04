@@ -1,0 +1,36 @@
+{
+  "name": "rule_10_fixed_off_category",
+  "greedy_should_lose": false,
+  "context": {
+    "branch_id": "B1",
+    "at": "2026-12-04T10:00:00Z",
+    "visit_in_month": 1
+  },
+  "excluded_rules": [],
+  "cart": {
+    "lines": [
+      {
+        "line_id": "L1",
+        "sku": "COLA",
+        "category": "drinks",
+        "unit_price_minor": 500,
+        "qty": 3
+      }
+    ]
+  },
+  "rules": [
+    {
+      "id": "R10",
+      "type": "fixed_off",
+      "target": {
+        "categories": [
+          "drinks"
+        ]
+      },
+      "params": {
+        "off_minor": 150
+      }
+    }
+  ],
+  "expected_total_minor": 1050
+}

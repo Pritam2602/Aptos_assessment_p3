@@ -1,0 +1,36 @@
+{
+  "name": "edge_18_fixed_off_capped_at_unit_price",
+  "greedy_should_lose": false,
+  "context": {
+    "branch_id": "B1",
+    "at": "2026-12-04T10:00:00Z",
+    "visit_in_month": 1
+  },
+  "excluded_rules": [],
+  "cart": {
+    "lines": [
+      {
+        "line_id": "L1",
+        "sku": "A",
+        "category": "c",
+        "unit_price_minor": 900,
+        "qty": 1
+      }
+    ]
+  },
+  "rules": [
+    {
+      "id": "R18",
+      "type": "fixed_off",
+      "target": {
+        "skus": [
+          "A"
+        ]
+      },
+      "params": {
+        "off_minor": 1500
+      }
+    }
+  ],
+  "expected_total_minor": 0
+}

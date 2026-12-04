@@ -1,0 +1,53 @@
+{
+  "name": "limit_27_customer_limit_excluded",
+  "greedy_should_lose": false,
+  "context": {
+    "branch_id": "B1",
+    "at": "2026-12-04T10:00:00Z",
+    "visit_in_month": 1
+  },
+  "excluded_rules": [
+    "R27-LIM"
+  ],
+  "cart": {
+    "lines": [
+      {
+        "line_id": "L1",
+        "sku": "A",
+        "category": "c",
+        "unit_price_minor": 1000,
+        "qty": 1
+      }
+    ]
+  },
+  "rules": [
+    {
+      "id": "R27-LIM",
+      "type": "fixed_off",
+      "target": {
+        "skus": [
+          "A"
+        ]
+      },
+      "params": {
+        "off_minor": 500
+      },
+      "limit": {
+        "per_customer_days": 30
+      }
+    },
+    {
+      "id": "R27-REG",
+      "type": "fixed_off",
+      "target": {
+        "skus": [
+          "A"
+        ]
+      },
+      "params": {
+        "off_minor": 100
+      }
+    }
+  ],
+  "expected_total_minor": 900
+}

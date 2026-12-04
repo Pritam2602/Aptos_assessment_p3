@@ -1,0 +1,67 @@
+{
+  "name": "greedy_loser_01_brief_bxgy_vs_percent",
+  "greedy_should_lose": true,
+  "context": {
+    "branch_id": "B1",
+    "at": "2026-12-04T10:00:00Z",
+    "visit_in_month": 1
+  },
+  "excluded_rules": [],
+  "cart": {
+    "lines": [
+      {
+        "line_id": "L1",
+        "sku": "SHIRT",
+        "category": "shirts",
+        "unit_price_minor": 2000,
+        "qty": 2
+      },
+      {
+        "line_id": "L2",
+        "sku": "CAP",
+        "category": "caps",
+        "unit_price_minor": 1000,
+        "qty": 1
+      }
+    ]
+  },
+  "rules": [
+    {
+      "id": "R-BXGY",
+      "type": "bxgy",
+      "params": {
+        "buy": {
+          "target": {
+            "categories": [
+              "shirts"
+            ]
+          },
+          "qty": 2
+        },
+        "get": {
+          "target": {
+            "categories": [
+              "caps"
+            ]
+          },
+          "qty": 1
+        }
+      },
+      "priority": 10
+    },
+    {
+      "id": "R-SHIRT40",
+      "type": "percent_off",
+      "target": {
+        "categories": [
+          "shirts"
+        ]
+      },
+      "params": {
+        "percent_bp": 4000
+      },
+      "priority": 5
+    }
+  ],
+  "expected_total_minor": 3400
+}

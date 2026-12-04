@@ -1,0 +1,96 @@
+{
+  "name": "greedy_loser_05_competing_bundles",
+  "greedy_should_lose": true,
+  "context": {
+    "branch_id": "B1",
+    "at": "2026-12-04T10:00:00Z",
+    "visit_in_month": 1
+  },
+  "excluded_rules": [],
+  "cart": {
+    "lines": [
+      {
+        "line_id": "L1",
+        "sku": "LAP",
+        "category": "tech",
+        "unit_price_minor": 50000,
+        "qty": 1
+      },
+      {
+        "line_id": "L2",
+        "sku": "MOU",
+        "category": "tech",
+        "unit_price_minor": 3000,
+        "qty": 1
+      },
+      {
+        "line_id": "L3",
+        "sku": "BAG",
+        "category": "acc",
+        "unit_price_minor": 4000,
+        "qty": 1
+      }
+    ]
+  },
+  "rules": [
+    {
+      "id": "R-B1",
+      "type": "bundle",
+      "params": {
+        "components": [
+          {
+            "target": {
+              "skus": [
+                "LAP"
+              ]
+            }
+          },
+          {
+            "target": {
+              "skus": [
+                "MOU"
+              ]
+            }
+          }
+        ],
+        "price_minor": 48000
+      }
+    },
+    {
+      "id": "R-B2",
+      "type": "bundle",
+      "params": {
+        "components": [
+          {
+            "target": {
+              "skus": [
+                "LAP"
+              ]
+            }
+          },
+          {
+            "target": {
+              "skus": [
+                "BAG"
+              ]
+            }
+          }
+        ],
+        "price_minor": 49500
+      }
+    },
+    {
+      "id": "R-MOUSE50",
+      "type": "percent_off",
+      "target": {
+        "skus": [
+          "MOU"
+        ]
+      },
+      "params": {
+        "percent_bp": 5000
+      }
+    }
+  ],
+  "expected_total_minor": 51000
+}
