@@ -9,7 +9,7 @@ services:
       - pgdata:/var/lib/postgresql/data
       - ./db/init.sql:/docker-entrypoint-initdb.d/init.sql:ro
     ports:
-      - "5432:5432"
+      - "${PG_PORT:-5433}:5432"
     healthcheck:
       test: ["CMD-SHELL", "pg_isready -U pricing -d pricing"]
       interval: 3s
@@ -21,8 +21,8 @@ services:
     environment:
       DATABASE_URL: postgresql://pricing:pricing@postgres:5432/pricing
       REPLICA_ID: api1
-      DB_POOL_MIN: 2
-      DB_POOL_MAX: 12
+      DB_POOL_MIN: 4
+      DB_POOL_MAX: 8
       HOLD_SECONDS: ${HOLD_SECONDS:-900}
       POLL_INTERVAL_MS: 500
     ports:
@@ -41,8 +41,8 @@ services:
     environment:
       DATABASE_URL: postgresql://pricing:pricing@postgres:5432/pricing
       REPLICA_ID: api2
-      DB_POOL_MIN: 2
-      DB_POOL_MAX: 12
+      DB_POOL_MIN: 4
+      DB_POOL_MAX: 8
       HOLD_SECONDS: ${HOLD_SECONDS:-900}
       POLL_INTERVAL_MS: 500
     ports:

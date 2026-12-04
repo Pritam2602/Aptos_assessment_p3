@@ -1,17 +1,20 @@
-"""FastAPI routes only (skeleton ready for Phase 4 wiring)."""
+"""FastAPI routes only (thin HTTP layer delegating to versions, quotes, and claims)."""
 
 from __future__ import annotations
 
 from contextlib import asynccontextmanager
 import os
-from typing import AsyncIterator
+from typing import Any, AsyncIterator
 
+import asyncpg
 from fastapi import FastAPI, HTTPException, Query
 from fastapi.responses import ORJSONResponse
 
+from app.claims import ConflictError, cancel_order, compute_order_refund, confirm_order, get_order, redeem_quote
 from app.db import create_pool
-from app.schemas import HealthResponse, OrderCreateRequest, QuoteRequest, RuleSetCreateRequest
-from app.versions import VersionManager
+from app.quotes import get_quote, price_and_store_quote, replay_quote, simulate_ruleset
+from app.schemas import HealthResponse, OrderCreateRequest, QuoteRequest, RuleSetCreateRequest, SimulateRequest
+from app.versions import VersionManager, create_draft_ruleset, publish_ruleset
 
 
 @asynccontextmanager
@@ -42,6 +45,14 @@ app = FastAPI(
 )
 
 
+def _require_services() -> tuple[asyncpg.Pool, VersionManager]:
+    pool: asyncpg.Pool | None = getattr(app.state, "pool", None)
+    versions: VersionManager | None = getattr(app.state, "versions", None)
+    if pool is None or versions is None:
+        raise HTTPException(status_code=503, detail="Database unavailable")
+    return pool, versions
+
+
 @app.get("/health", response_model=HealthResponse)
 async def health() -> HealthResponse:
     versions: VersionManager | None = getattr(app.state, "versions", None)
@@ -60,44 +71,114 @@ async def health() -> HealthResponse:
     )
 
 
-@app.post("/rulesets", status_code=501)
-async def create_ruleset(_body: RuleSetCreateRequest) -> None:
-    raise HTTPException(status_code=501, detail="Not implemented yet (Phase 4)")
+@app.post("/rulesets", status_code=201)
+async def post_ruleset(body: RuleSetCreateRequest) -> dict[str, Any]:
+    pool, _ = _require_services()
+    try:
+        return await create_draft_ruleset(pool, body.rules, body.version)
+    except ValueError as exc:
+        raise HTTPException(status_code=422, detail=str(exc)) from exc
+    except asyncpg.UniqueViolationError as exc:
+        raise HTTPException(status_code=409, detail="Rule set version already exists") from exc
 
 
-@app.post("/rulesets/{version}/publish", status_code=501)
-async def publish_ruleset(version: int) -> None:
-    raise HTTPException(status_code=501, detail=f"Not implemented yet (Phase 4): v{version}")
+@app.post("/rulesets/{version}/publish")
+async def post_publish_ruleset(version: int) -> dict[str, Any]:
+    pool, versions = _require_services()
+    try:
+        return await publish_ruleset(pool, versions, version)
+    except KeyError as exc:
+        raise HTTPException(status_code=404, detail=str(exc)) from exc
 
 
-@app.post("/quotes", status_code=501)
-async def create_quote(_body: QuoteRequest) -> None:
-    raise HTTPException(status_code=501, detail="Not implemented yet (Phase 4)")
+@app.post("/quotes", status_code=201)
+async def post_quote(body: QuoteRequest) -> dict[str, Any]:
+    pool, versions = _require_services()
+    return await price_and_store_quote(pool, versions, body)
 
 
-@app.get("/quotes/{quote_id}/replay", status_code=501)
-async def get_quote_replay(quote_id: str) -> None:
-    raise HTTPException(status_code=501, detail=f"Not implemented yet (Phase 4): {quote_id}")
+@app.get("/quotes/{quote_id}")
+async def get_quote_by_id(quote_id: str) -> dict[str, Any]:
+    pool, _ = _require_services()
+    try:
+        return await get_quote(pool, quote_id)
+    except KeyError as exc:
+        raise HTTPException(status_code=404, detail=str(exc)) from exc
 
 
-@app.post("/orders", status_code=501)
-async def create_order(_body: OrderCreateRequest) -> None:
-    raise HTTPException(status_code=501, detail="Not implemented yet (Phase 4)")
+@app.get("/quotes/{quote_id}/replay")
+async def get_quote_replay(quote_id: str) -> dict[str, Any]:
+    pool, versions = _require_services()
+    try:
+        return await replay_quote(pool, quote_id, versions)
+    except KeyError as exc:
+        raise HTTPException(status_code=404, detail=str(exc)) from exc
 
 
-@app.post("/orders/{order_id}/confirm", status_code=501)
-async def post_confirm_order(order_id: str) -> None:
-    raise HTTPException(status_code=501, detail=f"Not implemented yet (Phase 4): {order_id}")
+@app.post("/orders", status_code=201)
+async def post_order(body: OrderCreateRequest) -> dict[str, Any]:
+    pool, versions = _require_services()
+    try:
+        return await redeem_quote(pool, body.quote_id, versions)
+    except KeyError as exc:
+        raise HTTPException(status_code=404, detail=str(exc)) from exc
+    except ConflictError as exc:
+        raise HTTPException(status_code=409, detail=str(exc)) from exc
 
 
-@app.post("/orders/{order_id}/cancel", status_code=501)
-async def post_cancel_order(order_id: str) -> None:
-    raise HTTPException(status_code=501, detail=f"Not implemented yet (Phase 4): {order_id}")
+@app.get("/orders/{order_id}")
+async def get_order_by_id(order_id: str) -> dict[str, Any]:
+    pool, _ = _require_services()
+    try:
+        return await get_order(pool, order_id)
+    except KeyError as exc:
+        raise HTTPException(status_code=404, detail=str(exc)) from exc
 
 
-@app.get("/orders/{order_id}/refund", status_code=501)
-async def get_order_refund(order_id: str, lines: str = Query(...)) -> None:
-    raise HTTPException(
-        status_code=501,
-        detail=f"Not implemented yet (Phase 4): {order_id} lines={lines}",
-    )
+@app.post("/orders/{order_id}/confirm")
+async def post_confirm_order(order_id: str) -> dict[str, Any]:
+    pool, versions = _require_services()
+    try:
+        return await confirm_order(pool, order_id, versions)
+    except KeyError as exc:
+        raise HTTPException(status_code=404, detail=str(exc)) from exc
+    except ConflictError as exc:
+        raise HTTPException(status_code=409, detail=str(exc)) from exc
+
+
+@app.post("/orders/{order_id}/cancel")
+async def post_cancel_order(order_id: str) -> dict[str, Any]:
+    pool, _ = _require_services()
+    try:
+        return await cancel_order(pool, order_id)
+    except KeyError as exc:
+        raise HTTPException(status_code=404, detail=str(exc)) from exc
+    except ConflictError as exc:
+        raise HTTPException(status_code=409, detail=str(exc)) from exc
+
+
+@app.get("/orders/{order_id}/refund")
+async def get_order_refund(order_id: str, lines: str = Query(...)) -> dict[str, Any]:
+    pool, _ = _require_services()
+    line_ids = [item.strip() for item in lines.split(",") if item.strip()]
+    try:
+        return await compute_order_refund(pool, order_id, line_ids)
+    except KeyError as exc:
+        raise HTTPException(status_code=404, detail=str(exc)) from exc
+    except ValueError as exc:
+        raise HTTPException(status_code=400, detail=str(exc)) from exc
+
+
+@app.post("/simulate")
+async def post_simulate(body: SimulateRequest) -> dict[str, Any]:
+    pool, versions = _require_services()
+    try:
+        return await simulate_ruleset(
+            pool,
+            versions,
+            draft_version=body.draft_version,
+            days=body.days,
+            limit=body.limit,
+        )
+    except KeyError as exc:
+        raise HTTPException(status_code=404, detail=str(exc)) from exc

@@ -32,6 +32,12 @@ class OrderCreateRequest(BaseModel):
     quote_id: str
 
 
+class SimulateRequest(BaseModel):
+    draft_version: int = Field(ge=1)
+    days: int = Field(default=7, ge=1, le=90)
+    limit: int = Field(default=200, ge=1, le=1000)
+
+
 class HealthResponse(BaseModel):
     status: Literal["ok"]
     replica: str
